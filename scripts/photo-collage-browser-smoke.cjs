@@ -34,7 +34,7 @@ async function enterLanguage(page,language){
 }
 async function takeScreenshots(browser){
   for(const [width,height,kind] of [[1440,1120,''],[390,844,'-mobile']]){
-    const context=await browser.newContext({viewport:{width,height},locale:'ja',acceptDownloads:true,reducedMotion:'reduce'});
+    const context=await browser.newContext({viewport:{width,height},hasTouch:Boolean(kind),locale:'ja',acceptDownloads:true,reducedMotion:'reduce'});
     const page=await context.newPage();const errors=[],requests=[];
     page.on('pageerror',error=>errors.push(error.message));
     page.on('request',request=>{if(/^https?:/.test(request.url()))requests.push(request.url())});
@@ -43,7 +43,7 @@ async function takeScreenshots(browser){
       await page.locator('#fileInput').setInputFiles(images);await countPhotos(page,6);
       // Show the compact photo list in README phone screenshots; desktop shows the collage editor.
       // Omit transient success toast from the documentation screenshots.
-      await page.locator('#appToast').evaluate(el=>{el.style.display='none'});
+      await page.locator('#appToast.show').waitFor({state:'hidden'});
       for(const language of ['ja','en']){
         await enterLanguage(page,language);
         const name='screenshot'+kind+(language==='en'?'-en':'')+'.png';
@@ -557,7 +557,7 @@ async function runReadableFile(browser){
   page.on('request',request=>{if(/^https?:/.test(request.url()))requests.push(request.url())});
   try{
     await page.goto(readableUrl);
-    await page.locator('#fileInput').waitFor({timeout:30000});
+    await page.locator('#chooseButton').waitFor({timeout:30000});
     const images=await fixtures(page,3);
     await page.locator('#fileInput').setInputFiles(images);await countPhotos(page,3);
     assert.equal(await page.locator('#photoSortSelect').count(),1,'readable standalone keeps filename sorting');
@@ -585,7 +585,7 @@ async function runSelfExtractFile(browser){
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url())});
   try{
     await page.goto(selfUrl);
-    await page.locator('#fileInput').waitFor({timeout:30000});
+    await page.locator('#chooseButton').waitFor({timeout:30000});
     const images=await fixtures(page,2);
     await page.locator('#fileInput').setInputFiles(images);await countPhotos(page,2);
     assert.equal(await page.locator('#appMobileBottomBar .app-mobile-bottom-item').count(),4);
@@ -600,9 +600,66 @@ async function runSelfExtractFile(browser){
     assert.deepEqual(requests,[],'self-extracting file:// should have no HTTP requests');
   }finally{await context.close()}
 }
+async function runShortViewportChecks(browser){
+  // The wide screen and mobile media queries must never own the same controls.
+  for(const touch of [false,true]){
+    const page=await browser.newPage({viewport:{width:1024,height:720},hasTouch:touch,locale:'ja',offline:true,reducedMotion:'reduce'});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    try{
+      await page.goto(url);
+      const images=await fixtures(page,4);
+      const picker=page.waitForEvent('filechooser');
+      await page.locator('#chooseButton').press('Enter');
+      await (await picker).setFiles(images.slice(0,3));
+      await countPhotos(page,3);
+      await page.locator('[data-ratio-key="9:16"]').click();
+      await page.waitForFunction(()=>document.getElementById('previewCanvas').height>document.getElementById('previewCanvas').width);
+      if(touch){
+        await page.setViewportSize({width:1024,height:390});
+        await page.locator('[data-mobile-key="layout"]').click();
+        for(const selector of ['#layoutPicker','#zoomRange','#previewCanvas']){
+          assert.equal(await page.locator('#layoutPage '+selector).isVisible(),true,'wide touch Layout owns '+selector);
+        }
+        await page.locator('[data-mobile-key="finish"]').click();
+        assert.equal(await page.locator('#finishPage [data-ratio-key="9:16"]').getAttribute('aria-pressed'),'true');
+        await page.locator('[data-mobile-key="save"]').click();
+        assert.equal(await page.locator('#savePage #outputFilename').isVisible(),true,'wide touch Save keeps the export settings');
+        assert.equal(await page.locator('#exportButton').isVisible(),false,'mobile export action is unique');
+        await page.locator('[data-mobile-key="photos"]').click();
+        const fallback=page.waitForEvent('filechooser');
+        await page.locator('#fileFallbackButton').press('Enter');
+        await (await fallback).setFiles(images.slice(3));
+        await countPhotos(page,4);
+        await page.locator('[data-mobile-key="layout"]').click();
+      }
+      for(const [width,height] of touch?[[393,252],[320,568],[1024,520]]:[[921,570],[1024,320],[1200,270]]){
+        await page.setViewportSize({width,height});
+        const fits=await page.locator('#previewCanvas').evaluate(canvas=>{
+          const r=canvas.getBoundingClientRect(),s=canvas.closest('#previewStage').getBoundingClientRect();
+          return r.width>0&&r.height>0&&r.top>=s.top-1&&r.bottom<=s.bottom+1&&r.left>=s.left-1&&r.right<=s.right+1;
+        });
+        assert(fits,width+'x'+height+': no clipped portrait preview');
+        if(!touch){
+          await page.locator('#exportButton').evaluate(el=>el.scrollIntoView({block:'center'}));
+          assert(await page.locator('#exportButton').evaluate(button=>{
+            const r=button.getBoundingClientRect(),host=button.closest('#desktopExportHost').getBoundingClientRect();
+            return r.height>=44&&r.top>=Math.max(0,host.top)-1&&r.bottom<=Math.min(innerHeight,host.bottom)+1;
+          }),width+'x'+height+': complete Save action must be reachable');
+        }
+      }
+      await page.setViewportSize({width:1024,height:720});
+      await page.waitForFunction(()=>document.querySelector('#desktopEditorControls #layoutPicker'));
+      assert.equal(await page.locator('#desktopExportHost #exportButton').count(),1);
+      assert.equal(await page.locator('[data-ratio-key="9:16"]').getAttribute('aria-pressed'),'true');
+      assert.deepEqual(errors,[]);
+    }finally{await page.close()}
+  }
+}
+
 async function main(){
   fs.mkdirSync(evidence,{recursive:true});const browser=await chromium.launch();
-  try{await takeScreenshots(browser);await runEditingAndSave(browser);await runCapacity(browser);await runMobileWorkflow(browser);await runDesktopEditorLayout(browser);await runRotationAndFilenameSort(browser);await runExportFormats(browser);await runReadableFile(browser);await runSelfExtractFile(browser)}
+  try{await runShortViewportChecks(browser);await takeScreenshots(browser);await runEditingAndSave(browser);await runCapacity(browser);await runMobileWorkflow(browser);await runDesktopEditorLayout(browser);await runRotationAndFilenameSort(browser);await runExportFormats(browser);await runReadableFile(browser);await runSelfExtractFile(browser)}
   finally{await browser.close()}
   console.log('[OK] Real-browser Photo Collage smoke: JA/EN, desktop/mobile, import limit, edit lock, 90-degree photo rotation, filename sort asc/desc, Undo/Redo, PNG pixel orientation, JPEG/PNG/WebP downloads, readable/self-extract file://, history visibility, stale result and localized errors');
   console.log('[INFO] Captured four current-UI screenshots in '+evidence);

@@ -20,7 +20,15 @@ function block(startMarker, endMarker) {
 }
 
 assert(/^\d+\.\d+\.\d+$/.test(config.version), 'app.config.json must contain a SemVer release version.');
-assert(source.includes('id="versionBadge">v' + config.version + '</span>'), 'UI version badge must match app.config.json.');
+// release.yml checks this literal in the generated HTML. It belongs only in the footer.
+const footer = block('<footer>', '</footer>');
+const releaseMarker = 'id="versionBadge">v' + config.version + '</span>';
+assert(footer.includes(releaseMarker), 'The PC footer must preserve the version marker checked by release.yml.');
+assert(!/versionBadge|v\d+\.\d+\.\d+/.test(block('<header', '</header>')), 'The header must not show the build version.');
+const help = block('<!-- APP:HELP:BEGIN -->', '<!-- APP:HELP:END -->');
+assert(help.includes('id="buildVersion"') && help.includes('id="builtAt"'), 'Help is missing app information.');
+const license = fs.readFileSync(path.join(root, 'LICENSE'), 'utf8').trim();
+assert(help.includes(license), 'Help must include the repository MIT license verbatim.');
 assert(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8').includes('## ' + config.version + ' - '), 'CHANGELOG must include the current version.');
 
 const releaseTagWorkflow=fs.readFileSync(path.join(root,'.github','workflows','release.yml'),'utf8');
@@ -33,7 +41,7 @@ assert(!releaseTagWorkflow.includes('git/ref/tags/$TAG" 2>/dev/null || true'),
 
 
 const committedRootHtml = fs.readFileSync(path.join(root, 'photo-collage.html'), 'utf8');
-assert(committedRootHtml.includes('v' + config.version), 'Committed photo-collage.html must match app.config.json.');
+assert(committedRootHtml.includes(releaseMarker), 'Committed photo-collage.html must match the marker checked by release.yml.');
 assert(committedRootHtml.includes("connect-src 'none'"), "Committed photo-collage.html must keep connect-src 'none'.");
 assert(!committedRootHtml.includes('__APP_ICON_DATA_URI__'), 'Committed photo-collage.html must not contain unresolved icon placeholders.');
 assert(!committedRootHtml.includes('__EMBEDDED_ASSET_BUNDLE_JSON__'), 'Committed photo-collage.html must not contain unresolved asset placeholders.');
@@ -88,7 +96,10 @@ assert(source.includes("canvasRatioKey:'4:3',canvasAspect:4/3"), 'Default canvas
 assert(source.includes("state.canvasRatioKey='4:3';state.canvasAspect=4/3"), 'Reset must return to 4:3.');
 assert(source.includes('id="failedFiles"') && source.includes('id="failedFilesList"'), 'Failed-file UI is missing.');
 assert(!source.includes('\\n    .photo-actions'), 'Malformed literal \\n remains in photo action CSS.');
-assert(!/\b(?:src|href)\s*=\s*["']https?:\/\//i.test(source), 'External runtime src/href detected.');
+// A user-activated link to this repository is not an external runtime resource.
+const repositoryLink = '<a class="footer-link" href="https://github.com/ttomohisa/htmlapps-photo-collage" target="_blank" rel="noopener noreferrer">';
+assert(footer.includes(repositoryLink), 'The footer must link to this repository in a separate tab.');
+assert(!/\b(?:src|href)\s*=\s*["']https?:\/\//i.test(source.replace(repositoryLink, '')), 'External runtime src/href detected.');
 
 const readmeEn = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
 const readmeJa = fs.readFileSync(path.join(root, 'README.ja.md'), 'utf8');

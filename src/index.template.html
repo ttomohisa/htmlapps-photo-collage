@@ -12,7 +12,7 @@
     :root {
       --accent:#16624F; --accent-hover:#104d3f; --accent-soft:#eaf4f0;
       --bg:#f5f5f2; --surface:#fff; --surface-muted:#f3f4f1; --surface-hover:#f0f3f1;
-      --text:#1d211f; --muted:#69716d; --line:#dde1de; --line-strong:#bdc6c1;
+      --text:#1d211f; --muted:#5f6964; --line:#dde1de; --line-strong:#bdc6c1;
       --danger:#a53b35; --warning:#8a6114; --focus:#16624F;
       --shadow-sm:0 1px 2px rgba(20,31,26,.05),0 8px 24px rgba(20,31,26,.04);
       --shadow-md:0 18px 60px rgba(20,31,26,.18);
@@ -21,22 +21,23 @@
       color:var(--text); background:var(--bg);
     }
     *{box-sizing:border-box} html{min-width:320px;background:var(--bg)} body{margin:0;background:var(--bg);color:var(--text)}
+    html:has(dialog:modal),body:has(dialog:modal){overflow:hidden}
     button,input{font:inherit} button{cursor:pointer} img{max-width:100%}
-    button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid color-mix(in srgb,var(--focus) 48%,transparent);outline-offset:2px}
+    button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid color-mix(in srgb,var(--focus) 48%,transparent);outline-offset:2px}
     .app-header{position:relative;z-index:30;min-height:var(--header-height);border-bottom:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px) saturate(1.2)}
     .header-inner{width:min(1180px,100%);min-height:var(--header-height);margin:0 auto;padding:10px clamp(14px,2.8vw,30px);display:flex;align-items:center;gap:14px}
     .brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-mark{display:block;width:38px;height:38px;flex:0 0 auto;border-radius:11px;overflow:hidden;box-shadow:var(--shadow-sm)}.brand-mark img{width:100%;height:100%;display:block}
-    .brand-copy{min-width:0}.brand-name{display:flex;align-items:center;margin:0;font-size:17px;line-height:1.2;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand-name #brandName{min-width:0;overflow:hidden;text-overflow:ellipsis}.version-badge{flex-shrink:0;display:inline-flex;align-items:center;margin-left:7px;padding:1px 6px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--surface-muted);font-size:11px;font-weight:650;vertical-align:2px}
+    .brand-copy{min-width:0}.brand-name{display:flex;align-items:center;margin:0;font-size:17px;font-weight:650;line-height:1.25;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand-name #brandName{min-width:0;overflow:hidden;text-overflow:ellipsis}
     .brand-meta{margin:2px 0 0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .header-actions{flex-shrink:0;margin-left:auto;display:flex;align-items:center;gap:12px}.language-button{min-width:44px;min-height:44px;padding:5px 1px;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.02em;cursor:pointer;transition:color .16s ease,opacity .16s ease}.language-button:hover{color:var(--text)}.language-button:active{opacity:.65}
     .icon-button{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;transition:border-color .16s ease,background .16s ease,transform .16s ease}.icon-button:hover{border-color:var(--line-strong);background:var(--surface-hover)}.icon-button:active{transform:translateY(1px)}.icon-button svg{width:18px;height:18px;display:block}
-.dialog-close{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:9px;background:transparent;cursor:pointer}
-.dialog-close svg{width:18px;height:18px}
+.dialog-close{display:grid;place-items:center;width:44px;height:44px;padding:10px;flex:none;border:0;border-radius:8px;color:var(--text);background:transparent;cursor:pointer}
+.dialog-close:hover{background:var(--surface-hover)}.dialog-close svg{width:18px;height:18px}
 .file-fallback-button{display:none}
 @media (max-width:767px),(pointer:coarse) and (max-height:600px){.file-fallback-button{display:block;width:100%;margin-top:8px;padding:10px;border:0;background:transparent;color:var(--accent);font-size:13px;font-weight:650;min-height:44px;cursor:pointer}}
     .header-icon-button{width:44px;height:44px;padding:5px 1px;border:0;border-radius:0;background:transparent;color:var(--muted);transition:color .16s ease,opacity .16s ease}.header-icon-button:hover{border-color:transparent;background:transparent;color:var(--text)}.header-icon-button:active{transform:none;opacity:.65}.header-icon-button svg{width:20px;height:20px}
     .main{width:min(1240px,100%);margin:auto;padding:22px clamp(14px,2.8vw,30px) 56px}.page-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
-    .page-intro h1{font-size:clamp(22px,3vw,29px);line-height:1.25;letter-spacing:-.03em;margin:0}.page-intro p{margin:6px 0 0;color:var(--muted);font-size:13px;max-width:760px;line-height:1.7}
+    .page-intro p{margin:6px 0 0;color:var(--muted);font-size:13px;max-width:760px;line-height:1.7}
     .privacy-badge{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;margin-top:3px;padding:7px 0;border:0;border-radius:0;background:transparent;color:var(--accent);font-size:12px;font-weight:500;white-space:nowrap}.privacy-badge svg{width:15px;height:15px}
     .history-toolbar{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:-6px 0 12px}.history-button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted)}.history-button:hover:not(:disabled){border-color:var(--line-strong);background:var(--surface-hover);color:var(--text)}.history-button:disabled{opacity:.35;cursor:default}.history-button svg{width:18px;height:18px}.history-button.reset{width:auto;padding:0 11px;grid-auto-flow:column;gap:6px;color:var(--danger)}
     #resetDialog{width:min(430px,calc(100% - 28px));padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-md)}#resetDialog::backdrop{background:rgba(22,28,25,.42);backdrop-filter:blur(2px)}.reset-body{padding:17px}.reset-body p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;padding:12px 17px 17px}.danger-button{min-height:42px;padding:8px 14px;border:1px solid var(--danger);border-radius:11px;background:var(--danger);color:#fff;font-weight:760}.danger-button:hover{filter:brightness(.94)}
@@ -46,7 +47,7 @@
     .drop-zone.dragover{border-color:var(--accent);background:var(--accent-soft)}.drop-zone-icon{width:42px;height:42px;margin:0 auto 10px;color:var(--accent)}.drop-zone strong{display:block;font-size:14px}.drop-zone #dropTitle + #chooseButton{margin-top:8px}.drop-zone p{margin:5px auto 13px;max-width:260px;color:var(--muted);font-size:12px;line-height:1.55}
     .primary-button,.secondary-button,.danger-icon-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:11px;font-weight:760}.primary-button{padding:8px 14px;border:1px solid var(--accent);background:var(--accent);color:#fff}.primary-button:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
     .secondary-button{padding:8px 12px;border:1px solid var(--line);background:var(--surface);color:var(--text)}.secondary-button:hover{border-color:var(--line-strong);background:var(--surface-hover)}.primary-button svg,.secondary-button svg{width:17px;height:17px}
-    .file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.input-note{display:flex;gap:7px;margin:12px 2px 0;color:var(--muted);font-size:11px;line-height:1.55}.input-note svg{width:15px;height:15px;flex:none;margin-top:1px}
+    .input-note{display:flex;gap:7px;margin:12px 2px 0;color:var(--muted);font-size:11px;line-height:1.55}.input-note svg{width:15px;height:15px;flex:none;margin-top:1px}
     .content-panel{min-width:0}.status-strip{display:none;align-items:flex-start;gap:9px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:12px;line-height:1.55}.status-strip.show{display:flex}.status-strip.warning{background:#fff8e8;color:#6e4d10}.status-strip.error{background:#fff0ef;color:#7f302b}.status-strip svg{width:17px;height:17px;flex:none;margin-top:1px}
     .empty-state{padding:56px 22px;text-align:center}.empty-illustration{width:76px;height:76px;margin:0 auto 15px;border-radius:20px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}.empty-illustration svg{width:42px;height:42px}.empty-state h2{margin:0;font-size:18px}.empty-state p{max-width:480px;margin:7px auto 0;color:var(--muted);font-size:13px;line-height:1.65}
     .ready-area{display:none}.ready-area.show{display:block}.preview-wrap{padding:16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#f7f8f5,#f1f3ef)}.preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.preview-head h2{font-size:14px;margin:0}.preview-head span{font-size:11px;color:var(--muted)}
@@ -83,8 +84,50 @@
     .loading-state{display:none;padding:46px 22px;text-align:center}.loading-state.show{display:block}.spinner{width:30px;height:30px;margin:0 auto 12px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}.loading-state .secondary-button{margin-top:14px}.loading-state strong{font-size:14px}.loading-state p{margin:5px 0 0;color:var(--muted);font-size:12px}@keyframes spin{to{transform:rotate(360deg)}}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .app-toast{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:12px;max-width:min(430px,calc(100vw - 36px));padding:10px 12px 10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow-md);opacity:0;transform:translateY(12px);pointer-events:none;transition:.18s opacity,.18s transform}.app-toast.show{opacity:1;transform:none;pointer-events:auto}.app-toast[data-tone="warning"]{border-color:#c58a24}.app-toast[data-tone="success"]{border-color:color-mix(in srgb,var(--accent) 34%,var(--line))}.app-toast-message{min-width:0;flex:1;font-size:13px;line-height:1.45}.app-toast-action{border:0;background:transparent;color:var(--accent);font-size:12px;font-weight:800;min-height:34px;border-radius:8px}.app-toast-action[hidden]{display:none}
-    dialog{width:min(640px,calc(100% - 28px));max-height:min(760px,calc(100dvh - 28px));padding:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-md)}dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}#helpDialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);flex:none}.dialog-header h2{margin:0;font-size:17px}.dialog-body{min-height:0;overflow:auto;padding:20px 20px calc(28px + env(safe-area-inset-bottom));overscroll-behavior:contain}.dialog-body h3{margin:25px 0 8px;padding-top:19px;border-top:1px solid var(--line);font-size:14px}.dialog-body h3:first-child{margin-top:0;padding-top:0;border-top:0}.dialog-body p,.dialog-body li{color:var(--muted);font-size:13px;line-height:1.7}.dialog-body ul,.dialog-body ol{padding-left:21px}.dialog-note{padding:11px 12px;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:10px;background:var(--accent-soft);color:var(--text)!important}
-    footer{width:min(1240px,100%);margin:auto;padding:0 clamp(14px,2.8vw,30px) 34px;color:var(--muted);font-size:12px}
+    dialog{width:min(640px,calc(100% - 28px));max-height:min(760px,calc(100dvh - 28px));padding:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-md)}dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}#helpDialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);flex:none}.dialog-header h2{margin:0;font-size:17px}.dialog-body{min-height:0;overflow:auto;padding:20px 20px calc(28px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+    #helpDialog .dialog-header{padding:9px 12px 9px 20px}
+    #helpDialog .dialog-body:focus-visible{outline-offset:-3px}
+    .dialog-body h3{margin:20px 0 8px;font-size:14px}
+    .dialog-body h3:first-child{margin-top:0}
+    .dialog-body li{color:var(--muted);font-size:13px;line-height:1.65}
+    .dialog-body li+li{margin-top:6px}
+    .dialog-body ul,.dialog-body ol{margin:0;padding-left:21px}
+    .help-phone{display:none}
+    .build-details { border:0;border-radius:0;background:transparent; margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
+    .build-details>summary { display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text); }
+    .build-details>summary::-webkit-details-marker { display:none; }
+    .build-details>summary:hover { color:var(--accent); }
+    .about-icon { width:19px;height:19px;flex:0 0 auto;color:var(--accent); }
+    .about-chevron { width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted); }
+    .build-details[open] .about-chevron { transform:rotate(180deg); }
+    .about-list { margin:0;padding:0 2px 10px; }
+    .about-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0; }
+    .about-row+.about-row { border-top:1px solid var(--line); }
+    .about-row dt { color:var(--muted);font-size:12px; }
+    .about-row dd { margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550; }
+    .about-row dd#buildVersion { font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums; }
+    .about-row dd#builtAt { font-size:12px;font-variant-numeric:tabular-nums; }
+    .license-details { border:0;border-radius:0;background:transparent; border-top:1px solid var(--line); }
+    .license-details>summary { min-height:44px;padding:12px 2px;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600; }
+    .license-text, .dialog-body .license-text { margin:0 0 14px;padding:0 2px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere; }
+    footer { width:min(1240px,100%);margin:0 auto;padding:0 24px 32px;color:var(--muted);font-size:12px; }
+    .footer-inner { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-top:1px solid var(--line);padding-top:12px; }
+    .footer-meta { display:flex;align-items:center;gap:8px; }
+    .footer-link { display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none; }
+    .footer-link:hover { text-decoration:underline; }
+    .footer-link:focus-visible { outline:3px solid var(--focus);outline-offset:3px; }
+    .footer-link svg { width:15px;height:15px; }
+    .build-details summary:focus-visible{outline-offset:-2px}
+    @media (max-width:600px), (max-height:520px) and (pointer:coarse){
+      .help-pc{display:none}.help-phone{display:inline}
+      .build-details{margin-top:16px}
+      .about-row{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:8px}
+    }
+    @media (max-width:600px), (max-height:520px){
+      #helpDialog .dialog-header{padding:4px 6px 4px 16px}
+      #helpDialog .dialog-header h2{font-size:16px}
+      #helpDialog .dialog-body{padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+    }
     @media(max-width:920px){.workspace{grid-template-columns:1fr}.input-panel{position:static}.photo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
     @media(pointer:fine){.photo-card[draggable="true"] .thumb{cursor:grab}.photo-card.dragging .thumb{cursor:grabbing}}
     @media(pointer:coarse){.drag-handle{display:grid}}
@@ -136,7 +179,7 @@
     #removePhotoDialog::backdrop{background:rgba(22,28,25,.42);backdrop-filter:blur(2px)}
     #removePhotoDialog .reset-body p{overflow-wrap:anywhere}
     @media (max-width:600px), (max-height:520px) and (pointer:coarse){
-      .page-intro h1,.privacy-badge{display:none}
+      .privacy-badge{display:none}
       body[data-mobile-page="photos"] .page-intro{margin-bottom:8px}
       .page-intro p{margin-top:0}
       .photos-head{position:static;top:auto;padding:0 0 10px;background:transparent}
@@ -179,6 +222,7 @@
     .history-button.reset{color:var(--danger)}
     .history-button .history-action-label,.history-button.reset span{display:none}
     .desktop-editor-controls{display:none}
+    body:not(.has-photos) .desktop-editor-controls>.photos-section{display:none}
     .mobile-drop-label{display:none}
     .layout-picker,.adjust-panel,.finish-panel,.export-panel{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px;background:transparent}
     .layout-picker[hidden],.adjust-panel[hidden]{display:none}
@@ -238,7 +282,7 @@
     .export-button{width:100%;min-height:48px;font-size:14px}
     .export-progress{width:100%}
     .export-result{padding:10px 0;background:transparent;border-top:1px solid var(--line)}
-    @media (min-width:921px){
+    @media (min-width:921px) and (not ((max-height:520px) and (pointer:coarse))){
       .workspace{grid-template-columns:minmax(350px,400px) minmax(0,1fr);gap:18px}
       .input-panel{position:static;top:auto;overflow:visible}
       .input-panel .panel-head{padding:16px 18px}
@@ -295,7 +339,7 @@
 
     /* Keep the mobile-only upload label from duplicating desktop copy. */
     body.has-photos .drop-zone strong.mobile-drop-label{display:none}
-    @media (min-width:921px){
+    @media (min-width:921px) and (not ((max-height:520px) and (pointer:coarse))){
       .desktop-editor-controls .photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
       .desktop-editor-controls .photo-card .thumb{aspect-ratio:4/3}
       .desktop-editor-controls .photo-card .photo-meta{padding:6px 5px}
@@ -314,7 +358,7 @@
 
     /* Saving belongs to the preview column on desktop, not in the edit rail. */
     .desktop-export-host{display:none}
-    @media (min-width:921px){
+    @media (min-width:921px) and (not ((max-height:520px) and (pointer:coarse))){
       .content-panel{max-height:calc(100dvh - var(--header-height) - 28px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
       .desktop-export-host{display:block;scroll-margin-top:12px}
       .desktop-export-host>.export-panel{display:block;margin:0;padding:20px 20px 22px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
@@ -326,7 +370,7 @@
       .desktop-export-host .export-button{width:auto;min-width:208px}
       .desktop-export-host .export-progress{width:auto;min-width:0;flex:1}
     }
-    @media (min-width:921px) and (max-width:1180px){
+    @media (min-width:921px) and (not ((max-height:520px) and (pointer:coarse))) and (max-width:1180px){
       .desktop-export-host .export-grid{grid-template-columns:minmax(0,1fr)}
     }
 
@@ -340,7 +384,6 @@
     .main{padding-inline:24px}
     .page-intro p{margin:0;line-height:1.6}
     .page-intro .privacy-badge{margin-top:0}
-    footer{padding-inline:24px}
     .panel{border-radius:12px;box-shadow:none}
     .panel-head{padding:16px}
     .input-body,.photos-section{padding:16px}
@@ -373,7 +416,7 @@
     .export-actions{margin-top:var(--space-3);gap:var(--space-1)}
     .export-result{margin-top:var(--space-2);padding:var(--space-2) 0}
     .quality-row{grid-template-columns:minmax(0,1fr) 40px;gap:var(--space-1)}
-    @media (min-width:921px){
+    @media (min-width:921px) and (not ((max-height:520px) and (pointer:coarse))){
       .workspace{gap:var(--space-3)}
       /* Keep the preview anchored while the left editor scrolls.
          Only the export settings scroll inside the right panel, so the preview
@@ -393,11 +436,20 @@
       .desktop-export-host .export-actions{margin-top:var(--space-3)}
       .desktop-export-host .export-button{min-height:48px}
     }
-    @media (min-width:921px) and (max-height:640px){
-      .content-panel .preview-stage{min-height:160px;max-height:30dvh}
+    @media (min-width:921px) and (not ((max-height:520px) and (pointer:coarse))) and (max-height:640px){
+      .content-panel .preview-stage{min-height:160px;max-height:none;padding-block:8px}
       .content-panel .preview-stage canvas{max-height:28dvh}
     }
+    /* A pinned preview must leave space for at least one complete row of settings. */
+    @media (min-width:921px) and (max-height:480px) and (not (pointer:coarse)){
+      .content-panel{position:static;overflow:visible;max-height:none}
+      .content-panel .ready-area.show{max-height:none}
+      .desktop-export-host{overflow:visible}
+    }
     @media (max-width:600px), (max-height:520px) and (pointer:coarse){
+      .preview-stage{min-height:min(180px,44dvh);max-height:none}
+      .preview-stage canvas{max-height:min(360px,40dvh)}
+      .mobile-preview-copy{min-height:min(140px,36dvh);max-height:none}
       .header-inner{padding:8px 16px;gap:8px}
       .main{padding:16px 16px 56px}
       .photo-grid{gap:8px}
@@ -432,12 +484,14 @@
       .input-panel .panel-head,
       .mobile-drop-label,body.has-photos .drop-zone .mobile-drop-label{display:none!important}
       .input-body,body.has-photos .input-body{padding:16px}
+      body:not(.has-photos) .input-panel{border:0;background:transparent}
+      body:not(.has-photos) .input-body{padding:0}
       body:not(.has-photos) .drop-zone{
-        padding:24px 16px;border:1px dashed var(--line-strong);
+        padding:18px 16px;border:1px dashed var(--line-strong);
         border-radius:12px;background:var(--surface);text-align:center
       }
       body:not(.has-photos) .drop-zone-icon{
-        display:block;width:40px;height:40px;margin:0 auto 8px;color:var(--accent)
+        display:block;width:36px;height:36px;margin:0 auto;color:var(--accent)
       }
       .drop-zone-content,body.has-photos .drop-zone-content{
         display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -489,13 +543,13 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true"><img id="appBrandIcon" src="__APP_ICON_DATA_URI__" alt=""></div>
         <div class="brand-copy">
-          <p class="brand-name"><span id="brandName">Photo Collage</span><span class="version-badge" id="versionBadge">v1.1.1</span></p>
-          <p class="brand-meta" data-i18n="brandMeta">写真を選んで、1枚にまとめる</p>
+          <h1 class="brand-name"><span id="brandName">Photo Collage</span></h1>
+          <p class="brand-meta" data-i18n="brandMeta">写真の縦横比に合わせて自動配置</p>
         </div>
       </div>
       <div class="header-actions">
         <button class="language-button" id="languageButton" type="button" data-i18n-title="switchLanguage" data-i18n-aria-label="switchLanguage" title="英語に切り替え" aria-label="英語に切り替え">EN</button>
-        <button class="icon-button header-icon-button" id="helpButton" type="button" data-i18n-title="helpTitle" data-i18n-aria-label="helpTitle" title="使い方と注意事項" aria-label="使い方と注意事項">
+        <button class="icon-button header-icon-button" id="helpButton" type="button" aria-haspopup="dialog" aria-controls="helpDialog" data-i18n-title="helpTitle" data-i18n-aria-label="helpTitle" title="使い方と注意事項" aria-label="使い方と注意事項">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 1 1 3.72 1.9c-.92.67-1.52 1.12-1.52 2.1"/><path d="M12 17h.01"/></svg>
         </button>
       </div>
@@ -504,7 +558,7 @@
 
   <main class="main">
     <div class="page-intro">
-      <p data-i18n="lead">写真を整えて、JPEG・PNG・WebPとして端末に保存できます。</p>
+      <p data-i18n="lead">2〜20枚の写真を1枚にまとめます。</p>
       <div class="privacy-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg><span data-i18n="privacyBadge">完全ローカル処理</span></div>
     </div>
 
@@ -512,14 +566,14 @@
     <!-- APP:BEGIN -->
     <section class="workspace" id="workspace">
       <aside class="panel input-panel" aria-labelledby="inputTitle">
-        <div class="panel-head"><div><h2 id="inputTitle" data-i18n="inputTitle">写真を追加</h2><p data-i18n="inputDescription">JPEG / PNG / WebP、最大20枚</p></div><span class="count-pill" id="photoCountPill">0 / 20</span></div>
+        <div class="panel-head"><div><h2 id="inputTitle" data-i18n="inputTitle">写真を追加</h2><p data-i18n="inputDescription">JPEG / PNG / WebP</p></div><span class="count-pill" id="photoCountPill">0 / 20</span></div>
         <div class="input-body">
           <div class="drop-zone" id="dropZone">
             <div class="drop-zone-content">
               <svg class="drop-zone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/><path d="M12 3v11"/><path d="m8 10 4 4 4-4"/></svg>
               <strong id="dropTitle" data-i18n="dropTitle">写真をここにドロップ</strong>
               <button class="primary-button" id="chooseButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="choosePhotos">写真を選択</span></button>
-              <input class="file-input" id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+              <input class="file-input" id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
               <input class="file-input" id="fileFallbackInput" type="file" multiple hidden>
               <button type="button" id="fileFallbackButton" class="file-fallback-button" data-i18n="fileFallback">ファイルから選択</button>
             </div>
@@ -532,7 +586,7 @@
       <section class="panel content-panel" aria-labelledby="previewTitle">
         <div class="status-strip" id="statusStrip" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span id="statusText"></span></div>
         <div class="loading-state" id="loadingState"><div class="spinner" aria-hidden="true"></div><strong data-i18n="loadingTitle">写真を読み込んでいます</strong><p id="loadingProgress" role="status" aria-live="polite" aria-atomic="true">0 / 0</p><button class="secondary-button" id="cancelImportButton" type="button" data-i18n="cancelImport">読み込みをキャンセル</button></div>
-        <div class="empty-state" id="emptyState"><div class="empty-illustration"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="6"/><circle cx="17" cy="20" r="4"/><path d="m9 34 9-9 7 7 5-5 9 7"/></svg></div><h2 data-i18n="emptyTitle">まだ写真がありません</h2><p data-i18n="emptyBody">2枚以上の写真を追加すると、ここにコラージュのプレビューが表示されます。</p></div>
+        <div class="empty-state" id="emptyState"><div class="empty-illustration"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="6"/><circle cx="17" cy="20" r="4"/><path d="m9 34 9-9 7 7 5-5 9 7"/></svg></div><h2 data-i18n="emptyTitle">プレビュー</h2><p data-i18n="emptyBody">写真を2枚以上選ぶと、ここに仕上がりが表示されます。</p></div>
         <div class="failed-files" id="failedFiles" role="status" aria-live="polite"><strong data-i18n="failedFilesTitle">読み込めなかった写真</strong><ul id="failedFilesList"></ul></div>
         <div class="ready-area" id="readyArea">
           <section id="layoutPage" class="app-mobile-page" data-mobile-page="layout">
@@ -547,7 +601,7 @@
             <div class="preview-stage" id="previewStage"><canvas id="previewCanvas" width="900" height="900" tabindex="0" data-i18n-aria-label="previewCanvasLabel" aria-label="コラージュプレビュー。選択写真は矢印キーで位置調整できます" hidden></canvas><div class="preview-message" id="previewMessage"><strong data-i18n="onePhotoTitle">あと1枚追加してください</strong><span data-i18n="onePhotoBody">2枚以上でコラージュのプレビューを作成できます。</span></div></div>
           </div>
           <div class="adjust-panel" id="adjustPanel" hidden>
-            <div class="adjust-head"><div><strong data-i18n="adjustTitle">写真を調整</strong><span id="selectedPhotoName"></span></div><span data-i18n="adjustHint">プレビュー上で写真をドラッグすると表示位置を変えられます。</span></div>
+            <div class="adjust-head"><div><strong data-i18n="adjustTitle">写真を調整</strong><span id="selectedPhotoName"></span></div><span data-i18n="adjustHint">「枠いっぱい」では写真をドラッグして位置を調整できます。</span></div>
             <div class="adjust-grid">
               <div class="adjust-field"><span class="adjust-label" data-i18n="displayMode">表示方法</span><div class="segmented"><button class="segment-button" id="fillButton" type="button" aria-pressed="true" data-i18n="fill">枠いっぱい</button><button class="segment-button" id="fitButton" type="button" aria-pressed="false" data-i18n="fit">全体を表示</button></div></div>
               <label class="adjust-field" for="zoomRange"><span class="adjust-label" data-i18n="zoom">拡大</span><span class="zoom-row"><input id="zoomRange" type="range" min="1" max="3" step="0.01" value="1"><span class="zoom-value" id="zoomValue">100%</span></span></label>
@@ -556,7 +610,7 @@
           </div>
           <div class="layout-picker" id="layoutPicker" hidden>
             <div class="layout-picker-head">
-              <div class="layout-picker-copy"><strong data-i18n="layoutsTitle">おすすめの配置</strong><span data-i18n="layoutsBody">写真を切り取りすぎない候補を優先しています。</span></div>
+              <div class="layout-picker-copy"><strong data-i18n="layoutsTitle">おすすめの配置</strong><span data-i18n="layoutsBody">切り取る部分が少ない配置を優先します。</span></div>
               <button class="secondary-button" id="moreLayoutsButton" type="button" data-i18n="moreLayouts">別の配置を見る</button>
             </div>
             <div class="layout-options" id="layoutOptions" data-i18n-aria-label="layoutsTitle" aria-label="おすすめの配置"></div>
@@ -656,7 +710,8 @@
     <!-- APP:END -->
   </main>
 
-  <footer><span>Photo Collage · MIT License · </span><span data-i18n="footer">写真はブラウザー内で処理されます</span></footer>
+  <!-- Keep the literal version marker in the footer for the existing release validation. -->
+  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion"><span id="versionBadge">v1.1.1</span></span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-photo-collage" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
   <div class="app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true" data-tone="default"><span class="app-toast-message" id="appToastMessage"></span><button class="app-toast-action" id="appToastAction" type="button" hidden></button></div>
 
   <dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetDescription">
@@ -671,14 +726,60 @@
     <div class="dialog-actions"><button class="secondary-button" id="cancelRemovePhotoButton" type="button" data-i18n="cancel">キャンセル</button><button class="danger-button" id="confirmRemovePhotoButton" type="button" data-i18n="removeConfirmAction">削除する</button></div>
   </dialog>
   <dialog id="helpDialog" aria-labelledby="helpTitle">
-    <div class="dialog-header"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" id="closeHelpButton" type="button" data-i18n-aria-label="close" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-    <div class="dialog-body">
+    <div class="dialog-header"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" id="closeHelpButton" type="button" autofocus data-i18n-aria-label="close" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="dialog-body" tabindex="0" role="region" aria-labelledby="helpTitle">
       <!-- APP:HELP:BEGIN -->
       <h3 data-i18n="helpBasicsTitle">基本操作</h3>
-      <ol><li data-i18n="helpStep1">「写真を選択」またはDrag & DropでJPEG / PNG / WebPを追加します。</li><li data-i18n="helpStep2">追加した写真はドラッグまたは矢印ボタンで並べ替えでき、不要な写真は削除して元に戻せます。</li><li data-i18n="helpStep3">配置を選んだ後、写真の見せ方とキャンバスの比率・余白・背景・角丸を調整できます。</li><li data-i18n="helpStep4">スマートフォンでは下部の「写真 / 配置 / 仕上げ / 保存」で画面を切り替えます。</li><li data-i18n="helpStep5">Ctrl / Cmd + Zで元に戻し、Ctrl / Cmd + Shift + Zでやり直せます。プレビューにフォーカスすると矢印キーで写真位置を調整できます。</li></ol>
-      <h3 data-i18n="helpPrivacyTitle">プライバシー</h3><p data-i18n="helpPrivacyBody">読み込んだ写真はブラウザー内で処理され、このアプリから外部サーバーへ送信されません。ランタイム通信も行いません。</p>
-      <h3 data-i18n="helpNotesTitle">注意事項</h3><ul><li data-i18n="helpNoteSession">写真や編集内容はブラウザーへ自動保存しません。ページを再読み込みすると現在の作業は失われます。</li><li data-i18n="helpNoteLimit">一度に扱える写真は20枚までです。</li><li data-i18n="helpNoteVersion">JPEG / PNG / WebPで保存できます。透明背景はPNGでのみ利用できます。出力画像には元写真のEXIF / GPSを引き継ぎません。</li></ul>
-      <p class="dialog-note" data-i18n="helpLocal">対応形式: JPEG / PNG / WebP。ファイルは端末内だけで処理します。</p>
+      <ol>
+        <li><span class="help-pc" data-i18n="helpPickDesktop">JPEG・PNG・WebPの写真を2〜20枚選ぶか、写真の追加欄にドロップします。</span><span class="help-phone" data-i18n="helpPickPhone">「写真を選択」でJPEG・PNG・WebPの写真を2〜20枚選びます。写真が見つからないときは「ファイルから選択」を使います。</span></li>
+        <li data-i18n="helpOrder">写真は矢印やファイル名順で並べ替えられます。左上のボタンで90°ずつ回転します。</li>
+        <li><span class="help-pc" data-i18n="helpLayoutDesktop">配置を選びます。プレビューで写真をドラッグすると位置を調整できます。</span><span class="help-phone" data-i18n="helpLayoutPhone">「配置」でレイアウトを選び、プレビューの写真を指で動かします。「仕上げ」で比率や余白を調整します。</span></li>
+        <li data-i18n="helpFit">写真が切れるときは、その写真を選んで「全体を表示」にします。</li>
+        <li><span class="help-pc" data-i18n="helpSaveDesktop">形式やファイル名を確認して「画像を保存」を押します。</span><span class="help-phone" data-i18n="helpSavePhone">「保存」で形式やファイル名を確認し、画面下の「画像を保存」を押します。</span></li>
+      </ol>
+      <h3 data-i18n="helpNotesTitle">注意事項</h3>
+      <ul>
+        <li data-i18n="helpNoteSession">写真や編集内容は自動保存されません。ページを閉じたり再読み込みしたりすると消えます。</li>
+        <li data-i18n="helpNoteExport">背景を透明にできるのはPNGだけです。元の写真の位置情報などのEXIFデータは引き継ぎません。</li>
+        <li data-i18n="helpPrivacyBody">写真は端末内で処理し、外部に送信しません。</li>
+        <li class="help-pc" data-i18n="helpKeys">プレビューでは矢印キーで写真を移動できます。Ctrl / Cmd + Zで元に戻し、Shiftを加えるとやり直せます。</li>
+      </ul>
+        <details class="build-details">
+          <summary>
+            <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+            <span id="aboutTitle" data-i18n="buildInfo">アプリ情報</span>
+            <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <dl class="about-list">
+            <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
+            <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+            <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd id="builtAt">—</dd></div>
+          </dl>
+          <details class="license-details">
+            <summary id="licenseTitle" data-i18n="licenseTextTitle">ライセンス全文</summary>
+            <pre class="license-text" lang="en">MIT License
+
+Copyright (c) 2026 ttomohisa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+          </details>
+        </details>
       <!-- APP:HELP:END -->
     </div>
   </dialog>
@@ -715,8 +816,48 @@
     window.AppMobileBottomBar=Object.freeze({mount:mountMobileBottomBar});
 
     const T={
-      ja:{switchLanguage:'英語に切り替え',resetPhoto:'写真の調整をリセット',brandMeta:'写真を選んで、1枚にまとめる',introTitle:'写真を1枚のコラージュにまとめる',lead:'写真を整えて、JPEG・PNG・WebPとして端末に保存できます。',privacyBadge:'完全ローカル処理',inputTitle:'写真を追加',inputDescription:'JPEG / PNG / WebP、最大20枚',dropTitle:'写真をここにドロップ',dropMoreTitle:'ここにドロップ',dropBody:'またはボタンから複数の写真を選択してください。',choosePhotos:'写真を選択',fileFallback:'ファイルから選択',sessionNote:'写真はこのページを再読み込みすると消えます。ブラウザーへ自動保存しません。',loadingTitle:'写真を読み込んでいます',cancelImport:'読み込みをキャンセル',importCancelled:'読み込みをキャンセルしました。追加済みの写真や編集内容は変更していません。',helpImport:'読み込み中はキャンセルできます。キャンセルや全件失敗では追加済みの写真と編集履歴を保持します。再選択すると前の読み込みを中止し、新しい選択だけを追加します。',emptyTitle:'まだ写真がありません',emptyBody:'2枚以上の写真を追加すると、ここにコラージュのプレビューが表示されます。',previewTitle:'プレビュー',previewNote:'写真に合わせた配置',mobilePhotos:'写真',mobileLayout:'配置',mobileFinish:'仕上げ',mobileSave:'保存',savingAction:'保存中…',mobileNav:'スマートフォンの画面切替',historyTools:'編集履歴',undoAction:'元に戻す',redoAction:'やり直す',resetAction:'最初から',resetTitle:'最初からやり直しますか？',resetDescription:'追加した写真と現在の編集内容をクリアします。この操作はあとから「元に戻す」で復元できます。',resetConfirm:'最初からやり直す',cancel:'キャンセル',undone:'元に戻しました',redone:'やり直しました',resetDone:'編集内容をクリアしました',previewCanvasLabel:'コラージュプレビュー。選択写真は矢印キーで位置調整できます',exportTitle:'画像を保存',exportBody:'形式・解像度・画質を選んで端末に保存します。',format:'形式',resolution:'解像度',customResolution:'カスタム',longSide:'長辺',pixels:'px',quality:'画質',filename:'ファイル名',saveImage:'画像を保存',exporting:'画像を作成しています {current} / {total}',encoding:'画像を書き出しています',exportDone:'{width} × {height} · {format} · {size}',exportFailed:'画像を保存できませんでした。解像度を小さくしてもう一度お試しください。',exportMemoryFailed:'端末の画像処理用メモリが不足した可能性があります。出力解像度を下げてもう一度お試しください。',inputMemoryFailed:'画像を読み込むためのメモリが不足した可能性があります。枚数を減らすか、より小さい画像でお試しください。',saved:'画像を保存しました',resolutionLimited:'この比率では長辺を {max}px までに制限します。',webpUnsupported:'このブラウザーではWebP書き出しを利用できません。',finishTitle:'キャンバスと仕上げ',canvasRatio:'キャンバス比率',backgroundHex:'背景色の16進数',finishBody:'比率・余白・背景・角丸を調整します。',customRatio:'カスタム',customWidth:'幅',customHeight:'高さ',gap:'写真の間隔',outerMargin:'外側の余白',cornerRadius:'写真の角丸',background:'背景',transparentBackground:'背景を透明にする',adjustTitle:'写真を調整',adjustHint:'プレビュー上で写真をドラッグすると表示位置を変えられます。',displayMode:'表示方法',fill:'枠いっぱい',fit:'全体を表示',zoom:'拡大',makeHero:'この写真を大きく',normalSize:'通常サイズに戻す',heroBadge:'主役',rotatePhoto:'90°右に回転',sortPhotos:'並べ替え',sortPhotoNames:'ファイル名順に並べ替え',sortNameAscending:'名前順 A→Z',sortNameDescending:'名前順 Z→A',moveEarlier:'前へ移動',moveLater:'後ろへ移動',selectPhoto:'写真を選択',undo:'元に戻す',restored:'写真を元に戻しました',layoutsTitle:'おすすめの配置',layoutsBody:'写真を切り取りすぎない候補を優先しています。',moreLayouts:'別の配置を見る',moreLayoutsPage:'別の配置を見る ({current}/{total})',dragToReorder:'ドラッグして並べ替え',layoutOption:'配置 {index}',onePhotoTitle:'あと1枚追加してください',onePhotoBody:'2枚以上でコラージュのプレビューを作成できます。',photosTitle:'追加した写真',addMore:'写真を追加',removePhoto:'写真を削除',removeConfirmTitle:'写真を削除しますか？',removeConfirmBody:'「{name}」を削除します。',removeConfirmAction:'削除する',helpTitle:'使い方と注意事項',close:'閉じる',helpBasicsTitle:'基本操作',helpStep1:'「写真を選択」またはDrag & DropでJPEG / PNG / WebPを追加します。',helpStep2:'写真はドラッグ・矢印ボタンで並べ替えられます。ファイル名順の並べ替えや、各写真の90°回転もできます。削除するときは確認画面が表示されます。PCでは「元に戻す」で削除後も復元できます。',helpStep3:'配置を選んだ後、写真の見せ方とキャンバスの比率・余白・背景・角丸を調整できます。「写真の調整をリセット」で選択写真の位置・拡大率・表示方法・回転を戻せます。PCでは編集履歴から元に戻すこともできます。',helpStep4:'スマートフォンでは下部の「写真 / 配置 / 仕上げ / 保存」で画面を切り替えます。',helpStep5:'Ctrl / Cmd + Zで元に戻し、Ctrl / Cmd + Shift + Zでやり直せます。プレビューにフォーカスすると矢印キーで写真位置を調整できます。',helpPrivacyTitle:'プライバシー',helpPrivacyBody:'読み込んだ写真はブラウザー内で処理され、このアプリから外部サーバーへ送信されません。ランタイム通信も行いません。',helpNotesTitle:'注意事項',helpNoteSession:'写真や編集内容はブラウザーへ自動保存しません。ページを再読み込みすると現在の作業は失われます。',helpNoteLimit:'一度に扱える写真は20枚までです。',helpNoteVersion:'JPEG / PNG / WebPで保存できます。透明背景はPNGでのみ利用できます。出力画像には元写真のEXIF / GPSを引き継ぎません。',helpLocal:'対応形式: JPEG / PNG / WebP。ファイルは端末内だけで処理します。',footer:'写真の組み合わせはブラウザー内で完結',loaded:'{count}枚を追加しました',removed:'写真を削除しました',limit:'一度に使用できる写真は20枚までです。{count}枚は追加されませんでした。',partial:'{ok}枚を追加しました。{bad}枚は読み込めませんでした。',partialWithLimit:'{ok}枚を追加、{bad}枚は読み込めませんでした。上限に達したため残り{overflow}枚は確認していません。',failed:'選択した写真を読み込めませんでした。対応形式か、ファイルが破損していないか確認してください。',failedFilesTitle:'読み込めなかった写真',failedFileReason:'読み込みに失敗',unsupported:'対応していない形式です',decodeFailed:'画像を読み込めませんでした'},
-      en:{switchLanguage:'Switch to Japanese',resetPhoto:'Reset photo adjustment',brandMeta:'Choose photos and combine them',introTitle:'Combine photos into one collage',lead:'Finish the collage and save it to this device as JPEG, PNG, or WebP.',privacyBadge:'Fully local processing',inputTitle:'Add photos',inputDescription:'JPEG / PNG / WebP, up to 20',dropTitle:'Drop photos here',dropMoreTitle:'Drop here',dropBody:'Or choose multiple photos with the button.',choosePhotos:'Choose photos',fileFallback:'Choose from files',sessionNote:'Photos are not saved by the app. Reloading this page clears the current session.',loadingTitle:'Loading photos',cancelImport:'Cancel import',importCancelled:'Import cancelled. Existing photos and edits were kept.',helpImport:'You can cancel an import. Cancellation or a wholly failed import keeps existing photos and edit history. Choosing again stops the pending import and adds only the new selection.',emptyTitle:'No photos yet',emptyBody:'Add two or more photos to show a collage preview here.',previewTitle:'Preview',previewNote:'Photo-aware layout',mobilePhotos:'Photos',mobileLayout:'Layout',mobileFinish:'Finish',mobileSave:'Save',savingAction:'Saving…',mobileNav:'Mobile workflow navigation',historyTools:'Edit history',undoAction:'Undo',redoAction:'Redo',resetAction:'Start over',resetTitle:'Start over?',resetDescription:'Clear the added photos and current edits. You can restore this with Undo afterward.',resetConfirm:'Start over',cancel:'Cancel',undone:'Undone',redone:'Redone',resetDone:'Edits cleared',previewCanvasLabel:'Collage preview. Use arrow keys to reposition the selected photo.',exportTitle:'Save image',exportBody:'Choose format, resolution, and quality, then save to this device.',format:'Format',resolution:'Resolution',customResolution:'Custom',longSide:'Long side',pixels:'px',quality:'Quality',filename:'Filename',saveImage:'Save image',exporting:'Creating image {current} / {total}',encoding:'Encoding image',exportDone:'{width} × {height} · {format} · {size}',exportFailed:'Could not save the image. Try a smaller output resolution.',exportMemoryFailed:'The device may not have enough image-processing memory. Try a smaller output resolution.',inputMemoryFailed:'The device may not have enough memory to decode these photos. Try fewer or smaller images.',saved:'Image saved',resolutionLimited:'For this ratio, the long side is limited to {max}px.',webpUnsupported:'WebP export is not available in this browser.',finishTitle:'Canvas & finish',canvasRatio:'Canvas ratio',backgroundHex:'Background color hex value',finishBody:'Adjust ratio, spacing, background, and rounded corners.',customRatio:'Custom',customWidth:'Width',customHeight:'Height',gap:'Photo spacing',outerMargin:'Outer margin',cornerRadius:'Rounded corners',background:'Background',transparentBackground:'Transparent background',adjustTitle:'Adjust photo',adjustHint:'Drag the selected photo in the preview to change its visible position.',displayMode:'Display',fill:'Fill frame',fit:'Show all',zoom:'Zoom',makeHero:'Make this photo larger',normalSize:'Return to normal size',heroBadge:'Featured',rotatePhoto:'Rotate right 90°',sortPhotos:'Sort photos',sortPhotoNames:'Sort by filename',sortNameAscending:'Name A–Z',sortNameDescending:'Name Z–A',moveEarlier:'Move earlier',moveLater:'Move later',selectPhoto:'Select photo',undo:'Undo',restored:'Photo restored',layoutsTitle:'Suggested layouts',layoutsBody:'Candidates with less cropping are prioritized.',moreLayouts:'More layouts',moreLayoutsPage:'More layouts ({current}/{total})',dragToReorder:'Drag to reorder',layoutOption:'Layout {index}',onePhotoTitle:'Add one more photo',onePhotoBody:'Two or more photos are needed to create a collage preview.',photosTitle:'Added photos',addMore:'Add photos',removePhoto:'Remove photo',removeConfirmTitle:'Remove this photo?',removeConfirmBody:'Remove “{name}” from the collage?',removeConfirmAction:'Remove photo',helpTitle:'How to use & notes',close:'Close',helpBasicsTitle:'Basics',helpStep1:'Use Choose photos or Drag & Drop to add JPEG, PNG, or WebP images.',helpStep2:'Drag photos or use the arrow buttons to reorder them. You can also sort by filename or rotate a photo 90° at a time. Removing a photo asks for confirmation. On desktop, Undo can restore a removed photo.',helpStep3:'After choosing a layout, adjust each photo and finish the canvas with ratio, spacing, background, and rounded corners. Reset photo adjustment restores the selected photo’s crop, zoom, Fill mode, and rotation. On desktop, Undo can restore the previous adjustment.',helpStep4:'On smartphones, use the bottom Photos / Layout / Finish / Save bar to switch workflow pages.',helpStep5:'Use Ctrl / Cmd + Z to undo and Ctrl / Cmd + Shift + Z to redo. Focus the preview and use arrow keys to reposition the selected photo.',helpPrivacyTitle:'Privacy',helpPrivacyBody:'Photos are processed in this browser and are not sent to an external server by this app. The app makes no runtime network connections.',helpNotesTitle:'Notes',helpNoteSession:'Photos and edits are not automatically persisted. Reloading the page clears the current work.',helpNoteLimit:'Up to 20 photos can be used at once.',helpNoteVersion:'You can export JPEG, PNG, or WebP. Transparent background is available only for PNG. Source EXIF / GPS metadata is not copied to the exported image.',helpLocal:'Supported formats: JPEG / PNG / WebP. Files are processed on this device.',footer:'Photo collage creation stays in the browser',loaded:'Added {count} photos',removed:'Photo removed',limit:'Up to 20 photos can be used at once. {count} photos were not added.',partial:'Added {ok} photos. {bad} could not be loaded.',partialWithLimit:'Added {ok} photos; {bad} could not be loaded. {overflow} files were not checked because the limit was reached.',failed:'The selected photos could not be loaded. Check the format or whether the files are damaged.',failedFilesTitle:'Photos that could not be loaded',failedFileReason:'Could not load',unsupported:'Unsupported image format',decodeFailed:'Could not decode image'}
+      ja:{switchLanguage:'英語に切り替え',resetPhoto:'写真の調整をリセット',brandMeta:'写真の縦横比に合わせて自動配置',lead:'2〜20枚の写真を1枚にまとめます。',privacyBadge:'完全ローカル処理',inputTitle:'写真を追加',inputDescription:'JPEG / PNG / WebP',dropTitle:'写真をここにドロップ',dropMoreTitle:'ここにドロップ',choosePhotos:'写真を選択',fileFallback:'ファイルから選択',sessionNote:'写真はこのページを再読み込みすると消えます。ブラウザーへ自動保存しません。',loadingTitle:'写真を読み込んでいます',cancelImport:'読み込みをキャンセル',importCancelled:'読み込みをキャンセルしました。追加済みの写真や編集内容は変更していません。',helpImport:'読み込み中はキャンセルできます。キャンセルや全件失敗では追加済みの写真と編集履歴を保持します。再選択すると前の読み込みを中止し、新しい選択だけを追加します。',emptyTitle:'プレビュー',emptyBody:'写真を2枚以上選ぶと、ここに仕上がりが表示されます。',previewTitle:'プレビュー',previewNote:'写真に合わせた配置',mobilePhotos:'写真',mobileLayout:'配置',mobileFinish:'仕上げ',mobileSave:'保存',savingAction:'保存中…',mobileNav:'スマートフォンの画面切替',historyTools:'編集履歴',undoAction:'元に戻す',redoAction:'やり直す',resetAction:'最初から',resetTitle:'最初からやり直しますか？',resetDescription:'追加した写真と現在の編集内容をクリアします。この操作はあとから「元に戻す」で復元できます。',resetConfirm:'最初からやり直す',cancel:'キャンセル',undone:'元に戻しました',redone:'やり直しました',resetDone:'編集内容をクリアしました',previewCanvasLabel:'コラージュプレビュー。選択写真は矢印キーで位置調整できます',exportTitle:'画像を保存',exportBody:'形式・解像度・画質を選んで端末に保存します。',format:'形式',resolution:'解像度',customResolution:'カスタム',longSide:'長辺',pixels:'px',quality:'画質',filename:'ファイル名',saveImage:'画像を保存',exporting:'画像を作成しています {current} / {total}',encoding:'画像を書き出しています',exportDone:'{width} × {height} · {format} · {size}',exportFailed:'画像を保存できませんでした。解像度を小さくしてもう一度お試しください。',exportMemoryFailed:'端末の画像処理用メモリが不足した可能性があります。出力解像度を下げてもう一度お試しください。',inputMemoryFailed:'画像を読み込むためのメモリが不足した可能性があります。枚数を減らすか、より小さい画像でお試しください。',saved:'画像を保存しました',resolutionLimited:'この比率では長辺を {max}px までに制限します。',webpUnsupported:'このブラウザーではWebP書き出しを利用できません。',finishTitle:'キャンバスと仕上げ',canvasRatio:'キャンバス比率',backgroundHex:'背景色の16進数',finishBody:'比率・余白・背景・角丸を調整します。',customRatio:'カスタム',customWidth:'幅',customHeight:'高さ',gap:'写真の間隔',outerMargin:'外側の余白',cornerRadius:'写真の角丸',background:'背景',transparentBackground:'背景を透明にする',adjustTitle:'写真を調整',adjustHint:'「枠いっぱい」では写真をドラッグして位置を調整できます。',displayMode:'表示方法',fill:'枠いっぱい',fit:'全体を表示',zoom:'拡大',makeHero:'この写真を大きく',normalSize:'通常サイズに戻す',heroBadge:'主役',rotatePhoto:'90°右に回転',sortPhotos:'並べ替え',sortPhotoNames:'ファイル名順に並べ替え',sortNameAscending:'名前順 A→Z',sortNameDescending:'名前順 Z→A',moveEarlier:'前へ移動',moveLater:'後ろへ移動',selectPhoto:'写真を選択',undo:'元に戻す',restored:'写真を元に戻しました',layoutsTitle:'おすすめの配置',layoutsBody:'切り取る部分が少ない配置を優先します。',moreLayouts:'別の配置を見る',moreLayoutsPage:'別の配置を見る ({current}/{total})',dragToReorder:'ドラッグして並べ替え',layoutOption:'配置 {index}',onePhotoTitle:'あと1枚追加してください',onePhotoBody:'2枚以上でコラージュのプレビューを作成できます。',photosTitle:'追加した写真',addMore:'写真を追加',removePhoto:'写真を削除',removeConfirmTitle:'写真を削除しますか？',removeConfirmBody:'「{name}」を削除します。',removeConfirmAction:'削除する',helpTitle:'使い方と注意事項',close:'閉じる',
+        helpBasicsTitle:'基本操作',
+        helpPickDesktop:'JPEG・PNG・WebPの写真を2〜20枚選ぶか、写真の追加欄にドロップします。',
+        helpPickPhone:'「写真を選択」でJPEG・PNG・WebPの写真を2〜20枚選びます。写真が見つからないときは「ファイルから選択」を使います。',
+        helpOrder:'写真は矢印やファイル名順で並べ替えられます。左上のボタンで90°ずつ回転します。',
+        helpLayoutDesktop:'配置を選びます。プレビューで写真をドラッグすると位置を調整できます。',
+        helpLayoutPhone:'「配置」でレイアウトを選び、プレビューの写真を指で動かします。「仕上げ」で比率や余白を調整します。',
+        helpFit:'写真が切れるときは、その写真を選んで「全体を表示」にします。',
+        helpSaveDesktop:'形式やファイル名を確認して「画像を保存」を押します。',
+        helpSavePhone:'「保存」で形式やファイル名を確認し、画面下の「画像を保存」を押します。',
+        helpNotesTitle:'注意事項',
+        helpNoteSession:'写真や編集内容は自動保存されません。ページを閉じたり再読み込みしたりすると消えます。',
+        helpNoteExport:'背景を透明にできるのはPNGだけです。元の写真の位置情報などのEXIFデータは引き継ぎません。',
+        helpPrivacyBody:'写真は端末内で処理し、外部に送信しません。',
+        helpKeys:'プレビューでは矢印キーで写真を移動できます。Ctrl / Cmd + Zで元に戻し、Shiftを加えるとやり直せます。',
+        buildInfo:'アプリ情報',
+        appVersion:'バージョン',
+        appLicense:'ライセンス',
+        builtAt:'生成日時',
+        licenseTextTitle:'ライセンス全文',
+        loaded:'{count}枚を追加しました',removed:'写真を削除しました',limit:'一度に使用できる写真は20枚までです。{count}枚は追加されませんでした。',partial:'{ok}枚を追加しました。{bad}枚は読み込めませんでした。',partialWithLimit:'{ok}枚を追加、{bad}枚は読み込めませんでした。上限に達したため残り{overflow}枚は確認していません。',failed:'選択した写真を読み込めませんでした。対応形式か、ファイルが破損していないか確認してください。',failedFilesTitle:'読み込めなかった写真',failedFileReason:'読み込みに失敗',unsupported:'対応していない形式です',decodeFailed:'画像を読み込めませんでした'},
+      en:{switchLanguage:'Switch to Japanese',resetPhoto:'Reset photo adjustment',brandMeta:'Automatic photo layouts',lead:'Combine 2–20 photos into one image.',privacyBadge:'Fully local processing',inputTitle:'Add photos',inputDescription:'JPEG / PNG / WebP',dropTitle:'Drop photos here',dropMoreTitle:'Drop here',choosePhotos:'Choose photos',fileFallback:'Choose from files',sessionNote:'Photos are not saved by the app. Reloading this page clears the current session.',loadingTitle:'Loading photos',cancelImport:'Cancel import',importCancelled:'Import cancelled. Existing photos and edits were kept.',helpImport:'You can cancel an import. Cancellation or a wholly failed import keeps existing photos and edit history. Choosing again stops the pending import and adds only the new selection.',emptyTitle:'Preview',emptyBody:'Choose at least two photos to preview your collage.',previewTitle:'Preview',previewNote:'Photo-aware layout',mobilePhotos:'Photos',mobileLayout:'Layout',mobileFinish:'Finish',mobileSave:'Save',savingAction:'Saving…',mobileNav:'Mobile workflow navigation',historyTools:'Edit history',undoAction:'Undo',redoAction:'Redo',resetAction:'Start over',resetTitle:'Start over?',resetDescription:'Clear the added photos and current edits. You can restore this with Undo afterward.',resetConfirm:'Start over',cancel:'Cancel',undone:'Undone',redone:'Redone',resetDone:'Edits cleared',previewCanvasLabel:'Collage preview. Use arrow keys to reposition the selected photo.',exportTitle:'Save image',exportBody:'Choose format, resolution, and quality, then save to this device.',format:'Format',resolution:'Resolution',customResolution:'Custom',longSide:'Long side',pixels:'px',quality:'Quality',filename:'Filename',saveImage:'Save image',exporting:'Creating image {current} / {total}',encoding:'Encoding image',exportDone:'{width} × {height} · {format} · {size}',exportFailed:'Could not save the image. Try a smaller output resolution.',exportMemoryFailed:'The device may not have enough image-processing memory. Try a smaller output resolution.',inputMemoryFailed:'The device may not have enough memory to decode these photos. Try fewer or smaller images.',saved:'Image saved',resolutionLimited:'For this ratio, the long side is limited to {max}px.',webpUnsupported:'WebP export is not available in this browser.',finishTitle:'Canvas & finish',canvasRatio:'Canvas ratio',backgroundHex:'Background color hex value',finishBody:'Adjust ratio, spacing, background, and rounded corners.',customRatio:'Custom',customWidth:'Width',customHeight:'Height',gap:'Photo spacing',outerMargin:'Outer margin',cornerRadius:'Rounded corners',background:'Background',transparentBackground:'Transparent background',adjustTitle:'Adjust photo',adjustHint:'In Fill frame mode, drag a photo in the preview to reposition it.',displayMode:'Display',fill:'Fill frame',fit:'Show all',zoom:'Zoom',makeHero:'Make this photo larger',normalSize:'Return to normal size',heroBadge:'Featured',rotatePhoto:'Rotate right 90°',sortPhotos:'Sort photos',sortPhotoNames:'Sort by filename',sortNameAscending:'Name A–Z',sortNameDescending:'Name Z–A',moveEarlier:'Move earlier',moveLater:'Move later',selectPhoto:'Select photo',undo:'Undo',restored:'Photo restored',layoutsTitle:'Suggested layouts',layoutsBody:'Layouts that crop less appear first.',moreLayouts:'More layouts',moreLayoutsPage:'More layouts ({current}/{total})',dragToReorder:'Drag to reorder',layoutOption:'Layout {index}',onePhotoTitle:'Add one more photo',onePhotoBody:'Two or more photos are needed to create a collage preview.',photosTitle:'Added photos',addMore:'Add photos',removePhoto:'Remove photo',removeConfirmTitle:'Remove this photo?',removeConfirmBody:'Remove “{name}” from the collage?',removeConfirmAction:'Remove photo',helpTitle:'How to use & notes',close:'Close',
+        helpBasicsTitle:'How to make a collage',
+        helpPickDesktop:'Choose 2–20 JPEG, PNG or WebP photos, or drop them in the photo picker.',
+        helpPickPhone:'Tap Choose photos to add 2–20 JPEG, PNG or WebP images. If a photo is missing, try Choose from files.',
+        helpOrder:'Use the arrows or sort by filename to reorder photos. The top-left button rotates a photo 90° at a time.',
+        helpLayoutDesktop:'Choose a layout, then drag a photo in the preview to reposition it.',
+        helpLayoutPhone:'Choose a layout in Layout and drag photos in the preview. Open Finish to change the aspect ratio and spacing.',
+        helpFit:'If a photo is cropped, select it and choose Show all.',
+        helpSaveDesktop:'Check the format and filename, then choose Save image.',
+        helpSavePhone:'Open Save, check the format and filename, then tap Save image at the bottom.',
+        helpNotesTitle:'Notes',
+        helpNoteSession:'Photos and edits are not saved automatically. Closing or reloading this page clears your work.',
+        helpNoteExport:'Only PNG supports a transparent background. The saved image does not copy EXIF data such as GPS coordinates.',
+        helpPrivacyBody:'Photos stay on your device. The app never uploads them.',
+        helpKeys:'Use the arrow keys in the preview to move a photo. Press Ctrl / Cmd + Z to undo and add Shift to redo.',
+        buildInfo:'About this app',
+        appVersion:'Version',
+        appLicense:'License',
+        builtAt:'Built at',
+        licenseTextTitle:'Full license text',
+        loaded:'Added {count} photos',removed:'Photo removed',limit:'Up to 20 photos can be used at once. {count} photos were not added.',partial:'Added {ok} photos. {bad} could not be loaded.',partialWithLimit:'Added {ok} photos; {bad} could not be loaded. {overflow} files were not checked because the limit was reached.',failed:'The selected photos could not be loaded. Check the format or whether the files are damaged.',failedFilesTitle:'Photos that could not be loaded',failedFileReason:'Could not load',unsupported:'Unsupported image format',decodeFailed:'Could not decode image'}
     };
     const els={photoSortSelect:document.getElementById('photoSortSelect'),cancelImportButton:document.getElementById('cancelImportButton'),undoButton:document.getElementById('undoButton'),redoButton:document.getElementById('redoButton'),resetButton:document.getElementById('resetButton'),resetDialog:document.getElementById('resetDialog'),closeResetButton:document.getElementById('closeResetButton'),cancelResetButton:document.getElementById('cancelResetButton'),confirmResetButton:document.getElementById('confirmResetButton'),languageButton:document.getElementById('languageButton'),helpButton:document.getElementById('helpButton'),helpDialog:document.getElementById('helpDialog'),closeHelpButton:document.getElementById('closeHelpButton'),fileInput:document.getElementById('fileInput'),fileFallbackInput:document.getElementById('fileFallbackInput'),chooseButton:document.getElementById('chooseButton'),dropZone:document.getElementById('dropZone'),photoCountPill:document.getElementById('photoCountPill'),statusStrip:document.getElementById('statusStrip'),statusText:document.getElementById('statusText'),loadingState:document.getElementById('loadingState'),loadingProgress:document.getElementById('loadingProgress'),emptyState:document.getElementById('emptyState'),readyArea:document.getElementById('readyArea'),photoGrid:document.getElementById('photoGrid'),failedFiles:document.getElementById('failedFiles'),failedFilesList:document.getElementById('failedFilesList'),previewCanvas:document.getElementById('previewCanvas'),previewMessage:document.getElementById('previewMessage'),layoutPicker:document.getElementById('layoutPicker'),layoutOptions:document.getElementById('layoutOptions'),moreLayoutsButton:document.getElementById('moreLayoutsButton'),adjustPanel:document.getElementById('adjustPanel'),selectedPhotoName:document.getElementById('selectedPhotoName'),fillButton:document.getElementById('fillButton'),fitButton:document.getElementById('fitButton'),zoomRange:document.getElementById('zoomRange'),zoomValue:document.getElementById('zoomValue'),heroButton:document.getElementById('heroButton'),resetPhotoButton:document.getElementById('resetPhotoButton'),previewStage:document.getElementById('previewStage'),finishPanel:document.getElementById('finishPanel'),ratioGrid:document.getElementById('ratioGrid'),customRatioRow:document.getElementById('customRatioRow'),customRatioWidth:document.getElementById('customRatioWidth'),customRatioHeight:document.getElementById('customRatioHeight'),gapRange:document.getElementById('gapRange'),gapValue:document.getElementById('gapValue'),marginRange:document.getElementById('marginRange'),marginValue:document.getElementById('marginValue'),radiusRange:document.getElementById('radiusRange'),radiusValue:document.getElementById('radiusValue'),backgroundColor:document.getElementById('backgroundColor'),backgroundHex:document.getElementById('backgroundHex'),transparentBackground:document.getElementById('transparentBackground'),finishPreviewCanvas:document.getElementById('finishPreviewCanvas'),savePreviewCanvas:document.getElementById('savePreviewCanvas'),appMobileBottomBar:document.getElementById('appMobileBottomBar'),exportPanel:document.getElementById('exportPanel'),formatGrid:document.getElementById('formatGrid'),resolutionGrid:document.getElementById('resolutionGrid'),customResolutionRow:document.getElementById('customResolutionRow'),customLongSide:document.getElementById('customLongSide'),exportDimensions:document.getElementById('exportDimensions'),qualityField:document.getElementById('qualityField'),qualityRange:document.getElementById('qualityRange'),qualityValue:document.getElementById('qualityValue'),filenameExtension:document.getElementById('filenameExtension'),exportButton:document.getElementById('exportButton'),exportProgress:document.getElementById('exportProgress'),exportResult:document.getElementById('exportResult'),appToast:document.getElementById('appToast'),appToastMessage:document.getElementById('appToastMessage'),appToastAction:document.getElementById('appToastAction'),outputFilename:document.getElementById('outputFilename')};
     const removeDialog={root:document.getElementById('removePhotoDialog'),description:document.getElementById('removePhotoDescription'),cancel:document.getElementById('cancelRemovePhotoButton'),confirm:document.getElementById('confirmRemovePhotoButton'),close:document.getElementById('closeRemovePhotoButton')};
@@ -1426,12 +1567,24 @@
       if(next)state.selectedLayoutId=next.id;commitHistory(historyBefore);renderLayoutChoices();renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}));
     });
     ['dragenter','dragover'].forEach(type=>els.dropZone.addEventListener(type,e=>{e.preventDefault();e.stopPropagation();els.dropZone.classList.add('dragover')}));['dragleave','drop'].forEach(type=>els.dropZone.addEventListener(type,e=>{e.preventDefault();e.stopPropagation();els.dropZone.classList.remove('dragover')}));els.dropZone.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
-    els.languageButton.addEventListener('click',()=>{state.lang=state.lang==='ja'?'en':'ja';applyLanguage()});els.helpButton.addEventListener('click',()=>els.helpDialog.showModal());els.closeHelpButton.addEventListener('click',()=>els.helpDialog.close());els.helpDialog.addEventListener('click',e=>{if(e.target===els.helpDialog)els.helpDialog.close()});
+    document.getElementById('versionBadge').textContent='v'+APP_CONFIG.version;
+    document.getElementById('buildVersion').textContent=APP_CONFIG.version;
+    const buildDate=new Date(BUILD_MANIFEST.generatedAtUtc||'');
+    document.getElementById('builtAt').textContent=Number.isFinite(buildDate.getTime())
+      ? buildDate.toISOString().slice(0,16).replace('T',' ')+' UTC' : '—';
+    els.languageButton.addEventListener('click',()=>{state.lang=state.lang==='ja'?'en':'ja';applyLanguage()});
+    els.helpButton.addEventListener('click',()=>{
+      els.helpDialog.showModal();
+      els.helpDialog.querySelector('.dialog-body').scrollTop=0;
+    });
+    els.closeHelpButton.addEventListener('click',()=>els.helpDialog.close());
+    els.helpDialog.addEventListener('click',e=>{if(e.target===els.helpDialog)els.helpDialog.close()});
     els.outputFilename.value=state.outputFilename;
     initialHistorySignature=historySignature(captureHistoryState());updateHistoryControls();
     // Keep one set of live controls: on wide screens move it beside the preview;
     // on phones/tablets restore it to the original mobile pages.
-    const desktopEditorQuery=window.matchMedia('(min-width: 921px)');
+    // Short, wide touch screens use the four mobile pages, not the desktop hosts.
+    const desktopEditorQuery=window.matchMedia('(min-width:921px) and (not ((max-height:520px) and (pointer:coarse)))');
     const desktopEditorHost=document.getElementById('desktopEditorControls');
     const desktopExportHost=document.getElementById('desktopExportHost');
     const editorPanels=[

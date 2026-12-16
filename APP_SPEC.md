@@ -5,7 +5,7 @@
 - **Name:** Photo Collage / 写真コラージュ
 - **Slug:** `photo-collage`
 - **Repository:** `ttomohisa/htmlapps-photo-collage`
-- **Current development version:** `1.1.0`
+- **Current development version:** `1.1.1`
 - **One-sentence purpose:** 複数の写真を読み込み、写真に合ったレイアウトで1枚のコラージュ画像にまとめる。
 - **Primary users:** 家族・旅行・イベント・商品・作業写真など、数枚の写真を手早く1枚にまとめたい一般ユーザー。
 
@@ -158,18 +158,18 @@ HEIC / HEIFはv1.0.0では正式対応しない。
 
 ## 9. Desktop UX target
 
-基本は写真一覧 / プレビュー / 設定の3領域。狭い幅では2カラム以下へ縮退し、3カラムを無理に維持しない。
+幅921px以上では左に写真・配置・仕上げ、右にプレビューと保存設定を置く。高さ480px以下のPCでは右側を固定せず、ページをスクロールして保存ボタンまで操作できるようにする。幅601〜920pxでは縦に並べる。いずれも下記のスマートフォン表示を優先する。
 
 ## 10. Smartphone UX target
 
-v0.6.0でテンプレート標準 `mobile-bottom-bar` を利用し、以下の4ページに分ける。
+幅600px以下、または高さ520px以下で主なポインターがタッチの場合は、`mobile-bottom-bar` で以下の4ページを切り替える。横向きで幅が921px以上になっても、設定をPC用の非表示領域に移さない。
 
 - 写真
-- レイアウト
+- 配置
 - 仕上げ
 - 保存
 
-PC版を単純縦積みしたUIにしない。safe-area、固定UI重なり、360px幅、長いファイル名を確認する。
+「写真を選択」と「ファイルから選択」を表示し、ドロップの案内や履歴操作は表示しない。セーフエリア、画面下の固定バーとの重なり、320px幅、長いファイル名を確認する。
 
 ## 11. Accessibility
 
@@ -666,10 +666,14 @@ CI成功だけで実機stressや制限付き環境の `file://` browser smokeを
 - Reset photo adjustment returns only the selected photo to centered crop, 100% zoom, and Fill mode. It preserves the File reference, photo ID, order, selected layout, and featured status.
 - Reset is a single Undo / Redo step. Already-default, missing, single-photo, and exporting states disable it; no-op calls do not change history. Crop, zoom, mode, selection, and export transitions update its availability.
 - Output naming is stable across blur and save: strip stacked image suffixes and exposed trailing dots/spaces, sanitize invalid characters, and prefix Windows-reserved stems even when followed by another extension.
-- The header shows v1.0.1. EN / JA keeps the destination language visible and names that destination in a localized aria-label and title. Help and the truthful Fully local processing / 完全ローカル処理 badges remain localized.
+- EN / JA shows the destination language and names it in a localized aria-label and title. The current Help and version placement is specified below.
 - Keep the dependency-free, single-HTML, CSP, original-source export, orientation-aware decode, and existing Cloudflare preview/cleanup contracts.
 - The release regression includes adjustment reset/history, control availability, localized header names, and filename regression tests. Real-browser QA verifies native file selection, EXIF orientation, Fill/Fit geometry, and saved output pixels/dimensions separately.
 
-## Informational footer on smartphones
+## 23. App identity, Help and build information
 
-Hide only the main informational footer using the existing smartphone layout query `(max-width:600px), (max-height:520px) and (pointer:coarse)`. Preserve functional navigation, desktop footer, existing local-processing wording and Help content. No build information is added.
+- Keep the app icon, Photo Collage title, destination language and question-mark Help button in the header. Do not show a version there.
+- The opening line states the photo count and result. Desktop shows the local-processing badge, drop instructions, and a footer with the version, MIT License and repository link. The mobile layout omits these extras, not the bottom navigation.
+- Keep the literal `versionBadge` release marker inside the footer in both the template and generated readable HTML. It must match `app.config.json` for the release workflow.
+- End Help with a separate, expandable ⓘ About this app / アプリ情報 section on all screens. Show the configured version, MIT License and full license text, and the actual build time in UTC from `BUILD_MANIFEST.generatedAtUtc`.
+- While Help is open, scroll the dialog body rather than the background. The close button, Escape and backdrop close Help and return focus to the trigger.

@@ -145,12 +145,15 @@ test('language button names the destination in the current language and Help sta
   assert(source.includes("els.resetPhotoButton.addEventListener('click',resetPhotoAdjustment)"));
 });
 
-test('header keeps 44-pixel language and Help targets without hiding the version', () => {
+test('header keeps 44-pixel language and Help targets, with build details outside the header', () => {
   assert.match(source, /\.language-button\{[^}]*min-width:44px[^}]*min-height:44px/);
   assert.match(source, /\.header-icon-button\{[^}]*width:44px[^}]*height:44px/);
   assert.match(source, /\.header-actions\{[^}]*flex-shrink:0/);
   assert.match(source, /\.brand-name\{[^}]*display:flex/);
-  assert.match(source, /\.version-badge\{[^}]*flex-shrink:0/);
+  const header = block('<header', '</header>');
+  assert.equal(header.includes('versionBadge'), false);
+  assert.equal(header.includes('helpButton'), true);
+  assert.equal(block('<footer>', '</footer>').includes('versionBadge'), true);
 });
 
 test('export lock makes all editor sections inert and restores them', () => {

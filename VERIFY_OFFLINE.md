@@ -1,34 +1,23 @@
-# Offline Verification
+# Photo Collage: offline verification
 
-1. Run `build-standalone.bat`.
-2. Open `dist/index.html` and `dist/index.self-extract.html` directly.
-3. Open browser developer tools and clear the Network panel.
-4. Enable offline mode or disconnect the device.
-5. Reload the local HTML.
-6. Exercise every core input, editing, preview, worker, and export flow.
-7. Confirm there is no failed external resource request and no console error.
-8. Change the suggested output filename, export, and confirm both the filename and file contents are correct.
-9. If the app can replace its primary input while processing, change the input mid-process and confirm no stale result from the old input appears.
-10. Confirm output files still open correctly.
+Open `photo-collage.html` directly in your browser. A local server is not needed. After a build, repeat the checks with both `dist/index.html` (the same readable file) and `dist/index.self-extract.html`. Use synthetic or disposable photos; edits disappear when you reload.
 
-For GitHub Pages, one initial request downloads the HTML. Clear the Network panel after the page has loaded, then test the complete app flow.
+1. Disconnect the network. Clear the browser's Network and Console panels and reload the local file. For GitHub Pages, load the HTML while online first, then disconnect without reloading.
+2. Switch between Japanese and English. The header should show a language switch and a question mark, not the version. Open Help by keyboard and expand **About this app**. Check the version against `app.config.json`, the license text against `LICENSE` and the UTC time against the generated build manifest. At 320 × 568 and in landscape, scroll to the last line without moving the page behind the dialog. Try Escape, the close button and a click outside.
+3. On desktop, use the picker and drop photos. On a phone, try **Choose photos** and **Choose from files**. Check that the bottom bar remains available, but the informational footer and the desktop drop prompt are absent. The optional desktop GitHub link opens an external site; no app feature needs it.
+4. Add a damaged file with two or more valid JPEG, PNG or WebP files. The damaged file should be named and the valid photos should appear. Start another batch, cancel it and check that the previous photos and edits are intact.
+5. Reorder, rotate, try another layout, zoom a photo and move it in the preview. Check **Show all**. Test Undo and Redo on desktop. Choose a portrait ratio and confirm the whole preview fits. In a short desktop window, scroll until you can use **Save image**. In touch landscape (e.g. 1024 × 390), verify the Layout, Finish and Save controls are present on their own tabs.
+6. Set 4:3 and a 1080 px long edge. Change the filename, then save JPEG, PNG and, when the browser supports encoding it, WebP. On a phone tap **Save**, then **Save image**. Reopen each file: verify the filename, format, dimensions (1080 × 810), crop, order and rotation. Only PNG can have a transparent background.
+7. Check for zero app-initiated HTTP(S) requests during editing and export, and no unexpected console errors. Reload after saving. No photos or edits should return.
 
+## Automated checks
 
-## Self-extracting variant
+Run the build and release checks in [README.md](README.md#development-and-build-layout). With Playwright and its Chromium browser available to Node, also run:
 
-Open `dist/index.html` first and confirm that the browser favicon and upper-left application brand icon use the same artwork from `assets/favicon.svg`. Then open `dist/index.self-extract.html` directly, confirm that the loading screen text is readable, the same favicon as `dist/index.html` is visible, and the loading screen disappears. Repeat the same offline checks and verify that the browser console contains no decompression or CSP errors. `scripts/verify-self-extract.ps1` also enforces an ASCII-only loader and byte-for-byte restoration of the readable HTML.
-## Optional WebRTC QR pairing component
+```sh
+node --test tests/mobile-footer.test.cjs
+node scripts/mobile-footer.browser.cjs
+node scripts/photo-collage-browser-smoke.cjs
+```
 
-The starter does not enable WebRTC by default. If the application copies `components/webrtc-qr-pairing.html`, verify the connection behavior separately in addition to the normal no-CDN/API checks:
-
-1. Confirm `RTCPeerConnection` is created with `iceServers: []`.
-2. Confirm no signaling server, STUN, TURN, WebSocket, fetch/XHR API, or runtime CDN was added.
-3. Complete a host → joining device → host QR exchange on the same reachable LAN.
-4. Confirm Offer/Answer QR data is not shown until ICE gathering reaches `complete`.
-5. Deny camera permission and confirm the manual copy/paste signaling fallback remains usable.
-6. Test connect → disconnect → reconnect repeatedly so stale PeerConnection/DataChannel events do not corrupt the next attempt.
-7. Test a pre-connect joining-side ICE failure and confirm the Answer QR is regenerated with a fresh PeerConnection/session.
-8. Force a network failure (for example, a guest network or client-isolation environment) and confirm diagnostics explain candidate/route state without exposing IP addresses.
-
-`connect-src 'none'` remains expected. The direct WebRTC DataChannel is intentional peer-to-peer application traffic, not a hidden runtime dependency.
-
+The browser scripts use synthetic images and write screenshots under `test-results/`. Browser emulation does not verify the phone's native photo picker, share sheet, or memory limits.

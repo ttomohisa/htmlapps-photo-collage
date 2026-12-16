@@ -6,7 +6,7 @@
 
 [日本語版 README](README.ja.md)
 
-A privacy-focused, single-HTML photo collage app that combines 2–20 JPEG, PNG, or WebP images directly in the browser. It suggests layouts based on the photos, lets you adjust the result, and exports JPEG, PNG, or WebP without uploading selected photos to an application server.
+Combine 2–20 photos into one image. Photo Collage suggests layouts based on the shape of each photo. Adjust the framing and save a JPEG, PNG, or WebP without uploading your photos.
 
 ## 🚀 Live demo
 
@@ -18,13 +18,12 @@ GitHub Pages delivers the initial HTML. After it loads, photo decoding, thumbnai
 
 ## Features
 
-On desktop, photo ordering, layout, and canvas adjustments sit in a left rail beside a sticky preview, with export settings below. Undo, Redo, and Start over are alongside the preview title on desktop only. On smartphones, the four workflow pages remain, without history controls.
-
+On wide screens, edit photos on the left and preview and save on the right. In short windows, scroll down to reach all the save settings. Desktop also has Undo, Redo, and Start over above the preview. Phones use four tabs without history controls.
 
 - **Photo-aware layout suggestions** — Add 2–20 photos and choose from layouts scored against the actual photo aspect ratios instead of starting from a blank canvas.
 - **More layouts when you want another arrangement** — Additional candidate pages are available for larger photo sets, and switching pages immediately updates the preview.
 - **Reorder photos naturally** — Use desktop Drag & Drop, a touch-friendly drag handle, the move buttons, or sort by filename (A–Z / Z–A with natural number ordering).
-- **Adjust each photo without a free-form editor** — Rotate by 90° per tap, change crop position, 1×–3× zoom, Fill / Fit, or mark one photo as the featured image. The rotation also affects the suggested layouts and saved image.
+- **Adjust each photo without a free-form editor** — Rotate by 90° per tap, change crop position, 1×–3× zoom, Fill frame / Show all, or mark one photo as the featured image. The rotation also affects the suggested layouts and saved image.
 - **Reset one photo’s adjustment** — Return the selected photo to centered Fill at 100% zoom and its original orientation without changing its featured status or order. On desktop, Undo restores the previous adjustment.
 - **Finish the canvas quickly** — Start at 4:3 or choose 1:1, 4:5, 9:16, 16:9, 3:2, 4:3, or a custom ratio, then adjust spacing, outer margin, background, transparency, and rounded corners.
 - **Export from the original photos** — Save as JPEG, PNG, or WebP at 1080, 2160, 4096px, or a custom long-side size.
@@ -61,21 +60,23 @@ Failed image decodes do not occupy one of the 20 photo slots: the app checks lat
 
 ## Usage
 
-1. Add 2–20 JPEG, PNG, or WebP photos with the file picker or Drag & Drop.
+1. Select **Choose photos** and pick 2–20 JPEG, PNG, or WebP photos. On desktop, you can also drop them into the photo area.
 2. Choose a suggested layout. When more candidate pages are available, use **More layouts**.
 3. Reorder photos manually or sort by filename (A–Z / Z–A). Use the circular arrow on a photo card to rotate it 90° clockwise.
-4. Select a photo to adjust crop position, zoom, Fill / Fit, or featured-photo status.
+4. Drag a photo in the preview to adjust the crop, change the zoom, or choose **Show all** to keep the whole photo in its frame.
 5. Adjust the canvas ratio, photo spacing, outer margin, background, transparency, and rounded corners.
 6. Choose JPEG, PNG, or WebP, then set the output resolution and quality.
 7. Edit the output filename if needed and select **Save image**.
 
 While photos load, select **Cancel import** to keep your current collage. A new selection stops the pending batch. Unsupported or damaged files are listed by name; valid photos from the same completed batch are still added. A cancelled or wholly failed batch does not clear the last export details.
 
-Use **Reset photo adjustment** to reset only the selected photo, or **Undo** to restore its previous adjustment. It is unavailable when the photo is already at its defaults or while exporting.
+Use **Reset photo adjustment** to reset only the selected photo, or **Undo** on desktop to restore its previous adjustment. It is unavailable when the photo is already at its defaults or while exporting.
 
 The default canvas ratio is **4:3**. Transparent background is available for PNG export.
 
-### Keyboard shortcuts
+Open **? → How to use & notes → About this app** for the version, MIT license text, and UTC build time. The desktop footer also links to the source on GitHub.
+
+### Keyboard shortcuts (desktop)
 
 | Shortcut | Action |
 | --- | --- |
@@ -88,7 +89,7 @@ The default canvas ratio is **4:3**. Transparent background is available for PNG
 
 ## Smartphone workflow
 
-On narrow smartphone layouts, the fixed bottom bar separates the workflow into four pages:
+If a photo is missing from the photo picker, try **Choose from files**. Use the bottom bar to switch between four pages:
 
 - **Photos** — add, review, rotate, sort by filename, reorder manually, and remove photos.
 - **Layout** — choose a layout and adjust individual photos.
@@ -149,12 +150,12 @@ The generated application keeps selected photos and edit state in the browser se
 - Photos and edit state are not automatically persisted to localStorage, IndexedDB, or Cache Storage.
 - Exported images are newly encoded from Canvas. Source EXIF, GPS, camera metadata, and original filenames are not intentionally copied into the exported image.
 
-The GitHub Pages version still needs the initial HTML request. To use the app with the network disconnected, open the generated standalone HTML locally.
+The GitHub Pages version still needs the initial HTML request. To use the app offline, open the downloaded HTML directly. See the [offline checklist](VERIFY_OFFLINE.md). The optional GitHub link opens an external page only when you follow it.
 
 ## Limitations
 
 - 2–20 photos per collage.
-- Input: JPEG, PNG, and WebP. HEIC / HEIF is not officially supported in v1.0.0.
+- Input: JPEG, PNG, and WebP. HEIC / HEIF is not officially supported.
 - No text, stickers, filters, background removal, free placement, arbitrary-angle rotation, cloud project storage, or collaboration.
 - Custom canvas ratios are limited to 1:10 through 10:1.
 - Export is limited to 8192px on either edge and 32MP total.
