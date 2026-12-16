@@ -5,7 +5,7 @@
 - **Name:** Photo Collage / 写真コラージュ
 - **Slug:** `photo-collage`
 - **Repository:** `ttomohisa/htmlapps-photo-collage`
-- **Current development version:** `1.1.1`
+- **Current development version:** `1.1.2`
 - **One-sentence purpose:** 複数の写真を読み込み、写真に合ったレイアウトで1枚のコラージュ画像にまとめる。
 - **Primary users:** 家族・旅行・イベント・商品・作業写真など、数枚の写真を手早く1枚にまとめたい一般ユーザー。
 
@@ -677,3 +677,13 @@ CI成功だけで実機stressや制限付き環境の `file://` browser smokeを
 - Keep the literal `versionBadge` release marker inside the footer in both the template and generated readable HTML. It must match `app.config.json` for the release workflow.
 - End Help with a separate, expandable ⓘ About this app / アプリ情報 section on all screens. Show the configured version, MIT License and full license text, and the actual build time in UTC from `BUILD_MANIFEST.generatedAtUtc`.
 - While Help is open, scroll the dialog body rather than the background. The close button, Escape and backdrop close Help and return focus to the trigger.
+
+
+## 24. Photo replacement, Save inspection, and layout thumbnails (1.1.2)
+
+- A photo card offers a single-photo replacement picker. Keep the slot ID, order, any featured flag, and the actual selected layout rectangles. Re-score alternatives with the new aspect ratio, but keep the selected geometry until the user deliberately chooses a different arrangement or changes the composition (e.g. number/order of photos, rotation, ratio).
+- Keep display mode and zoom. The replacement starts in its own decoded orientation; do not inherit an old file's manual rotation. In Fill frame, transfer the normalized center of the visible part of the old photo, then clamp to the reachable crop of the new photo. Center any axis with no extra space. Show all centers the replacement.
+- Only a valid decoded image commits. Native picker cancellation, explicit cancellation during decode, unreadable/unsupported input, or obsolete work must not change the original, saved-result display, or history. Addition, reset, reorder or undo must not allow a late result to overwrite a newer slot state. Undo/Redo on desktop includes both the file and the exact geometry.
+- A photo slot's identity and its current thumbnail URL are separate. Cache decoded previews by the URL and release old decoded images when unused. Keep source files and thumbnail URLs reachable from current state or bounded history only. JPEG uses a compact, opaque preview; PNG/WebP keep alpha. Both are limited to 360 px per edge.
+- On the mobile Save tab, Enlarge preview temporarily moves the finished preview canvas into a modal. The initial view fits the modal; users can zoom up to 4× relative to fit and pan by scrolling or keyboard, then fit or close. Closing restores the canvas and trigger focus. It must not change the composition, history, output resolution, filename, or download action.
+- Layout tiles render the same per-photo and canvas geometry as the main preview, without its active-photo outline. Reuse the preview cache and skip hidden pages. Paint at most six 240 px tiles per batch, coalesce rapid edits, and discard stale jobs. Never decode full-size images or encode an export to draw a tile.

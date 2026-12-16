@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 1.1.2 - 2026-12-16
+
+### Added
+- Replace a single photo in the same frame without rearranging the collage. Desktop Undo and Redo restore the original or replacement.
+- Enlarge and pan the finished preview from Save on a phone without changing the saved image.
+- Show each layout candidate with the current crop, zoom, fit and canvas finish.
+
 ### Changed
 - Move the version out of the header. Help now includes the version, MIT license text and UTC build time. Desktop keeps the release marker and repository link in the footer.
 - Shorten the Japanese and English introduction and match Help to the available controls, including the second file picker on phones. Refresh all four screenshots.

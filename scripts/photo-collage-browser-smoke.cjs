@@ -4,6 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {chromium}=require('playwright');
+const {runEditorChecks}=require('./photo-collage-editor.browser.cjs');
 
 const evidence=path.resolve('test-results/photo-collage-smoke');
 const url=pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href;
@@ -46,6 +47,8 @@ async function takeScreenshots(browser){
       await page.locator('#appToast.show').waitFor({state:'hidden'});
       for(const language of ['ja','en']){
         await enterLanguage(page,language);
+        if(!kind)await page.waitForFunction(()=>document.querySelectorAll('canvas.layout-thumb[data-rendered="true"]').length===6);
+        assert.equal(await page.locator('#openPreviewInspect').isVisible(),false,'the phone-only inspect button is absent on the desktop and Photos tab');
         const name='screenshot'+kind+(language==='en'?'-en':'')+'.png';
         await page.screenshot({path:path.join(evidence,name),animations:'disabled'});
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,name+': overflow');
@@ -287,9 +290,14 @@ async function runDesktopEditorLayout(browser){
     assert.equal(stickyScrolled.position,'sticky','preview column follows the page');
     assert(stickyScrolled.top>=8&&stickyScrolled.top<=24,'preview must remain pinned while scrolling the left editor');
     await page.evaluate(()=>window.scrollTo(0,0));
-    const thumbs=await page.locator('#layoutOptions .layout-thumb').evaluateAll(nodes=>nodes.map(node=>({display:getComputedStyle(node).display,height:node.getBoundingClientRect().height,cells:node.querySelectorAll('.layout-thumb-cell').length})));
+    await page.waitForFunction(()=>document.querySelectorAll('#layoutOptions canvas[data-rendered="true"]').length===6);
+    const thumbs=await page.locator('#layoutOptions .layout-thumb').evaluateAll(nodes=>nodes.map(node=>({
+      display:getComputedStyle(node).display,height:node.getBoundingClientRect().height,
+      pixels:node.width*node.height,colors:new Set(node.getContext('2d').getImageData(0,0,node.width,node.height).data).size
+    })));
     assert.equal(thumbs.length,6);
-    assert(thumbs.every(thumb=>thumb.display==='block'&&thumb.height>32&&thumb.cells===5),'layout options must show actual image-arrangement thumbnails');
+    assert(thumbs.every(thumb=>thumb.display==='block'&&thumb.height>32&&thumb.colors>15&&thumb.pixels<=240*240),
+      'layout options must show actual image-arrangement thumbnails at bounded resolution');
     await page.locator('#appToast').evaluate(el=>{el.style.display='none'});
     await page.locator('#finishPanel').scrollIntoViewIfNeeded();
     await page.screenshot({path:path.join(evidence,'desktop-finish-refined.png'),animations:'disabled'});
@@ -491,7 +499,7 @@ async function runRotationAndFilenameSort(browser){
       const r=badge.getBoundingClientRect(),thumb=badge.closest('.thumb');
       const area=(node)=>{if(!node)return 0;const a=node.getBoundingClientRect();return Math.max(0,Math.min(r.right,a.right)-Math.max(r.left,a.left))*Math.max(0,Math.min(r.bottom,a.bottom)-Math.max(r.top,a.top))};
       return {insideThumbnail:Boolean(thumb),rotateOverlap:area(thumb?.querySelector('.rotate-photo-button')),
-        numberOverlap:area(thumb?.querySelector('.photo-number')),dragOverlap:area(thumb?.querySelector('.drag-handle'))};
+        numberOverlap:area(thumb?.querySelector('.photo-number')),dragOverlap:area(thumb?.querySelector('.drag-handle')),replaceOverlap:area(thumb?.querySelector('.replace-photo-button'))};
     });
     const badgeDesktop=await checkBadgeOverlap();
     assert.equal(badgeDesktop.insideThumbnail,true,'featured badge belongs within its thumbnail');
@@ -501,6 +509,8 @@ async function runRotationAndFilenameSort(browser){
     await page.setViewportSize({width:320,height:740});
     await page.waitForFunction(()=>document.querySelector('#photosPage')?.contains(document.getElementById('photoGrid')));
     const badgeMobile=await checkBadgeOverlap();
+    assert.equal(badgeDesktop.replaceOverlap,0,'featured badge must not cover the desktop replace button');
+    assert.equal(badgeMobile.replaceOverlap,0,'featured badge must not cover the mobile replace button');
     assert.equal(badgeMobile.rotateOverlap,0,'featured badge must not cover the mobile rotation control');
     assert.equal(badgeMobile.dragOverlap,0,'featured badge must not cover mobile reordering controls');
     assert.equal(badgeMobile.numberOverlap,0,'featured badge must not cover the mobile photo number');
@@ -669,7 +679,7 @@ async function runShortViewportChecks(browser){
 
 async function main(){
   fs.mkdirSync(evidence,{recursive:true});const browser=await chromium.launch();
-  try{await runShortViewportChecks(browser);await takeScreenshots(browser);await runEditingAndSave(browser);await runCapacity(browser);await runMobileWorkflow(browser);await runDesktopEditorLayout(browser);await runRotationAndFilenameSort(browser);await runExportFormats(browser);await runReadableFile(browser);await runSelfExtractFile(browser)}
+  try{await runShortViewportChecks(browser);await takeScreenshots(browser);await runEditingAndSave(browser);await runCapacity(browser);await runMobileWorkflow(browser);await runDesktopEditorLayout(browser);await runRotationAndFilenameSort(browser);await runExportFormats(browser);await runReadableFile(browser);await runSelfExtractFile(browser);await runEditorChecks(browser);await runEditorChecks(browser,{lang:'ja',url:pathToFileURL(path.resolve(__dirname,'../dist/index.self-extract.html')).href})}
   finally{await browser.close()}
   console.log('[OK] Real-browser Photo Collage smoke: JA/EN, desktop/mobile, import limit, edit lock, 90-degree photo rotation, filename sort asc/desc, Undo/Redo, PNG pixel orientation, JPEG/PNG/WebP downloads, readable/self-extract file://, history visibility, stale result and localized errors');
   console.log('[INFO] Captured four current-UI screenshots in '+evidence);

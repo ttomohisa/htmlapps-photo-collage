@@ -55,7 +55,7 @@
     .layout-picker{margin:12px 16px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.84)}
     .layout-picker[hidden]{display:none}.layout-picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}.layout-picker-copy{min-width:0}.layout-picker-copy strong{display:block;font-size:13px}.layout-picker-copy span{display:block;margin-top:2px;color:var(--muted);font-size:11px;line-height:1.5}.layout-picker-head .secondary-button{min-height:36px;padding:6px 9px;font-size:11px;flex:none}
     .layout-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.layout-option{min-width:0;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);text-align:left}.layout-option:hover{border-color:var(--line-strong);background:var(--surface-hover)}.layout-option[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 17%,transparent);background:var(--accent-soft)}
-    .layout-thumb{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:6px;background:#e7ebe8}.layout-thumb-cell{position:absolute;background-position:center;background-size:cover;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}.layout-option-label{display:block;margin-top:5px;color:var(--muted);font-size:10px;font-weight:800;text-align:center}.layout-option[aria-pressed="true"] .layout-option-label{color:var(--accent)}
+    .layout-tile-preview{display:grid;place-items:center;min-width:0;height:clamp(48px,17vw,82px);overflow:hidden}.layout-option-label{display:block;margin-top:5px;color:var(--muted);font-size:10px;font-weight:800;text-align:center}.layout-option[aria-pressed="true"] .layout-option-label{color:var(--accent)}
     .adjust-panel{margin:12px 16px 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
     .adjust-panel[hidden]{display:none}.adjust-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:11px}.adjust-head strong{display:block;font-size:13px}.adjust-head span{display:block;max-width:420px;margin-top:2px;color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
     .adjust-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;gap:12px;align-items:end}.adjust-field{display:grid;gap:6px}.adjust-label{color:var(--muted);font-size:10px;font-weight:800}.segmented{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:10px;background:var(--surface-muted)}.segment-button{min-height:36px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:11px;font-weight:800}.segment-button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
@@ -63,7 +63,9 @@
     .zoom-row{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:8px;align-items:center}.zoom-row input[type="range"]{width:100%;accent-color:var(--accent)}.zoom-value{font-variant-numeric:tabular-nums;color:var(--muted);font-size:11px;text-align:right}.hero-button{min-height:42px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font-size:11px;font-weight:800;white-space:nowrap}.hero-button:hover{border-color:var(--line-strong);background:var(--surface-hover)}.hero-button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
     .preview-stage canvas{touch-action:none}.preview-stage canvas.can-adjust{cursor:grab}.preview-stage canvas.is-dragging{cursor:grabbing}
     .photo-card{position:relative;transition:border-color .14s ease,box-shadow .14s ease,opacity .14s ease}.photo-card[data-selected="true"]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 16%,transparent)}.photo-card.dragging{opacity:.48}.photo-card.drop-target{border-color:var(--accent)}
-    .photo-card-badge{position:absolute;right:8px;bottom:8px;top:auto;left:auto;z-index:2;padding:4px 6px;border-radius:999px;background:rgba(22,98,79,.92);color:#fff;font-size:9px;font-weight:850;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+    .photo-labels{position:absolute;left:6px;bottom:6px;z-index:2;display:flex;align-items:center;gap:3px;pointer-events:none}
+    .photo-card-badge{display:grid;place-items:center;width:22px;height:22px;border-radius:5px;background:rgba(22,98,79,.92);color:#fff}
+    .photo-card-badge svg{width:13px;height:13px}
     .photo-card.reorder-active{opacity:.72;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)}.drag-handle{display:none;position:absolute;right:7px;top:7px;z-index:3;place-items:center;width:34px;height:34px;padding:0;border:1px solid rgba(255,255,255,.72);border-radius:9px;background:rgba(255,255,255,.92);color:var(--muted);box-shadow:0 2px 8px rgba(20,31,26,.14);cursor:grab;touch-action:none}.drag-handle:active{cursor:grabbing}.drag-handle svg{width:16px;height:16px}.photo-actions{display:flex;align-items:center;justify-content:flex-end;gap:2px;margin-top:6px}.order-button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--muted)}.order-button:hover:not(:disabled){background:var(--surface-hover);color:var(--text)}.order-button:disabled{opacity:.28;cursor:default}.order-button svg{width:15px;height:15px}
     .finish-panel{margin:12px 16px 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
     .finish-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.finish-head strong{font-size:13px}.finish-head span{color:var(--muted);font-size:11px;line-height:1.5}
@@ -174,7 +176,7 @@
     .photo-card.reorder-placeholder .thumb img{opacity:.55}
     .photo-reorder-ghost{position:fixed;z-index:150;pointer-events:none;margin:0;overflow:hidden;border:1px solid var(--accent);border-radius:12px;background:var(--surface);box-shadow:0 18px 44px rgba(20,43,33,.22);opacity:.97;transform-origin:top left;will-change:transform}
     .photo-reorder-ghost .drag-handle,.photo-reorder-ghost .photo-actions{display:none!important}
-    .photo-number{position:absolute;left:8px;bottom:7px;z-index:2;display:grid;place-items:center;min-width:24px;height:22px;padding:0 5px;border-radius:7px;background:rgba(15,29,22,.68);color:#fff;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+    .photo-number{display:grid;place-items:center;min-width:24px;height:22px;padding:0 5px;border-radius:7px;background:rgba(15,29,22,.68);color:#fff;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
     #removePhotoDialog{width:min(420px,calc(100% - 24px));padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-md)}
     #removePhotoDialog::backdrop{background:rgba(22,28,25,.42);backdrop-filter:blur(2px)}
     #removePhotoDialog .reset-body p{overflow-wrap:anywhere}
@@ -244,7 +246,6 @@
     .layout-option{border:1px solid transparent;background:transparent;padding:5px;border-radius:9px;box-shadow:none;transition:background .15s,border-color .15s}
     .layout-option:hover{background:var(--surface-muted);border-color:transparent}
     .layout-option[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);box-shadow:none}
-    .layout-thumb{border-radius:5px;background:#e7ebe8}
     .layout-option-label{font-size:11px;font-weight:700;margin-top:7px}
     .finish-head{margin-bottom:10px}
     .finish-head br,.finish-head span{display:none}
@@ -352,7 +353,6 @@
       .drop-zone strong.mobile-drop-label,body.has-photos .drop-zone strong.mobile-drop-label{display:block}
     }
 
-    .layout-thumb{display:block;min-height:34px}
     .ratio-button[data-ratio-key="custom"]{grid-column:1/-1;justify-self:end;min-height:35px;width:auto;padding:3px 4px;border:0;background:transparent;color:var(--accent);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
     .ratio-button[data-ratio-key="custom"]:hover,.ratio-button[data-ratio-key="custom"][aria-pressed="true"]{border:0;background:transparent;color:var(--accent-hover);box-shadow:none}
 
@@ -527,10 +527,50 @@
     .thumb img[data-rotation="90"]{transform:rotate(90deg) scale(1.35)}
     .thumb img[data-rotation="180"]{transform:rotate(180deg)}
     .thumb img[data-rotation="270"]{transform:rotate(270deg) scale(1.35)}
-    .layout-thumb-cell{overflow:hidden}
-    .layout-thumb-image{position:absolute;inset:0;background-size:cover;background-position:center}
+    .photo-card{border-color:transparent;border-radius:6px;background:var(--surface-muted)}
+    .photo-card[data-selected="true"]{border-color:var(--accent)}
+    .segmented,.format-grid,.resolution-grid{border-radius:7px}
+    .format-button[aria-pressed="true"],.resolution-button[aria-pressed="true"]{box-shadow:none}
+    .ratio-button{border-color:transparent;border-radius:6px;background:var(--surface-muted)}
+    .transparency-toggle{border-top:0;padding-top:4px}
+    .inspect-action{display:none;justify-content:flex-end;padding:0 8px}
+    .inspect-action svg{width:17px;height:17px}
+    #previewInspectDialog{width:min(760px,calc(100% - 16px));height:min(820px,calc(100dvh - 16px));max-width:none;max-height:none;border-radius:10px}
+    #previewInspectDialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+    #previewInspectDialog .dialog-header{padding:3px 6px 3px 14px}
+    #previewInspectDialog h2{font-size:15px}
+    .inspect-viewport{overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;background:#e5e9e5;overflow-anchor:none}
+    .inspect-viewport:focus-visible{outline-offset:-3px}
+    .inspect-stage{display:grid;place-items:center;width:max-content;height:max-content;min-width:100%;min-height:100%;padding:8px}
+    .inspect-stage canvas{display:block;background:repeating-conic-gradient(#fafafa 0% 25%,#eee 0% 50%) 0 0 / 16px 16px}
+    .inspect-toolbar{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
+    .inspect-toolbar button{min-width:44px}
+    #previewInspectLess,#previewInspectMore{font-size:20px;line-height:1}
+    #previewInspectPercent{min-width:48px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+    .replace-photo-button{position:absolute;z-index:3;right:4px;bottom:4px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:6px;background:rgba(255,255,255,.94);color:var(--muted)}
+    .replace-photo-button svg{width:17px;height:17px;pointer-events:none}
+    .replace-photo-button:hover:not(:disabled){background:#fff;color:var(--accent)}
+    .replace-photo-button:disabled{opacity:.5}
+    /* Keep the touch area, but put a smaller, quiet backplate behind each photo icon. */
+    .photo-card :is(.rotate-photo-button,.drag-handle,.replace-photo-button),
+    .photo-card :is(.rotate-photo-button,.drag-handle,.replace-photo-button):hover:not(:disabled){border:0;background:transparent;box-shadow:none;border-radius:5px}
+    .photo-card :is(.rotate-photo-button,.drag-handle,.replace-photo-button)::before{position:absolute;inset:4px;content:'';border-radius:5px;background:rgba(255,255,255,.94)}
+    .photo-card :is(.rotate-photo-button,.drag-handle,.replace-photo-button):hover:not(:disabled)::before{background:#fff}
+    .photo-card :is(.rotate-photo-button,.drag-handle,.replace-photo-button) svg{position:relative}
     @media (max-width:600px), (max-height:520px) and (pointer:coarse){
-      .rotate-photo-button{width:44px;height:44px}
+      .photo-card :is(.rotate-photo-button,.drag-handle,.replace-photo-button)::before{inset:6px}
+    }
+    .photo-reorder-ghost .replace-photo-button{display:none}
+    .plain-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--accent);font-size:12px;font-weight:650}
+    .plain-action:hover:not(:disabled){background:var(--surface-hover)}
+    .plain-action:disabled{opacity:.5}
+    .replace-photo-status{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 9px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+    .replace-photo-status[hidden],.replace-photo-status [hidden]{display:none}
+    .layout-thumb{display:block;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:3px;background:repeating-conic-gradient(#eef0ed 0% 25%,#e5e9e5 0% 50%) 0 0 / 12px 12px}
+    .layout-thumb:not([data-rendered]){visibility:hidden}
+    @media (max-width:600px), (max-height:520px) and (pointer:coarse){
+      .rotate-photo-button,.replace-photo-button{width:44px;height:44px}
+      .inspect-action{display:flex}
       .photo-sort-select{min-height:44px;max-width:132px;font-size:12px}
       .photos-head .photo-count-mobile{margin-left:0}
       .photos-head h2{margin-right:auto}
@@ -574,6 +614,7 @@
               <strong id="dropTitle" data-i18n="dropTitle">写真をここにドロップ</strong>
               <button class="primary-button" id="chooseButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="choosePhotos">写真を選択</span></button>
               <input class="file-input" id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+              <input id="replacePhotoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
               <input class="file-input" id="fileFallbackInput" type="file" multiple hidden>
               <button type="button" id="fileFallbackButton" class="file-fallback-button" data-i18n="fileFallback">ファイルから選択</button>
             </div>
@@ -645,7 +686,10 @@
           </div>
           </section>
           <section id="savePage" class="app-mobile-page" data-mobile-page="save">
-            <div class="mobile-preview-copy" aria-hidden="true"><canvas id="savePreviewCanvas" width="900" height="900" hidden></canvas></div>
+            <div class="mobile-preview-copy" id="savePreviewHome" aria-hidden="true"><canvas id="savePreviewCanvas" width="900" height="900" hidden></canvas></div>
+            <div class="inspect-action"><button id="openPreviewInspect" class="plain-action" type="button" aria-haspopup="dialog" aria-controls="previewInspectDialog" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg><span data-i18n="inspectOpen">拡大して確認</span>
+            </button></div>
           <div class="export-panel" id="exportPanel">
             <div class="export-head"><div><strong data-i18n="exportTitle">画像を保存</strong><span data-i18n="exportBody">形式・解像度・画質を選んで端末に保存します。</span></div></div>
             <div class="export-grid">
@@ -687,6 +731,9 @@
           <section id="photosPage" class="app-mobile-page is-mobile-active" data-mobile-page="photos">
           <div class="photos-section">
             <div class="photos-head"><h2 data-i18n="photosTitle">追加した写真</h2><span class="count-pill photo-count-mobile" id="photoCountMobile">0 / 20</span><select id="photoSortSelect" class="photo-sort-select" data-i18n-aria-label="sortPhotoNames" aria-label="写真をファイル名順に並べ替え"><option value="" data-i18n="sortPhotos">並べ替え</option><option value="asc" data-i18n="sortNameAscending">名前順 A→Z</option><option value="desc" data-i18n="sortNameDescending">名前順 Z→A</option></select></div>
+            <div class="replace-photo-status" id="replacePhotoStatus" hidden>
+              <span id="replacePhotoMessage" role="status"></span><button class="plain-action" id="cancelReplacePhoto" type="button" data-i18n="cancel" hidden>キャンセル</button>
+            </div>
             <div class="photo-grid" id="photoGrid"></div>
           </div>
           </section>
@@ -711,7 +758,7 @@
   </main>
 
   <!-- Keep the literal version marker in the footer for the existing release validation. -->
-  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion"><span id="versionBadge">v1.1.1</span></span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-photo-collage" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
+  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion"><span id="versionBadge">v1.1.2</span></span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-photo-collage" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
   <div class="app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true" data-tone="default"><span class="app-toast-message" id="appToastMessage"></span><button class="app-toast-action" id="appToastAction" type="button" hidden></button></div>
 
   <dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetDescription">
@@ -725,6 +772,21 @@
     <div class="reset-body"><p id="removePhotoDescription"></p></div>
     <div class="dialog-actions"><button class="secondary-button" id="cancelRemovePhotoButton" type="button" data-i18n="cancel">キャンセル</button><button class="danger-button" id="confirmRemovePhotoButton" type="button" data-i18n="removeConfirmAction">削除する</button></div>
   </dialog>
+  <dialog id="previewInspectDialog" aria-labelledby="previewInspectTitle">
+    <div class="dialog-header">
+      <h2 id="previewInspectTitle" data-i18n="inspectTitle">保存前のプレビュー</h2>
+      <button class="dialog-close" id="closePreviewInspect" type="button" autofocus data-i18n-aria-label="close" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div id="previewInspectViewport" class="inspect-viewport" tabindex="0" role="region" data-i18n-aria-label="inspectRegion" aria-label="拡大した画像。スクロールして移動できます。">
+      <div id="previewInspectStage" class="inspect-stage"></div>
+    </div>
+    <div class="inspect-toolbar">
+      <button id="previewInspectLess" class="plain-action" type="button" data-i18n-aria-label="inspectLess" aria-label="縮小">−</button>
+      <output id="previewInspectPercent" aria-live="polite">100%</output>
+      <button id="previewInspectMore" class="plain-action" type="button" data-i18n-aria-label="inspectMore" aria-label="拡大">+</button>
+      <button id="previewInspectFit" class="plain-action" type="button" data-i18n="inspectFit">全体を表示</button>
+    </div>
+  </dialog>
   <dialog id="helpDialog" aria-labelledby="helpTitle">
     <div class="dialog-header"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" id="closeHelpButton" type="button" autofocus data-i18n-aria-label="close" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <div class="dialog-body" tabindex="0" role="region" aria-labelledby="helpTitle">
@@ -732,10 +794,10 @@
       <h3 data-i18n="helpBasicsTitle">基本操作</h3>
       <ol>
         <li><span class="help-pc" data-i18n="helpPickDesktop">JPEG・PNG・WebPの写真を2〜20枚選ぶか、写真の追加欄にドロップします。</span><span class="help-phone" data-i18n="helpPickPhone">「写真を選択」でJPEG・PNG・WebPの写真を2〜20枚選びます。写真が見つからないときは「ファイルから選択」を使います。</span></li>
-        <li data-i18n="helpOrder">写真は矢印やファイル名順で並べ替えられます。左上のボタンで90°ずつ回転します。</li>
+        <li data-i18n="helpOrder">写真は矢印やファイル名順で並べ替えられます。差し替えボタンを押すと、同じ枠に別の写真を入れられます。</li>
         <li><span class="help-pc" data-i18n="helpLayoutDesktop">配置を選びます。プレビューで写真をドラッグすると位置を調整できます。</span><span class="help-phone" data-i18n="helpLayoutPhone">「配置」でレイアウトを選び、プレビューの写真を指で動かします。「仕上げ」で比率や余白を調整します。</span></li>
         <li data-i18n="helpFit">写真が切れるときは、その写真を選んで「全体を表示」にします。</li>
-        <li><span class="help-pc" data-i18n="helpSaveDesktop">形式やファイル名を確認して「画像を保存」を押します。</span><span class="help-phone" data-i18n="helpSavePhone">「保存」で形式やファイル名を確認し、画面下の「画像を保存」を押します。</span></li>
+        <li><span class="help-pc" data-i18n="helpSaveDesktop">形式やファイル名を確認して「画像を保存」を押します。</span><span class="help-phone" data-i18n="helpSavePhone">「保存」で細部を見たいときは「拡大して確認」を使います。形式と名前を確認し、画面下の「画像を保存」を押します。</span></li>
       </ol>
       <h3 data-i18n="helpNotesTitle">注意事項</h3>
       <ul>
@@ -787,8 +849,8 @@ SOFTWARE.</pre>
   <script>
   (()=>{
     'use strict';
-    const APP_CONFIG={"$schema":"./schemas/app-config.schema.json","name":"Photo Collage","nameJa":"写真コラージュ","slug":"photo-collage","version":"1.1.1","description":"Combine multiple photos into one collage directly in your browser.","descriptionJa":"複数の写真をブラウザー内で1枚のコラージュにまとめます。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-photo-collage"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
-    const BUILD_MANIFEST={"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-16T07:56:49.4252629Z","app":{"name":"Photo Collage","slug":"photo-collage","version":"1.1.1"},"dependencies":[]};
+    const APP_CONFIG={"$schema":"./schemas/app-config.schema.json","name":"Photo Collage","nameJa":"写真コラージュ","slug":"photo-collage","version":"1.1.2","description":"Combine multiple photos into one collage directly in your browser.","descriptionJa":"複数の写真をブラウザー内で1枚のコラージュにまとめます。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-photo-collage"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
+    const BUILD_MANIFEST={"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-16T08:51:58.8860738Z","app":{"name":"Photo Collage","slug":"photo-collage","version":"1.1.2"},"dependencies":[]};
     const assetBundle={"schemaVersion":2,"dependencies":{}};
     const blobUrls=new Set();
     const assetByteCache=new Map();
@@ -797,7 +859,7 @@ SOFTWARE.</pre>
     async function inflateAsset(asset){const stored=decodeBase64Bytes(asset.base64);if(!asset.compression||asset.compression==='none')return stored;if(asset.compression!=='gzip')throw new Error(`Unsupported embedded asset compression: ${asset.compression}`);if(typeof DecompressionStream!=='function')throw new Error('This browser cannot expand gzip-compressed embedded assets.');const stream=new Blob([stored]).stream().pipeThrough(new DecompressionStream('gzip'));return new Uint8Array(await new Response(stream).arrayBuffer())}
     window.StandaloneAssets=Object.freeze({manifest:BUILD_MANIFEST,list(){return Object.entries(assetBundle.dependencies||{}).flatMap(([id,d])=>Object.keys(d.assets||{}).map(k=>`${id}/${k}`))},has(id,key){return Boolean(assetBundle.dependencies?.[id]?.assets?.[key])},bytes(id,key){const a=getAsset(id,key);if(a.compression&&a.compression!=='none')throw new Error(`Embedded asset ${id}/${key} is compressed; use bytesAsync().`);return decodeBase64Bytes(a.base64)},async bytesAsync(id,key){const c=`${id}/${key}`;if(!assetByteCache.has(c))assetByteCache.set(c,inflateAsset(getAsset(id,key)));return new Uint8Array(await assetByteCache.get(c))},async blobUrlAsync(id,key){const a=getAsset(id,key);const url=URL.createObjectURL(new Blob([await this.bytesAsync(id,key)],{type:a.mime||'application/octet-stream'}));blobUrls.add(url);return url}});
     // A BFCache page will resume; retain its committed image resources and restore its UI.
-    addEventListener('pagehide',event=>{cancelImport({restore:Boolean(event.persisted),announce:false});if(event.persisted)return;blobUrls.forEach(URL.revokeObjectURL);blobUrls.clear();previewImageCache.forEach(promise=>Promise.resolve(promise).then(image=>{if(image&&'src'in image)image.src=''}).catch(()=>{}));previewImageCache.clear();photoObjectUrls.forEach(URL.revokeObjectURL);photoObjectUrls.clear()});
+    addEventListener('pagehide',event=>{cancelReplacement();cancelImport({restore:Boolean(event.persisted),announce:false});if(event.persisted)return;blobUrls.forEach(URL.revokeObjectURL);blobUrls.clear();previewImageCache.forEach(promise=>Promise.resolve(promise).then(image=>{if(image&&'src'in image)image.src=''}).catch(()=>{}));previewImageCache.clear();photoObjectUrls.forEach(URL.revokeObjectURL);photoObjectUrls.clear()});
 
     function mountMobileBottomBar(root,options={}){
       if(!(root instanceof HTMLElement))throw new TypeError('A mobile bottom bar root element is required.');
@@ -820,17 +882,19 @@ SOFTWARE.</pre>
         helpBasicsTitle:'基本操作',
         helpPickDesktop:'JPEG・PNG・WebPの写真を2〜20枚選ぶか、写真の追加欄にドロップします。',
         helpPickPhone:'「写真を選択」でJPEG・PNG・WebPの写真を2〜20枚選びます。写真が見つからないときは「ファイルから選択」を使います。',
-        helpOrder:'写真は矢印やファイル名順で並べ替えられます。左上のボタンで90°ずつ回転します。',
+        helpOrder:'写真は矢印やファイル名順で並べ替えられます。差し替えボタンを押すと、同じ枠に別の写真を入れられます。',
         helpLayoutDesktop:'配置を選びます。プレビューで写真をドラッグすると位置を調整できます。',
         helpLayoutPhone:'「配置」でレイアウトを選び、プレビューの写真を指で動かします。「仕上げ」で比率や余白を調整します。',
         helpFit:'写真が切れるときは、その写真を選んで「全体を表示」にします。',
         helpSaveDesktop:'形式やファイル名を確認して「画像を保存」を押します。',
-        helpSavePhone:'「保存」で形式やファイル名を確認し、画面下の「画像を保存」を押します。',
+        helpSavePhone:'「保存」で細部を見たいときは「拡大して確認」を使います。形式と名前を確認し、画面下の「画像を保存」を押します。',
         helpNotesTitle:'注意事項',
         helpNoteSession:'写真や編集内容は自動保存されません。ページを閉じたり再読み込みしたりすると消えます。',
         helpNoteExport:'背景を透明にできるのはPNGだけです。元の写真の位置情報などのEXIFデータは引き継ぎません。',
         helpPrivacyBody:'写真は端末内で処理し、外部に送信しません。',
         helpKeys:'プレビューでは矢印キーで写真を移動できます。Ctrl / Cmd + Zで元に戻し、Shiftを加えるとやり直せます。',
+        inspectOpen:'拡大して確認',inspectTitle:'保存前のプレビュー',inspectRegion:'拡大した画像。スクロールして移動できます。',inspectLess:'縮小',inspectMore:'拡大',inspectFit:'全体を表示',
+        replacePhoto:'写真を差し替え',replaceReading:'「{name}」を読み込んでいます…',replaceFailed:'「{name}」を読み込めません。元の写真はそのままです。',replaced:'写真を差し替えました',
         buildInfo:'アプリ情報',
         appVersion:'バージョン',
         appLicense:'ライセンス',
@@ -841,17 +905,19 @@ SOFTWARE.</pre>
         helpBasicsTitle:'How to make a collage',
         helpPickDesktop:'Choose 2–20 JPEG, PNG or WebP photos, or drop them in the photo picker.',
         helpPickPhone:'Tap Choose photos to add 2–20 JPEG, PNG or WebP images. If a photo is missing, try Choose from files.',
-        helpOrder:'Use the arrows or sort by filename to reorder photos. The top-left button rotates a photo 90° at a time.',
+        helpOrder:'Reorder photos with the arrows or sort by filename. The Replace photo button puts another photo in the same frame.',
         helpLayoutDesktop:'Choose a layout, then drag a photo in the preview to reposition it.',
         helpLayoutPhone:'Choose a layout in Layout and drag photos in the preview. Open Finish to change the aspect ratio and spacing.',
         helpFit:'If a photo is cropped, select it and choose Show all.',
         helpSaveDesktop:'Check the format and filename, then choose Save image.',
-        helpSavePhone:'Open Save, check the format and filename, then tap Save image at the bottom.',
+        helpSavePhone:'Open Save and use Enlarge preview to check the details. Check the format and filename, then tap Save image at the bottom.',
         helpNotesTitle:'Notes',
         helpNoteSession:'Photos and edits are not saved automatically. Closing or reloading this page clears your work.',
         helpNoteExport:'Only PNG supports a transparent background. The saved image does not copy EXIF data such as GPS coordinates.',
         helpPrivacyBody:'Photos stay on your device. The app never uploads them.',
         helpKeys:'Use the arrow keys in the preview to move a photo. Press Ctrl / Cmd + Z to undo and add Shift to redo.',
+        inspectOpen:'Enlarge preview',inspectTitle:'Preview before saving',inspectRegion:'Enlarged image. Scroll to pan.',inspectLess:'Zoom out',inspectMore:'Zoom in',inspectFit:'Fit to screen',
+        replacePhoto:'Replace photo',replaceReading:'Opening “{name}”…',replaceFailed:'Could not open “{name}”. The original photo is still in place.',replaced:'Photo replaced',
         buildInfo:'About this app',
         appVersion:'Version',
         appLicense:'License',
@@ -861,8 +927,20 @@ SOFTWARE.</pre>
     };
     const els={photoSortSelect:document.getElementById('photoSortSelect'),cancelImportButton:document.getElementById('cancelImportButton'),undoButton:document.getElementById('undoButton'),redoButton:document.getElementById('redoButton'),resetButton:document.getElementById('resetButton'),resetDialog:document.getElementById('resetDialog'),closeResetButton:document.getElementById('closeResetButton'),cancelResetButton:document.getElementById('cancelResetButton'),confirmResetButton:document.getElementById('confirmResetButton'),languageButton:document.getElementById('languageButton'),helpButton:document.getElementById('helpButton'),helpDialog:document.getElementById('helpDialog'),closeHelpButton:document.getElementById('closeHelpButton'),fileInput:document.getElementById('fileInput'),fileFallbackInput:document.getElementById('fileFallbackInput'),chooseButton:document.getElementById('chooseButton'),dropZone:document.getElementById('dropZone'),photoCountPill:document.getElementById('photoCountPill'),statusStrip:document.getElementById('statusStrip'),statusText:document.getElementById('statusText'),loadingState:document.getElementById('loadingState'),loadingProgress:document.getElementById('loadingProgress'),emptyState:document.getElementById('emptyState'),readyArea:document.getElementById('readyArea'),photoGrid:document.getElementById('photoGrid'),failedFiles:document.getElementById('failedFiles'),failedFilesList:document.getElementById('failedFilesList'),previewCanvas:document.getElementById('previewCanvas'),previewMessage:document.getElementById('previewMessage'),layoutPicker:document.getElementById('layoutPicker'),layoutOptions:document.getElementById('layoutOptions'),moreLayoutsButton:document.getElementById('moreLayoutsButton'),adjustPanel:document.getElementById('adjustPanel'),selectedPhotoName:document.getElementById('selectedPhotoName'),fillButton:document.getElementById('fillButton'),fitButton:document.getElementById('fitButton'),zoomRange:document.getElementById('zoomRange'),zoomValue:document.getElementById('zoomValue'),heroButton:document.getElementById('heroButton'),resetPhotoButton:document.getElementById('resetPhotoButton'),previewStage:document.getElementById('previewStage'),finishPanel:document.getElementById('finishPanel'),ratioGrid:document.getElementById('ratioGrid'),customRatioRow:document.getElementById('customRatioRow'),customRatioWidth:document.getElementById('customRatioWidth'),customRatioHeight:document.getElementById('customRatioHeight'),gapRange:document.getElementById('gapRange'),gapValue:document.getElementById('gapValue'),marginRange:document.getElementById('marginRange'),marginValue:document.getElementById('marginValue'),radiusRange:document.getElementById('radiusRange'),radiusValue:document.getElementById('radiusValue'),backgroundColor:document.getElementById('backgroundColor'),backgroundHex:document.getElementById('backgroundHex'),transparentBackground:document.getElementById('transparentBackground'),finishPreviewCanvas:document.getElementById('finishPreviewCanvas'),savePreviewCanvas:document.getElementById('savePreviewCanvas'),appMobileBottomBar:document.getElementById('appMobileBottomBar'),exportPanel:document.getElementById('exportPanel'),formatGrid:document.getElementById('formatGrid'),resolutionGrid:document.getElementById('resolutionGrid'),customResolutionRow:document.getElementById('customResolutionRow'),customLongSide:document.getElementById('customLongSide'),exportDimensions:document.getElementById('exportDimensions'),qualityField:document.getElementById('qualityField'),qualityRange:document.getElementById('qualityRange'),qualityValue:document.getElementById('qualityValue'),filenameExtension:document.getElementById('filenameExtension'),exportButton:document.getElementById('exportButton'),exportProgress:document.getElementById('exportProgress'),exportResult:document.getElementById('exportResult'),appToast:document.getElementById('appToast'),appToastMessage:document.getElementById('appToastMessage'),appToastAction:document.getElementById('appToastAction'),outputFilename:document.getElementById('outputFilename')};
     const removeDialog={root:document.getElementById('removePhotoDialog'),description:document.getElementById('removePhotoDescription'),cancel:document.getElementById('cancelRemovePhotoButton'),confirm:document.getElementById('confirmRemovePhotoButton'),close:document.getElementById('closeRemovePhotoButton')};
-    let pendingRemoveId=null;
-    const state={lang:(navigator.language||'ja').toLowerCase().startsWith('ja')?'ja':'en',photos:[],phase:'empty',generation:0,outputFilename:'photo-collage',layoutCandidates:[],selectedLayoutId:'',layoutPage:0,previewGeneration:0,selectedPhotoId:'',dragPhotoId:'',pointerReorder:null,previewCells:[],failedFiles:[],cropDrag:null,canvasRatioKey:'4:3',canvasAspect:4/3,customRatioWidth:4,customRatioHeight:3,gap:8,outerMargin:8,cornerRadius:0,background:'#ffffff',transparentBackground:false,exportFormat:'jpeg',exportLongSideKey:'2160',customLongSide:2160,exportQuality:90,exporting:false};
+    const replacement={
+      input:document.getElementById('replacePhotoInput'),status:document.getElementById('replacePhotoStatus'),
+      message:document.getElementById('replacePhotoMessage'),cancel:document.getElementById('cancelReplacePhoto')
+    };
+    const inspector={
+      dialog:document.getElementById('previewInspectDialog'),open:document.getElementById('openPreviewInspect'),
+      close:document.getElementById('closePreviewInspect'),viewport:document.getElementById('previewInspectViewport'),
+      stage:document.getElementById('previewInspectStage'),home:document.getElementById('savePreviewHome'),
+      less:document.getElementById('previewInspectLess'),more:document.getElementById('previewInspectMore'),
+      fit:document.getElementById('previewInspectFit'),percent:document.getElementById('previewInspectPercent'),index:0,revision:0
+    };
+    const inspectionZoom=[1,1.5,2,3,4];
+    let pendingRemoveId=null,replaceRequest=null,replaceJob=null,replaceNotice=null;
+    const state={lang:(navigator.language||'ja').toLowerCase().startsWith('ja')?'ja':'en',photos:[],phase:'empty',generation:0,outputFilename:'photo-collage',layoutCandidates:[],selectedLayoutId:'',keptLayout:null,layoutPage:0,previewGeneration:0,selectedPhotoId:'',dragPhotoId:'',pointerReorder:null,previewCells:[],failedFiles:[],cropDrag:null,canvasRatioKey:'4:3',canvasAspect:4/3,customRatioWidth:4,customRatioHeight:3,gap:8,outerMargin:8,cornerRadius:0,background:'#ffffff',transparentBackground:false,exportFormat:'jpeg',exportLongSideKey:'2160',customLongSide:2160,exportQuality:90,exporting:false};
     const previewImageCache=new Map();
     const photoObjectUrls=new Set();
     const HISTORY_LIMIT=50,undoStack=[],redoStack=[],historyGestures=new Map();
@@ -871,7 +949,7 @@ SOFTWARE.</pre>
     function captureHistoryState(){
       return{
         photos:state.photos.map(photo=>({id:photo.id,file:photo.file,name:photo.name,width:photo.width,height:photo.height,aspect:photo.aspect,rotation:photo.rotation||0,thumbUrl:photo.thumbUrl,cropX:photo.cropX,cropY:photo.cropY,zoom:photo.zoom,fit:photo.fit,hero:photo.hero})),
-        selectedPhotoId:state.selectedPhotoId,selectedLayoutId:state.selectedLayoutId,
+        selectedPhotoId:state.selectedPhotoId,selectedLayoutId:state.selectedLayoutId,keptLayout:state.keptLayout||null,
         canvasRatioKey:state.canvasRatioKey,canvasAspect:state.canvasAspect,customRatioWidth:state.customRatioWidth,customRatioHeight:state.customRatioHeight,
         gap:state.gap,outerMargin:state.outerMargin,cornerRadius:state.cornerRadius,background:state.background,transparentBackground:state.transparentBackground,
         exportFormat:state.exportFormat,exportLongSideKey:state.exportLongSideKey,customLongSide:state.customLongSide,exportQuality:state.exportQuality,outputFilename:state.outputFilename
@@ -892,7 +970,7 @@ SOFTWARE.</pre>
     function beginHistoryGesture(key){if(state.exporting||historyApplying||historyGestures.has(key))return;historyGestures.set(key,captureHistoryState())}
     function endHistoryGesture(key){const before=historyGestures.get(key);historyGestures.delete(key);if(before&&!state.exporting)commitHistory(before)}
     function restoreHistorySnapshot(snapshot){
-      if(!snapshot)return;cancelImport({restore:false,announce:false});historyApplying=true;state.generation+=1;state.photos=snapshot.photos.map(photo=>({...photo}));state.selectedPhotoId=snapshot.selectedPhotoId;state.selectedLayoutId=snapshot.selectedLayoutId;
+      if(!snapshot)return;cancelReplacement();cancelImport({restore:false,announce:false});historyApplying=true;state.generation+=1;state.photos=snapshot.photos.map(photo=>({...photo}));state.selectedPhotoId=snapshot.selectedPhotoId;state.selectedLayoutId=snapshot.selectedLayoutId;state.keptLayout=snapshot.keptLayout||null;
       state.canvasRatioKey=snapshot.canvasRatioKey;state.canvasAspect=snapshot.canvasAspect;state.customRatioWidth=snapshot.customRatioWidth;state.customRatioHeight=snapshot.customRatioHeight;
       state.gap=snapshot.gap;state.outerMargin=snapshot.outerMargin;state.cornerRadius=snapshot.cornerRadius;state.background=snapshot.background;state.transparentBackground=snapshot.transparentBackground;
       state.exportFormat=snapshot.exportFormat;state.exportLongSideKey=snapshot.exportLongSideKey;state.customLongSide=snapshot.customLongSide;state.exportQuality=snapshot.exportQuality;state.outputFilename=snapshot.outputFilename;
@@ -905,16 +983,16 @@ SOFTWARE.</pre>
       if(state.exporting||!redoStack.length)return;const target=redoStack.pop(),current=captureHistoryState();undoStack.push(current);if(undoStack.length>HISTORY_LIMIT)undoStack.shift();historyRevision+=1;restoreHistorySnapshot(target);window.AppToast.show({message:tr('redone'),tone:'success'});
     }
     function resetEditor(){if(state.exporting)return;
-      cancelImport({restore:false,announce:false});const before=captureHistoryState();state.generation+=1;state.photos=[];state.selectedPhotoId='';state.selectedLayoutId='';state.layoutCandidates=[];state.layoutPage=0;state.canvasRatioKey='4:3';state.canvasAspect=4/3;state.customRatioWidth=4;state.customRatioHeight=3;state.gap=8;state.outerMargin=8;state.cornerRadius=0;state.background='#ffffff';state.transparentBackground=false;state.exportFormat='jpeg';state.exportLongSideKey='2160';state.customLongSide=2160;state.exportQuality=90;state.outputFilename='photo-collage';state.failedFiles=[];setStatus('');els.exportResult.classList.remove('show');els.exportResult.textContent='';els.exportProgress.classList.remove('show');els.exportProgress.textContent='';commitHistory(before);renderFinishPanel();updateView();window.AppToast.show({message:tr('resetDone'),tone:'success'});
+      cancelReplacement();cancelImport({restore:false,announce:false});const before=captureHistoryState();state.generation+=1;state.photos=[];state.selectedPhotoId='';state.selectedLayoutId='';state.keptLayout=null;state.layoutCandidates=[];state.layoutPage=0;state.canvasRatioKey='4:3';state.canvasAspect=4/3;state.customRatioWidth=4;state.customRatioHeight=3;state.gap=8;state.outerMargin=8;state.cornerRadius=0;state.background='#ffffff';state.transparentBackground=false;state.exportFormat='jpeg';state.exportLongSideKey='2160';state.customLongSide=2160;state.exportQuality=90;state.outputFilename='photo-collage';state.failedFiles=[];setStatus('');els.exportResult.classList.remove('show');els.exportResult.textContent='';els.exportProgress.classList.remove('show');els.exportProgress.textContent='';commitHistory(before);renderFinishPanel();updateView();window.AppToast.show({message:tr('resetDone'),tone:'success'});
     }
-    function currentPhotoIds(){return new Set(state.photos.map(photo=>photo.id))}
+    function currentPreviewUrls(){return new Set(state.photos.map(photo=>photo.thumbUrl))}
     function referencedThumbnailUrls(){
       const urls=new Set();const addSnapshot=snapshot=>snapshot?.photos?.forEach(photo=>{if(photo.thumbUrl)urls.add(photo.thumbUrl)});
       addSnapshot(captureHistoryState());undoStack.forEach(addSnapshot);redoStack.forEach(addSnapshot);historyGestures.forEach(addSnapshot);return urls;
     }
     function cleanupPreviewCache(){
-      const current=currentPhotoIds();
-      for(const [id,promise] of previewImageCache){if(current.has(id))continue;previewImageCache.delete(id);Promise.resolve(promise).then(image=>{if(image&&'src'in image)image.src=''}).catch(()=>{})}
+      const current=currentPreviewUrls();
+      for(const [url,promise] of previewImageCache){if(current.has(url))continue;previewImageCache.delete(url);Promise.resolve(promise).then(image=>{if(image&&'src'in image)image.src=''}).catch(()=>{})}
     }
     function cleanupUnusedPhotoResources(){
       cleanupPreviewCache();const referenced=referencedThumbnailUrls();
@@ -949,16 +1027,17 @@ SOFTWARE.</pre>
     function setStatus(message,tone='warning',descriptor=null){localizedStatus=descriptor;if(!message){els.statusStrip.className='status-strip';els.statusText.textContent='';return}els.statusText.textContent=message;els.statusStrip.className=`status-strip show ${tone}`}
     function validType(file){const type=String(file?.type||'').toLowerCase();if(['image/jpeg','image/jpg','image/pjpeg','image/png','image/x-png','image/webp'].includes(type))return true;if(type&&type!=='application/octet-stream')return false;return /\.(?:jpe?g|png|webp)$/i.test(String(file?.name||''))}
     function makeId(){return crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(16).slice(2)}`}
-    async function decodeFile(file,generation){
+    async function decodeFile(file,generation,isCurrent=()=>generation===state.generation){
       if(!validType(file))throw new Error(tr('unsupported'));const decoded=await decodeImageSource(file);let disposed=false,canvas=null;
       try{
-        if(generation!==state.generation)throw new DOMException('Stale image result','AbortError');
+        if(!isCurrent())throw new DOMException('Stale image result','AbortError');
         const width=decoded.width,height=decoded.height,max=360,scale=Math.min(1,max/Math.max(width,height));canvas=document.createElement('canvas');
-        canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));const ctx=canvas.getContext('2d',{alpha:false});
-        if(!ctx)throw new Error('Thumbnail canvas unavailable');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(decoded.image,0,0,canvas.width,canvas.height);
+        canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));const jpeg=/^image\/(?:jpeg|jpg|pjpeg)$/i.test(file.type)||(!file.type&&/\.jpe?g$/i.test(file.name));
+        const ctx=canvas.getContext('2d',{alpha:!jpeg});
+        if(!ctx)throw new Error('Thumbnail canvas unavailable');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(decoded.image,0,0,canvas.width,canvas.height);
         decoded.dispose();disposed=true;
-        const thumbBlob=await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Thumbnail encode failed')),'image/jpeg',.82));canvas.width=1;canvas.height=1;
-        if(generation!==state.generation)throw new DOMException('Stale image result','AbortError');
+        const thumbBlob=await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Thumbnail encode failed')),jpeg?'image/jpeg':'image/png',.82));canvas.width=1;canvas.height=1;
+        if(!isCurrent())throw new DOMException('Stale image result','AbortError');
         const thumbUrl=URL.createObjectURL(thumbBlob);
         return{id:makeId(),file,name:file.name,width,height,aspect:width/height,rotation:0,thumbUrl,cropX:.5,cropY:.5,zoom:1,fit:'fill',hero:false};
       }finally{if(!disposed)decoded.dispose();if(canvas){canvas.width=1;canvas.height=1}}
@@ -981,7 +1060,7 @@ SOFTWARE.</pre>
       const files=Array.from(fileList||[]);els.fileInput.value='';if(!files.length||state.exporting)return;
       const slots=Math.max(0,20-state.photos.length);
       if(!slots){window.AppToast.show({message:tr('limit',{count:files.length}),tone:'warning'});return}
-      cancelImport({restore:false,announce:false});
+      cancelReplacement();cancelImport({restore:false,announce:false});
       const historyBefore=captureHistoryState(),job={generation:++state.generation,photos:[]};importJob=job;
       const current=()=>importJob===job&&job.generation===state.generation;
       setStatus('');setPhase('loading');renderExportPanel();let resourceFailures=0,processed=0;const failedFiles=[];
@@ -996,7 +1075,7 @@ SOFTWARE.</pre>
         state.failedFiles=failedFiles;
         if(ok){
           // Count only decoded photos toward the limit; commit atomically.
-          state.photos.push(...job.photos);job.photos.forEach(photo=>photoObjectUrls.add(photo.thumbUrl));job.photos.length=0;
+          state.keptLayout=null;state.photos.push(...job.photos);job.photos.forEach(photo=>photoObjectUrls.add(photo.thumbUrl));job.photos.length=0;
           clearExportResult();commitHistory(historyBefore);
         }
         if(overflow&&bad)setStatus(tr('partialWithLimit',{ok,bad,overflow}),'warning',{key:'partialWithLimit',vars:{ok,bad,overflow},tone:'warning'});
@@ -1012,16 +1091,79 @@ SOFTWARE.</pre>
     function photoRotation(photo){return((Number(photo?.rotation)||0)%360+360)%360}
     function orientedDimensions(photo){return photoRotation(photo)%180===90?{width:photo.height,height:photo.width}:{width:photo.width,height:photo.height}}
     function orientedAspect(photo){return photoRotation(photo)%180===90?1/Math.max(.05,photo.aspect):photo.aspect}
+    function replacementPhoto(previous,decoded,frame){
+      const next={...decoded,id:previous.id,hero:previous.hero,fit:previous.fit,zoom:previous.zoom};
+      if(!frame||previous.fit==='fit')return next;
+      const oldFrame=photoSizing(previous,frame.w,frame.h),newFrame=photoSizing(next,frame.w,frame.h);
+      // cropX/Y are fractions of overflow, not an image coordinate. Preserve the
+      // normalized center of the visible region; center axes that no longer pan.
+      const offset=(oldLength,newLength,length,oldCrop)=>{
+        const center=(length/2+Math.max(0,oldLength-length)*oldCrop)/oldLength,overflow=newLength-length;
+        return overflow<=.001?.5:Math.max(0,Math.min(1,(center*newLength-length/2)/overflow));
+      };
+      next.cropX=offset(oldFrame.dw,newFrame.dw,frame.w,previous.cropX);
+      next.cropY=offset(oldFrame.dh,newFrame.dh,frame.h,previous.cropY);
+      return next;
+    }
+    function renderReplacementStatus(){
+      const feedback=replaceJob?{key:'replaceReading',name:replaceJob.name}:replaceNotice;
+      replacement.status.hidden=!feedback;
+      replacement.cancel.hidden=!replaceJob;
+      replacement.message.textContent=feedback?tr(feedback.key,{name:feedback.name}):'';
+    }
+    function replacementButton(id){return els.photoGrid.querySelector('[data-photo-id="'+CSS.escape(id)+'"] .replace-photo-button')}
+    function cancelReplacement({focus=false}={}){
+      const job=replaceJob;replaceJob=null;replaceRequest=null;replaceNotice=null;
+      renderReplacementStatus();
+      if(job){renderExportPanel();syncMobileNavigation();if(focus)replacementButton(job.id)?.focus({preventScroll:true})}
+    }
+    function openPhotoReplacement(id){
+      if(state.exporting||importJob||state.pointerReorder||state.dragPhotoId)return;
+      if(!state.photos.some(photo=>photo.id===id))return;
+      cancelReplacement();replaceRequest={id,generation:state.generation};
+      replacement.input.value='';replacement.input.click();
+    }
+    async function replacePhotoFile(file){
+      const request=replaceRequest;replaceRequest=null;
+      if(!file||!request||request.generation!==state.generation||state.exporting||importJob)return;
+      const job=replaceJob={...request,name:file.name};
+      const current=()=>replaceJob===job&&job.generation===state.generation;
+      renderReplacementStatus();renderExportPanel();syncMobileNavigation();
+      let decoded=null,committed=false;
+      try{
+        decoded=await decodeFile(file,job.generation,current);
+        if(!current())return;
+        const index=state.photos.findIndex(photo=>photo.id===job.id);if(index<0)return;
+        const before=captureHistoryState(),layout=getSelectedLayout(),dimensions=previewDimensions(state.canvasAspect);
+        const cell=layout?.cells[index],frame=cell?cellFrame(collageFrame(dimensions.width,dimensions.height,state),cell):null;
+        const focus=document.activeElement===replacementButton(job.id)||document.activeElement===replacement.cancel;
+        state.photos[index]=replacementPhoto(state.photos[index],decoded,frame);
+        state.keptLayout=layout||null;state.generation+=1;
+        photoObjectUrls.add(decoded.thumbUrl);decoded=null;committed=true;replaceJob=null;
+        commitHistory(before);updateView();
+        if(focus)replacementButton(job.id)?.focus({preventScroll:true});
+        window.AppToast.show({message:tr('replaced'),tone:'success'});
+      }catch(error){
+        if(current())replaceNotice={key:'replaceFailed',name:file.name};
+      }finally{
+        if(decoded)URL.revokeObjectURL(decoded.thumbUrl);
+        if(!committed&&replaceJob===job){
+          const focus=document.activeElement===replacement.cancel;
+          replaceJob=null;renderReplacementStatus();renderExportPanel();syncMobileNavigation();
+          if(focus)replacementButton(job.id)?.focus({preventScroll:true});
+        }
+      }
+    }
     function rotatePhoto(id){if(state.exporting||importJob)return;
       const photo=state.photos.find(item=>item.id===id);if(!photo)return;
       const before=captureHistoryState(),x=photo.cropX,y=photo.cropY;
       photo.rotation=(photoRotation(photo)+90)%360;photo.cropX=1-y;photo.cropY=x;
-      state.generation+=1;commitHistory(before);updateView();
+      state.keptLayout=null;state.generation+=1;commitHistory(before);updateView();
     }
     function sortPhotosByFilename(direction){if(state.exporting||importJob||state.photos.length<2||!['asc','desc'].includes(direction))return;
       const collator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'}),before=captureHistoryState(),sign=direction==='asc'?1:-1;
       state.photos.sort((a,b)=>sign*collator.compare(a.name,b.name));
-      if(state.photos.some((photo,i)=>photo.id!==before.photos[i].id)){state.generation+=1;commitHistory(before);updateView()}
+      if(state.photos.some((photo,i)=>photo.id!==before.photos[i].id)){state.keptLayout=null;state.generation+=1;commitHistory(before);updateView()}
     }
     function selectedPhoto(){return state.photos.find(photo=>photo.id===state.selectedPhotoId)||null}
     function selectPhoto(id){if(state.exporting)return;
@@ -1031,14 +1173,14 @@ SOFTWARE.</pre>
     function movePhoto(id,delta){if(state.exporting)return;
       const from=state.photos.findIndex(photo=>photo.id===id);if(from<0)return;
       const to=Math.max(0,Math.min(state.photos.length-1,from+delta));if(to===from)return;
-      const historyBefore=captureHistoryState(),photo=state.photos.splice(from,1)[0];state.photos.splice(to,0,photo);state.generation+=1;commitHistory(historyBefore);updateView();
+      const historyBefore=captureHistoryState(),photo=state.photos.splice(from,1)[0];state.photos.splice(to,0,photo);state.keptLayout=null;state.generation+=1;commitHistory(historyBefore);updateView();
     }
     function movePhotoNear(sourceId,targetId){if(state.exporting)return;
       const from=state.photos.findIndex(photo=>photo.id===sourceId),target=state.photos.findIndex(photo=>photo.id===targetId);
       if(from<0||target<0||from===target)return;
       const historyBefore=captureHistoryState(),photo=state.photos.splice(from,1)[0];let insert=state.photos.findIndex(item=>item.id===targetId);
       if(insert<0)insert=state.photos.length;else if(target>from)insert+=1;
-      state.photos.splice(Math.min(insert,state.photos.length),0,photo);state.generation+=1;commitHistory(historyBefore);updateView();
+      state.photos.splice(Math.min(insert,state.photos.length),0,photo);state.keptLayout=null;state.generation+=1;commitHistory(historyBefore);updateView();
     }
     function clearPhotoReorderVisuals(){
       els.photoGrid.querySelectorAll('.photo-card').forEach(card=>card.classList.remove('dragging','drop-target','reorder-active','reorder-placeholder'));
@@ -1090,7 +1232,7 @@ SOFTWARE.</pre>
       if(ids.length!==original.length||ids.every((id,i)=>id===original[i])){renderPhotos();return}
       const before=captureHistoryState(),photosById=new Map(state.photos.map(photo=>[photo.id,photo]));
       if(ids.some(id=>!photosById.has(id))){renderPhotos();return}
-      state.photos=ids.map(id=>photosById.get(id));state.generation+=1;
+      state.photos=ids.map(id=>photosById.get(id));state.keptLayout=null;state.generation+=1;
       commitHistory(before);updateView();
     }
     function beginPointerReorder(event,photoId,card,handle){if(state.exporting)return;
@@ -1134,7 +1276,7 @@ SOFTWARE.</pre>
     }
     function removePhoto(id){if(state.exporting)return;
       const index=state.photos.findIndex(photo=>photo.id===id);if(index<0)return;
-      const historyBefore=captureHistoryState(),photo=state.photos.splice(index,1)[0],wasSelected=state.selectedPhotoId===id;state.generation+=1;
+      const historyBefore=captureHistoryState(),photo=state.photos.splice(index,1)[0],wasSelected=state.selectedPhotoId===id;state.keptLayout=null;state.generation+=1;
       if(wasSelected)state.selectedPhotoId=(state.photos[Math.min(index,state.photos.length-1)]||{}).id||'';
       setStatus('');commitHistory(historyBefore);const deletionRevision=historyRevision;updateView();
       setTimeout(()=>{const card=state.selectedPhotoId?document.querySelector('[data-photo-id="'+CSS.escape(state.selectedPhotoId)+'"]'):null;card?.focus()},0);
@@ -1152,12 +1294,19 @@ SOFTWARE.</pre>
       document.body.classList.toggle('has-photos',state.photos.length>0);
       document.getElementById('dropTitle').textContent=tr(state.photos.length?'dropMoreTitle':'dropTitle');
       els.chooseButton.querySelector('[data-i18n="choosePhotos"]').textContent=tr(state.photos.length?'addMore':'choosePhotos');
-      els.photoCountPill.textContent=state.photos.length+' / 20';document.getElementById('photoCountMobile').textContent=state.photos.length+' / 20';els.photoGrid.replaceChildren();renderFailedFiles();
+      els.photoCountPill.textContent=state.photos.length+' / 20';document.getElementById('photoCountMobile').textContent=state.photos.length+' / 20';els.photoGrid.replaceChildren();renderFailedFiles();renderReplacementStatus();
       state.photos.forEach((photo,index)=>{
         const card=document.createElement('article');card.className='photo-card';card.tabIndex=0;card.draggable=true;card.dataset.photoId=photo.id;card.dataset.selected=photo.id===state.selectedPhotoId?'true':'false';if(photo.id===state.selectedPhotoId)card.setAttribute('aria-current','true');card.setAttribute('aria-label',tr('selectPhoto')+': '+photo.name);
         const thumb=document.createElement('div');thumb.className='thumb';
-        if(photo.hero){const badge=document.createElement('span');badge.className='photo-card-badge';badge.textContent=tr('heroBadge');thumb.append(badge)}
-        const photoNumber=document.createElement('span');photoNumber.className='photo-number';photoNumber.textContent=String(index+1).padStart(2,'0');photoNumber.setAttribute('aria-hidden','true');thumb.append(photoNumber);
+        const labels=document.createElement('div');labels.className='photo-labels';
+        const photoNumber=document.createElement('span');photoNumber.className='photo-number';photoNumber.textContent=String(index+1).padStart(2,'0');photoNumber.setAttribute('aria-hidden','true');labels.append(photoNumber);
+        if(photo.hero){
+          const badge=document.createElement('span');badge.className='photo-card-badge';
+          const label=document.createElement('span');label.className='sr-only';label.textContent=tr('heroBadge');
+          badge.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.85 6.1 6.65.85-4.85 4.7 1.23 6.65L12 17.1l-5.88 3.2 1.23-6.65L2.5 8.95l6.65-.85L12 2Z"/></svg>';
+          badge.append(label);labels.append(badge);
+        }
+        thumb.append(labels);
         const img=document.createElement('img');img.src=photo.thumbUrl;img.alt=photo.name;img.draggable=false;img.dataset.rotation=String(photoRotation(photo));thumb.append(img);
         const rotate=document.createElement('button');rotate.className='rotate-photo-button';rotate.type='button';rotate.disabled=state.exporting||Boolean(importJob);rotate.setAttribute('aria-label',tr('rotatePhoto')+': '+photo.name);rotate.title=tr('rotatePhoto');rotate.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(24 0) scale(-1 1)"><path d="M4 4v6h6"/><path d="M5.7 15.8A8 8 0 1 0 6 7l-2 3"/></g></svg>';rotate.addEventListener('click',event=>{event.stopPropagation();rotatePhoto(photo.id)});thumb.append(rotate);
         const meta=document.createElement('div');meta.className='photo-meta';const copy=document.createElement('div');copy.style.minWidth='0';const name=document.createElement('div');name.className='photo-name';name.textContent=photo.name;name.title=photo.name;const size=document.createElement('div');size.className='photo-size';const oriented=orientedDimensions(photo);size.textContent=oriented.width+' × '+oriented.height;copy.append(name,size);
@@ -1166,7 +1315,12 @@ SOFTWARE.</pre>
         const earlier=document.createElement('button');earlier.className='order-button';earlier.type='button';earlier.disabled=index===0;earlier.setAttribute('aria-label',tr('moveEarlier')+': '+photo.name);earlier.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>';earlier.addEventListener('click',event=>{event.stopPropagation();movePhoto(photo.id,-1)});
         const later=document.createElement('button');later.className='order-button';later.type='button';later.disabled=index===state.photos.length-1;later.setAttribute('aria-label',tr('moveLater')+': '+photo.name);later.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg>';later.addEventListener('click',event=>{event.stopPropagation();movePhoto(photo.id,1)});
         const remove=document.createElement('button');remove.className='danger-icon-button';remove.type='button';remove.setAttribute('aria-label',tr('removePhoto')+': '+photo.name);remove.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>';remove.addEventListener('click',event=>{event.stopPropagation();requestRemovePhoto(photo.id)});
-        thumb.append(dragHandle);actions.append(earlier,later,remove);meta.append(copy,actions);card.append(thumb,meta);
+        const replace=document.createElement('button');replace.className='replace-photo-button';replace.type='button';
+        replace.setAttribute('aria-label',tr('replacePhoto')+': '+photo.name);replace.title=tr('replacePhoto');
+        replace.disabled=state.exporting||Boolean(importJob);
+        replace.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h15l-3-3m3 3-3 3M20 17H5l3-3m-3 3 3 3"/></svg>';
+        replace.addEventListener('click',event=>{event.stopPropagation();openPhotoReplacement(photo.id)});
+        thumb.append(dragHandle,replace);actions.append(earlier,later,remove);meta.append(copy,actions);card.append(thumb,meta);
         card.addEventListener('click',()=>selectPhoto(photo.id));card.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target===card){event.preventDefault();selectPhoto(photo.id)}});
         card.addEventListener('dragstart',event=>{if(state.exporting||state.pointerReorder||event.target.closest('button')){event.preventDefault();return}state.dragPhotoId=photo.id;card.classList.add('reorder-placeholder');event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',photo.id);if(img.complete)event.dataTransfer.setDragImage(img,Math.max(1,Math.min(img.clientWidth/2,80)),Math.max(1,Math.min(img.clientHeight/2,60)))});
         card.addEventListener('dragend',()=>{if(state.dragPhotoId){state.dragPhotoId='';renderPhotos()}});
@@ -1183,7 +1337,7 @@ SOFTWARE.</pre>
     function hasPhotoAdjustment(photo){return Boolean(photo)&&(photo.cropX!==.5||photo.cropY!==.5||photo.zoom!==1||photo.fit!=='fill'||photoRotation(photo)!==0)}
     function resetPhotoAdjustment(){if(state.exporting)return;
       const photo=selectedPhoto();if(state.exporting||state.photos.length<2||!hasPhotoAdjustment(photo))return;
-      const before=captureHistoryState(),wasRotated=photoRotation(photo)!==0;photo.cropX=.5;photo.cropY=.5;photo.zoom=1;photo.fit='fill';photo.rotation=0;if(wasRotated)state.generation+=1;commitHistory(before);if(wasRotated)updateView();else{renderAdjustPanel();renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))}
+      const before=captureHistoryState(),wasRotated=photoRotation(photo)!==0;photo.cropX=.5;photo.cropY=.5;photo.zoom=1;photo.fit='fill';photo.rotation=0;if(wasRotated){state.keptLayout=null;state.generation+=1;}commitHistory(before);if(wasRotated)updateView();else{renderAdjustPanel();renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))}
     }
     const ratioPresets=Object.freeze({'1:1':1,'4:5':4/5,'9:16':9/16,'16:9':16/9,'3:2':3/2,'4:3':4/3});
     function renderFinishPanel(){
@@ -1196,9 +1350,11 @@ SOFTWARE.</pre>
       const transparencyAllowed=state.exportFormat==='png';if(!transparencyAllowed)state.transparentBackground=false;els.backgroundColor.value=state.background;els.backgroundHex.value=state.background;els.backgroundColor.disabled=state.transparentBackground;els.backgroundHex.disabled=state.transparentBackground;els.transparentBackground.disabled=!transparencyAllowed;els.transparentBackground.checked=state.transparentBackground;
     }
     function setCanvasRatio(key,{record=true}={}){if(state.exporting)return;
-      if(key!=='custom'&&!ratioPresets[key])return;const historyBefore=record?captureHistoryState():null;
-      if(key==='custom')state.canvasAspect=state.customRatioWidth/state.customRatioHeight;else state.canvasAspect=ratioPresets[key];
-      state.canvasRatioKey=key;state.selectedLayoutId='';state.customLongSide=Math.min(state.customLongSide,maxLongSideForAspect(state.canvasAspect));if(record)commitHistory(historyBefore);renderFinishPanel();renderExportPanel();rebuildLayouts().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}));
+      if(key!=='custom'&&!ratioPresets[key])return;
+      const next=key==='custom'?state.customRatioWidth/state.customRatioHeight:ratioPresets[key];
+      if(key===state.canvasRatioKey&&next===state.canvasAspect)return;
+      const historyBefore=record?captureHistoryState():null;state.canvasAspect=next;
+      state.canvasRatioKey=key;state.keptLayout=null;state.selectedLayoutId='';state.customLongSide=Math.min(state.customLongSide,maxLongSideForAspect(state.canvasAspect));if(record)commitHistory(historyBefore);renderFinishPanel();renderExportPanel();rebuildLayouts().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}));
     }
     function applyCustomRatio(){if(state.exporting)return;
       const historyBefore=captureHistoryState(),width=Math.max(1,Math.min(10,Math.round(Number(els.customRatioWidth.value)||1))),height=Math.max(1,Math.min(10,Math.round(Number(els.customRatioHeight.value)||1)));
@@ -1241,7 +1397,7 @@ SOFTWARE.</pre>
       els.resolutionGrid.querySelectorAll('[data-long-side]').forEach(button=>{button.setAttribute('aria-pressed',button.dataset.longSide===state.exportLongSideKey?'true':'false');button.disabled=state.exporting});
       els.customResolutionRow.classList.toggle('show',state.exportLongSideKey==='custom');els.customLongSide.value=String(state.customLongSide);
       els.exportDimensions.textContent=dimensions.width+' × '+dimensions.height+' px';els.qualityField.dataset.disabled=state.exportFormat==='png'?'true':'false';els.qualityRange.disabled=state.exporting||state.exportFormat==='png';els.qualityRange.value=String(state.exportQuality);els.qualityValue.textContent=String(state.exportQuality);
-      els.customLongSide.disabled=state.exporting;els.outputFilename.disabled=state.exporting;els.filenameExtension.textContent=format.ext;els.outputFilename.value=state.outputFilename;els.exportButton.disabled=state.photos.length<2||state.exporting||Boolean(importJob);els.chooseButton.disabled=state.exporting;document.getElementById('fileFallbackButton').disabled=state.exporting;updateHistoryControls();syncMobileSaveAction();
+      els.customLongSide.disabled=state.exporting;els.outputFilename.disabled=state.exporting;els.filenameExtension.textContent=format.ext;els.outputFilename.value=state.outputFilename;els.exportButton.disabled=state.photos.length<2||state.exporting||Boolean(importJob)||Boolean(replaceJob);els.chooseButton.disabled=state.exporting;document.getElementById('fileFallbackButton').disabled=state.exporting;updateHistoryControls();syncMobileSaveAction();
     }
     function setExportFormat(format){if(state.exporting)return;
       if(!exportFormats[format]||(format==='webp'&&!webpExportSupported)||format===state.exportFormat)return;const historyBefore=captureHistoryState();state.exportFormat=format;if(format!=='png')state.transparentBackground=false;commitHistory(historyBefore);renderFinishPanel();renderExportPanel();renderLayoutChoices();renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}));
@@ -1264,7 +1420,7 @@ SOFTWARE.</pre>
       syncMobileNavigation();
     }
     async function exportImage(){
-      if(state.exporting||importJob||state.photos.length<2)return;const layout=getSelectedLayout();if(!layout)return;
+      if(state.exporting||importJob||replaceJob||state.photos.length<2)return;const layout=getSelectedLayout();if(!layout)return;
       state.outputFilename=sanitizeFilename(els.outputFilename.value);els.outputFilename.value=state.outputFilename;
       const dimensions=outputDimensions(),format=exportFormats[state.exportFormat],snapshot={format:state.exportFormat,mime:format.mime,ext:format.ext,label:format.label,quality:state.exportQuality/100,width:dimensions.width,height:dimensions.height,aspect:state.canvasAspect,gap:state.gap,outerMargin:state.outerMargin,cornerRadius:state.cornerRadius,background:state.background,transparent:state.exportFormat==='png'&&state.transparentBackground,filename:state.outputFilename,photos:state.photos.map(photo=>({...photo})),cells:layout.cells.map(cell=>({...cell}))};
       setExportBusy(true);renderAdjustPanel();renderExportPanel();els.exportResult.classList.remove('show');els.exportProgress.classList.add('show');setStatus('');
@@ -1272,11 +1428,11 @@ SOFTWARE.</pre>
       try{
         canvas=document.createElement('canvas');canvas.width=snapshot.width;canvas.height=snapshot.height;const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)throw new Error('Canvas unavailable');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
         ctx.clearRect(0,0,snapshot.width,snapshot.height);if(!snapshot.transparent){ctx.fillStyle=snapshot.background;ctx.fillRect(0,0,snapshot.width,snapshot.height)}
-        const scale=Math.min(snapshot.width,snapshot.height)/900,gap=snapshot.gap*scale,margin=snapshot.outerMargin*scale,radius=snapshot.cornerRadius*scale,contentW=Math.max(1,snapshot.width-margin*2),contentH=Math.max(1,snapshot.height-margin*2);
+        const frame=collageFrame(snapshot.width,snapshot.height,snapshot);
         for(let i=0;i<snapshot.photos.length;i+=1){
           els.exportProgress.textContent=tr('exporting',{current:i+1,total:snapshot.photos.length});const photo=snapshot.photos[i],cell=snapshot.cells[i];if(!cell)continue;
-          const x=margin+cell.x*contentW+gap/2,y=margin+cell.y*contentH+gap/2,w=Math.max(1,cell.w*contentW-gap),h=Math.max(1,cell.h*contentH-gap);const loaded=await loadSourceImage(photo);
-          try{drawPhoto(ctx,loaded.image,photo,x,y,w,h,radius)}finally{loaded.dispose()}
+          const {x,y,w,h}=cellFrame(frame,cell),loaded=await loadSourceImage(photo);
+          try{drawPhoto(ctx,loaded.image,photo,x,y,w,h,frame.radius)}finally{loaded.dispose()}
           await yieldToUi();
         }
         els.exportProgress.textContent=tr('encoding');const blob=await canvasToBlob(canvas,snapshot.mime,snapshot.format==='png'?undefined:snapshot.quality);canvas.width=1;canvas.height=1;const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=snapshot.filename+snapshot.ext;link.style.display='none';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -1285,18 +1441,31 @@ SOFTWARE.</pre>
       finally{if(canvas){canvas.width=1;canvas.height=1}setExportBusy(false);renderAdjustPanel();els.exportProgress.classList.remove('show');renderExportPanel()}
     }
     function loadPreviewImage(photo){
-      if(previewImageCache.has(photo.id))return previewImageCache.get(photo.id);
-      const promise=new Promise((resolve,reject)=>{const image=new Image();image.decoding='async';image.onload=()=>resolve(image);image.onerror=reject;image.src=photo.thumbUrl});previewImageCache.set(photo.id,promise);return promise;
+      // A replacement keeps its slot ID, but the thumbnail is a different source.
+      const url=photo.thumbUrl;if(previewImageCache.has(url))return previewImageCache.get(url);
+      const promise=new Promise((resolve,reject)=>{const image=new Image();image.decoding='async';image.onload=()=>resolve(image);image.onerror=reject;image.src=url});
+      previewImageCache.set(url,promise);promise.catch(()=>{if(previewImageCache.get(url)===promise)previewImageCache.delete(url)});return promise;
     }
     function roundedPath(ctx,x,y,w,h,r){
       const radius=Math.max(0,Math.min(r,w/2,h/2));ctx.beginPath();ctx.moveTo(x+radius,y);ctx.lineTo(x+w-radius,y);ctx.quadraticCurveTo(x+w,y,x+w,y+radius);ctx.lineTo(x+w,y+h-radius);ctx.quadraticCurveTo(x+w,y+h,x+w-radius,y+h);ctx.lineTo(x+radius,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-radius);ctx.lineTo(x,y+radius);ctx.quadraticCurveTo(x,y,x+radius,y);ctx.closePath();
     }
+    function collageFrame(width,height,settings){
+      const scale=Math.min(width,height)/900;
+      const gap=Math.max(0,settings.gap*scale),margin=Math.max(0,settings.outerMargin*scale);
+      return {scale,gap,margin,radius:Math.max(0,settings.cornerRadius*scale),contentW:Math.max(1,width-margin*2),contentH:Math.max(1,height-margin*2)};
+    }
+    function cellFrame({gap,margin,contentW,contentH},cell){
+      return {x:margin+cell.x*contentW+gap/2,y:margin+cell.y*contentH+gap/2,w:Math.max(1,cell.w*contentW-gap),h:Math.max(1,cell.h*contentH-gap)};
+    }
+    function photoSizing(photo,w,h){
+      const dimensions=orientedDimensions(photo),fit=photo.fit==='fit';
+      const scale=fit?Math.min(w/dimensions.width,h/dimensions.height):Math.max(w/dimensions.width,h/dimensions.height)*Math.max(1,photo.zoom||1);
+      const dw=dimensions.width*scale,dh=dimensions.height*scale;
+      return {fit,dw,dh,overflowX:Math.max(0,dw-w),overflowY:Math.max(0,dh-h)};
+    }
     function drawPhoto(ctx,img,photo,x,y,w,h,radius){
-      const dimensions=sourceDimensions(img),sourceW=dimensions.width,sourceH=dimensions.height;
-      const rotation=photoRotation(photo),rotated=rotation%180===90,orientedW=rotated?sourceH:sourceW,orientedH=rotated?sourceW:sourceH;
-      const fit=photo.fit==='fit',scale=(fit?Math.min(w/orientedW,h/orientedH):Math.max(w/orientedW,h/orientedH)*Math.max(1,photo.zoom||1));
-      const dw=orientedW*scale,dh=orientedH*scale;
-      const overflowX=Math.max(0,dw-w),overflowY=Math.max(0,dh-h);
+      const rotation=photoRotation(photo),rotated=rotation%180===90;
+      const {fit,dw,dh,overflowX,overflowY}=photoSizing(photo,w,h);
       const dx=fit?x+(w-dw)/2:x-overflowX*Math.max(0,Math.min(1,photo.cropX));
       const dy=fit?y+(h-dh)/2:y-overflowY*Math.max(0,Math.min(1,photo.cropY));
       ctx.save();roundedPath(ctx,x,y,w,h,radius);ctx.clip();
@@ -1305,11 +1474,10 @@ SOFTWARE.</pre>
         // Rotate the unmodified source around the center of its *oriented* crop rectangle.
         // Both preview thumbnails and full-resolution export use this exact mapping.
         ctx.translate(dx+dw/2,dy+dh/2);ctx.rotate(rotation*Math.PI/180);
-        ctx.drawImage(img,-sourceW*scale/2,-sourceH*scale/2,sourceW*scale,sourceH*scale);
+        const rawW=rotated?dh:dw,rawH=rotated?dw:dh;ctx.drawImage(img,-rawW/2,-rawH/2,rawW,rawH);
       }
       ctx.restore();
     }
-    function drawCover(ctx,img,x,y,w,h){const dimensions=sourceDimensions(img),scale=Math.max(w/dimensions.width,h/dimensions.height),dw=dimensions.width*scale,dh=dimensions.height*scale;ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}
     function generatePartitions(total){
       const results=[],maxGroups=Math.min(5,total);
       function walk(remaining,parts){
@@ -1396,42 +1564,158 @@ SOFTWARE.</pre>
       return deduped;
     }
     function getSelectedLayout(){return state.layoutCandidates.find(layout=>layout.id===state.selectedLayoutId)||state.layoutCandidates[0]||null}
+    const layoutThumbEdge=240;
+    let layoutDrawTimer=0,layoutDrawRevision=0,layoutDrawRunning=false;
+    function scheduleLayoutThumbnailDraw(){
+      layoutDrawRevision+=1;
+      if(layoutDrawTimer||layoutDrawRunning||!els.layoutPicker.getClientRects().length)return;
+      // Retain only the latest crop while a slider or pointer is moving. Decode
+      // from the shared small-photo cache, never from the original files.
+      layoutDrawTimer=setTimeout(async()=>{
+        layoutDrawTimer=0;
+        if(!els.layoutPicker.getClientRects().length)return;
+        const revision=layoutDrawRevision,photos=state.photos.slice();
+        const visible=Array.from(els.layoutOptions.querySelectorAll('.layout-option'));
+        if(!visible.length)return;
+        layoutDrawRunning=true;
+        try{
+          const images=await Promise.all(photos.map(loadPreviewImage));
+          if(revision!==layoutDrawRevision||!els.layoutPicker.getClientRects().length)return;
+          const preview=previewDimensions(state.canvasAspect),small=previewDimensions(state.canvasAspect,layoutThumbEdge);
+          const frame=collageFrame(preview.width,preview.height,state);
+          for(const button of visible){
+            const layout=state.layoutCandidates.find(item=>item.id===button.dataset.layoutId),canvas=button.querySelector('canvas');
+            if(!layout||!canvas?.isConnected)continue;
+            if(canvas.width!==small.width||canvas.height!==small.height){canvas.width=small.width;canvas.height=small.height}
+            const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)continue;
+            // Reusing a same-size canvas must erase the previous frame, including
+            // pixels left behind after switching the collage background to transparent.
+            ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,small.width,small.height);
+            ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+            ctx.setTransform(small.width/preview.width,0,0,small.height/preview.height,0,0);
+            if(!state.transparentBackground){ctx.fillStyle=state.background;ctx.fillRect(0,0,preview.width,preview.height)}
+            layout.cells.forEach((cell,index)=>{
+              const {x,y,w,h}=cellFrame(frame,cell);
+              drawPhoto(ctx,images[index],photos[index],x,y,w,h,frame.radius);
+            });
+            canvas.dataset.rendered='true';
+          }
+        }catch(error){
+          // Main preview owns error reporting. A small raster is only a hint.
+        }finally{
+          layoutDrawRunning=false;
+          if(revision!==layoutDrawRevision)scheduleLayoutThumbnailDraw();
+        }
+      },72);
+    }
     function renderLayoutChoices(){
       if(!els.layoutPicker||!els.layoutOptions)return;
       const available=state.photos.length>=2&&state.layoutCandidates.length>0;
       els.layoutPicker.hidden=!available;
-      els.layoutOptions.replaceChildren();
-      if(!available)return;
+      if(!available){els.layoutOptions.replaceChildren();layoutDrawRevision+=1;return}
       const pageSize=6,pages=Math.max(1,Math.ceil(state.layoutCandidates.length/pageSize));
       if(state.layoutPage>=pages)state.layoutPage=0;
       const start=state.layoutPage*pageSize;
       const page=state.layoutCandidates.slice(start,start+pageSize);
+      const existing=Array.from(els.layoutOptions.children);
+      const reuse=existing.length===page.length&&page.every((layout,i)=>existing[i].dataset.layoutId===layout.id);
+      if(!reuse)els.layoutOptions.replaceChildren();
       page.forEach((layout,pageIndex)=>{
-        const button=document.createElement('button');
-        button.type='button';button.className='layout-option';button.setAttribute('aria-pressed',layout.id===state.selectedLayoutId?'true':'false');
+        const button=reuse?existing[pageIndex]:document.createElement('button');
+        if(!reuse){
+          button.type='button';button.className='layout-option';button.dataset.layoutId=layout.id;
+          const tile=document.createElement('span');tile.className='layout-tile-preview';tile.setAttribute('aria-hidden','true');
+          const thumb=document.createElement('canvas');thumb.className='layout-thumb';tile.append(thumb);
+          const label=document.createElement('span');label.className='layout-option-label';
+          button.append(tile,label);
+          button.addEventListener('click',()=>{
+            if(state.exporting||state.selectedLayoutId===layout.id)return;
+            const before=captureHistoryState();state.selectedLayoutId=layout.id;commitHistory(before);
+            els.layoutOptions.querySelectorAll('.layout-option').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
+            renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}));
+          });
+          els.layoutOptions.append(button);
+        }
+        button.setAttribute('aria-pressed',String(layout.id===state.selectedLayoutId));
         button.setAttribute('aria-label',tr('layoutOption',{index:start+pageIndex+1}));
-        const thumb=document.createElement('span');thumb.className='layout-thumb';thumb.setAttribute('aria-hidden','true');thumb.style.aspectRatio=String(state.canvasAspect);thumb.style.backgroundColor=state.transparentBackground?'transparent':state.background;
-        layout.cells.forEach((cell,index)=>{
-          const part=document.createElement('span');part.className='layout-thumb-cell';
-          part.style.left=`${cell.x*100}%`;part.style.top=`${cell.y*100}%`;part.style.width=`${cell.w*100}%`;part.style.height=`${cell.h*100}%`;
-          const photo=state.photos[index];if(photo){const image=document.createElement('span');image.className='layout-thumb-image';image.style.backgroundImage=`url("${photo.thumbUrl}")`;image.style.transform=`rotate(${photoRotation(photo)}deg) scale(${photoRotation(photo)%180===90?1.5:1})`;part.append(image)}
-          thumb.append(part);
-        });
-        const label=document.createElement('span');label.className='layout-option-label';label.textContent=String(start+pageIndex+1);
-        button.append(thumb,label);
-        button.addEventListener('click',()=>{if(state.exporting||state.selectedLayoutId===layout.id)return;const historyBefore=captureHistoryState();state.selectedLayoutId=layout.id;commitHistory(historyBefore);renderLayoutChoices();renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))});
-        els.layoutOptions.append(button);
+        button.querySelector('.layout-option-label').textContent=String(start+pageIndex+1);
       });
       els.moreLayoutsButton.hidden=pages<=1;if(pages>1){const label=tr('moreLayoutsPage',{current:state.layoutPage+1,total:pages});els.moreLayoutsButton.textContent=label;els.moreLayoutsButton.setAttribute('aria-label',label)}
+      scheduleLayoutThumbnailDraw();
     }
-    function previewDimensions(aspect){
-      const max=900,safe=Math.max(.1,Math.min(10,aspect||1));return safe>=1?{width:max,height:Math.max(90,Math.round(max/safe))}:{width:Math.max(90,Math.round(max*safe)),height:max};
+    function previewDimensions(aspect,max=900){
+      const safe=Math.max(.1,Math.min(10,aspect||1)),min=Math.round(max/10);
+      return safe>=1?{width:max,height:Math.max(min,Math.round(max/safe))}:{width:Math.max(min,Math.round(max*safe)),height:max};
     }
+    function inspectionCenter(){
+      const v=inspector.viewport,c=els.savePreviewCanvas,b=v.getBoundingClientRect(),img=c.getBoundingClientRect();
+      if(!img.width||!img.height)return {x:.5,y:.5};
+      const clamp=value=>Math.max(0,Math.min(1,value));
+      return {x:clamp((b.left+v.clientLeft+v.clientWidth/2-img.left)/img.width),y:clamp((b.top+v.clientTop+v.clientHeight/2-img.top)/img.height)};
+    }
+    function sizeInspection(center={x:.5,y:.5}){
+      if(!inspector.dialog.open)return;
+      const v=inspector.viewport,c=els.savePreviewCanvas;
+      const fit=Math.max(.001,Math.min((v.clientWidth-16)/c.width,(v.clientHeight-16)/c.height)),scale=fit*inspectionZoom[inspector.index];
+      const width=Math.max(1,Math.floor(c.width*scale)),height=Math.max(1,Math.floor(c.height*scale)),revision=++inspector.revision;
+      c.style.width=width+'px';c.style.height=height+'px';
+      // Pan after the enlarged scroll range has been laid out. Keep the point
+      // that was at the center, including when one axis fits inside the stage.
+      requestAnimationFrame(()=>{
+        if(!inspector.dialog.open||revision!==inspector.revision)return;
+        const offset=(size,view,value)=>8+Math.max(0,(view-16-size)/2)+size*value-view/2;
+        v.scrollTo({left:offset(width,v.clientWidth,center.x),top:offset(height,v.clientHeight,center.y),behavior:'instant'});
+      });
+      inspector.less.disabled=inspector.index===0;inspector.more.disabled=inspector.index===inspectionZoom.length-1;
+      inspector.percent.value=Math.round(inspectionZoom[inspector.index]*100)+'%';
+    }
+    function changeInspection(index,reset=false){
+      const center=reset?undefined:inspectionCenter();inspector.index=Math.max(0,Math.min(inspectionZoom.length-1,index));sizeInspection(center);
+    }
+    function syncInspector(pageKey){
+      const usable=mobileViewQuery.matches&&pageKey==='save'&&state.photos.length>=2&&!state.exporting;
+      if(!usable&&inspector.dialog.open)inspector.dialog.close();
+      inspector.open.disabled=!usable||els.savePreviewCanvas.hidden;
+    }
+    inspector.open.addEventListener('click',()=>{
+      if(inspector.open.disabled||inspector.dialog.open)return;
+      // Move the clean Save canvas, rather than allocating another backing store.
+      inspector.stage.append(els.savePreviewCanvas);inspector.dialog.showModal();changeInspection(0,true);
+    });
+    inspector.close.addEventListener('click',()=>inspector.dialog.close());
+    inspector.dialog.addEventListener('click',event=>{if(event.target===inspector.dialog)inspector.dialog.close()});
+    inspector.dialog.addEventListener('close',()=>{
+      inspector.revision+=1;const canvas=els.savePreviewCanvas;canvas.style.removeProperty('width');canvas.style.removeProperty('height');inspector.home.append(canvas);
+      if(!inspector.open.disabled&&inspector.open.getClientRects().length)inspector.open.focus({preventScroll:true});
+    });
+    inspector.less.addEventListener('click',()=>changeInspection(inspector.index-1));
+    inspector.more.addEventListener('click',()=>changeInspection(inspector.index+1));
+    inspector.fit.addEventListener('click',()=>changeInspection(0,true));
+    inspector.viewport.addEventListener('keydown',event=>{
+      const v=inspector.viewport,step=event.shiftKey?80:35;
+      if(event.key==='ArrowLeft')v.scrollLeft-=step;
+      else if(event.key==='ArrowRight')v.scrollLeft+=step;
+      else if(event.key==='ArrowUp')v.scrollTop-=step;
+      else if(event.key==='ArrowDown')v.scrollTop+=step;
+      else if(event.key==='Home')v.scrollTo(0,0);
+      else if(event.key==='End')v.scrollTo(v.scrollWidth,v.scrollHeight);
+      else if(event.key==='PageUp')v.scrollTop-=v.clientHeight;
+      else if(event.key==='PageDown')v.scrollTop+=v.clientHeight;
+      else return;
+      event.preventDefault();
+    });
+    addEventListener('resize',()=>{if(inspector.dialog.open)sizeInspection(inspectionCenter())});
     function syncMobilePreviewCopies(source){
-      for(const target of [els.finishPreviewCanvas,els.savePreviewCanvas]){
-        if(!target)continue;if(!source||source.hidden||!source.width||!source.height){target.hidden=true;target.width=1;target.height=1;continue}
-        target.hidden=false;target.width=source.width;target.height=source.height;target.style.aspectRatio=source.width+' / '+source.height;const ctx=target.getContext('2d',{alpha:true});ctx.clearRect(0,0,target.width,target.height);ctx.drawImage(source,0,0);
+      const pageKey=mobileViewQuery.matches?mobileBottomBar?.currentPage():null;
+      for(const [key,target] of [['finish',els.finishPreviewCanvas],['save',els.savePreviewCanvas]]){
+        if(pageKey!==key||!source||source.hidden||!source.width||!source.height){
+          target.hidden=true;if(target.width!==1||target.height!==1){target.width=1;target.height=1}continue;
+        }
+        target.hidden=false;if(target.width!==source.width||target.height!==source.height){target.width=source.width;target.height=source.height}
+        target.style.aspectRatio=source.width+' / '+source.height;
+        const ctx=target.getContext('2d',{alpha:true});ctx.clearRect(0,0,target.width,target.height);ctx.drawImage(source,0,0);
       }
+      syncInspector(pageKey);
     }
     function syncMobileSaveAction(pageKey=mobileBottomBar?.currentPage()){
       const button=document.querySelector('#appMobileBottomBar [data-mobile-key="save"]');if(!button)return;
@@ -1441,24 +1725,26 @@ SOFTWARE.</pre>
       button.querySelector('span').textContent=title;
       button.setAttribute('aria-label',title);
       button.setAttribute('aria-busy',state.exporting?'true':'false');
-      button.disabled=state.exporting||state.photos.length<2||Boolean(importJob);
+      button.disabled=state.exporting||state.photos.length<2||Boolean(importJob)||Boolean(replaceJob);
+      syncInspector(pageKey);
     }
     function syncMobileNavigation(){
-      if(!mobileBottomBar)return;const ready=state.photos.length>=2,canSwitch=!state.exporting;mobileBottomBar.setEnabled('photos',canSwitch);mobileBottomBar.setEnabled('layout',ready&&canSwitch);mobileBottomBar.setEnabled('finish',ready&&canSwitch);mobileBottomBar.setEnabled('save',ready&&canSwitch&&!importJob);
+      if(!mobileBottomBar)return;const ready=state.photos.length>=2,canSwitch=!state.exporting;mobileBottomBar.setEnabled('photos',canSwitch);mobileBottomBar.setEnabled('layout',ready&&canSwitch);mobileBottomBar.setEnabled('finish',ready&&canSwitch);mobileBottomBar.setEnabled('save',ready&&canSwitch&&!importJob&&!replaceJob);
       if(!ready&&mobileBottomBar.currentPage()!=='photos')mobileBottomBar.showPage('photos',{scroll:false});
       syncMobileSaveAction();
     }
     async function renderPreview(){
       const canvas=els.previewCanvas,message=els.previewMessage,renderToken=++state.previewGeneration;
+      scheduleLayoutThumbnailDraw();
       if(state.photos.length<2){canvas.hidden=true;canvas.width=1;canvas.height=1;message.hidden=false;state.previewCells=[];syncMobilePreviewCopies(null);return}
       const layout=getSelectedLayout();if(!layout){canvas.hidden=true;canvas.width=1;canvas.height=1;message.hidden=false;state.previewCells=[];syncMobilePreviewCopies(null);return}
-      message.hidden=true;canvas.hidden=false;const generation=state.generation,dimensions=previewDimensions(state.canvasAspect),width=dimensions.width,height=dimensions.height,scale=Math.min(width,height)/900;
-      const gap=Math.max(0,state.gap*scale),margin=Math.max(0,state.outerMargin*scale),radius=Math.max(0,state.cornerRadius*scale),contentW=Math.max(1,width-margin*2),contentH=Math.max(1,height-margin*2);
+      message.hidden=true;canvas.hidden=false;const generation=state.generation,{width,height}=previewDimensions(state.canvasAspect);
+      const frame=collageFrame(width,height,state),{scale,radius}=frame;
       canvas.width=width;canvas.height=height;canvas.style.aspectRatio=width+' / '+height;
       const ctx=canvas.getContext('2d',{alpha:true});ctx.clearRect(0,0,width,height);if(!state.transparentBackground){ctx.fillStyle=state.background;ctx.fillRect(0,0,width,height)}state.previewCells=[];
       for(let i=0;i<state.photos.length;i+=1){
         const photo=state.photos[i],cell=layout.cells[i];if(!cell)continue;
-        const x=margin+cell.x*contentW+gap/2,y=margin+cell.y*contentH+gap/2,w=Math.max(1,cell.w*contentW-gap),h=Math.max(1,cell.h*contentH-gap);state.previewCells.push({id:photo.id,x,y,w,h});
+        const {x,y,w,h}=cellFrame(frame,cell);state.previewCells.push({id:photo.id,x,y,w,h});
         const img=await loadPreviewImage(photo);if(generation!==state.generation||renderToken!==state.previewGeneration)return;drawPhoto(ctx,img,photo,x,y,w,h,radius);
       }
       syncMobilePreviewCopies(canvas);
@@ -1469,10 +1755,15 @@ SOFTWARE.</pre>
       if(!state.photos.some(photo=>photo.id===state.selectedPhotoId))state.selectedPhotoId=(state.photos[0]||{}).id||'';
       const previous=state.selectedLayoutId;
       state.layoutCandidates=generateLayouts(state.photos,state.canvasAspect);
+      if(state.keptLayout?.cells.length===state.photos.length){
+        const kept=state.keptLayout,at=state.layoutCandidates.findIndex(candidate=>candidate.id===kept.id);
+        if(at>=0)state.layoutCandidates[at]=kept;
+        else {state.layoutCandidates.unshift(kept);if(state.layoutCandidates.length>18)state.layoutCandidates.pop()}
+      }
       state.selectedLayoutId=state.layoutCandidates.some(layout=>layout.id===previous)?previous:(state.layoutCandidates[0]?.id||'');
       const selectedIndex=state.layoutCandidates.findIndex(layout=>layout.id===state.selectedLayoutId);state.layoutPage=selectedIndex>=0?Math.floor(selectedIndex/6):0;renderLayoutChoices();renderAdjustPanel();await renderPreview();
     }
-    function updateView(){if(importJob&&importJob.generation!==state.generation)cancelImport({restore:false,announce:false});if(state.photos.length&&!state.photos.some(photo=>photo.id===state.selectedPhotoId))state.selectedPhotoId=state.photos[0].id;renderPhotos();renderAdjustPanel();renderExportPanel();syncMobileNavigation();if(importJob)setPhase('loading');else if(!state.photos.length)setPhase(state.failedFiles.length?'error':'empty');else setPhase(state.photos.length===1?'ready-one-photo':'ready');rebuildLayouts().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))}
+    function updateView(){if(replaceJob&&replaceJob.generation!==state.generation)cancelReplacement();if(importJob&&importJob.generation!==state.generation)cancelImport({restore:false,announce:false});if(state.photos.length&&!state.photos.some(photo=>photo.id===state.selectedPhotoId))state.selectedPhotoId=state.photos[0].id;renderPhotos();renderAdjustPanel();renderExportPanel();syncMobileNavigation();if(importJob)setPhase('loading');else if(!state.photos.length)setPhase(state.failedFiles.length?'error':'empty');else setPhase(state.photos.length===1?'ready-one-photo':'ready');rebuildLayouts().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))}
     function openPicker(){if(state.photos.length>=20){window.AppToast.show({message:tr('limit',{count:1}),tone:'warning'});return}els.fileInput.click()}
     els.formatGrid.addEventListener('click',event=>{if(state.exporting)return;const button=event.target.closest('[data-format]');if(button)setExportFormat(button.dataset.format)});
     els.resolutionGrid.addEventListener('click',event=>{if(state.exporting)return;const button=event.target.closest('[data-long-side]');if(button)setResolutionKey(button.dataset.longSide)});
@@ -1495,16 +1786,16 @@ SOFTWARE.</pre>
     els.marginRange.addEventListener('change',()=>endHistoryGesture('margin'));
     els.radiusRange.addEventListener('input',()=>{if(state.exporting)return;state.cornerRadius=Number(els.radiusRange.value)||0;els.radiusValue.textContent=String(state.cornerRadius);renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))});
     els.radiusRange.addEventListener('change',()=>endHistoryGesture('radius'));
-    els.backgroundColor.addEventListener('input',()=>{if(state.exporting)return;state.background=els.backgroundColor.value.toLowerCase();els.backgroundHex.value=state.background;renderLayoutChoices();renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))});
+    els.backgroundColor.addEventListener('input',()=>{if(state.exporting)return;state.background=els.backgroundColor.value.toLowerCase();els.backgroundHex.value=state.background;renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))});
     els.backgroundColor.addEventListener('change',()=>endHistoryGesture('backgroundColor'));
     els.backgroundHex.addEventListener('focus',()=>beginHistoryGesture('backgroundHex'));els.backgroundHex.addEventListener('pointerdown',()=>beginHistoryGesture('backgroundHex'));els.backgroundHex.addEventListener('change',()=>{if(state.exporting)return;const value=normalizeHex(els.backgroundHex.value);if(!value){els.backgroundHex.value=state.background;endHistoryGesture('backgroundHex');return}state.background=value;els.backgroundColor.value=value;renderLayoutChoices();renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}));endHistoryGesture('backgroundHex')});els.backgroundHex.addEventListener('blur',()=>endHistoryGesture('backgroundHex'));
-    els.transparentBackground.addEventListener('change',()=>{if(state.exporting)return;const historyBefore=captureHistoryState();state.transparentBackground=els.transparentBackground.checked;commitHistory(historyBefore);renderFinishPanel();renderLayoutChoices();renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))});
+    els.transparentBackground.addEventListener('change',()=>{if(state.exporting)return;const historyBefore=captureHistoryState();state.transparentBackground=els.transparentBackground.checked;commitHistory(historyBefore);renderFinishPanel();renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))});
     els.resetPhotoButton.addEventListener('click',resetPhotoAdjustment);
     els.fillButton.addEventListener('click',()=>{if(state.exporting)return;const photo=selectedPhoto();if(!photo||photo.fit==='fill')return;const historyBefore=captureHistoryState();photo.fit='fill';commitHistory(historyBefore);renderAdjustPanel();renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))});
     els.fitButton.addEventListener('click',()=>{if(state.exporting)return;const photo=selectedPhoto();if(!photo||photo.fit==='fit')return;const historyBefore=captureHistoryState();photo.fit='fit';commitHistory(historyBefore);renderAdjustPanel();renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))});
     els.zoomRange.addEventListener('input',()=>{if(state.exporting)return;const photo=selectedPhoto();if(!photo||photo.fit!=='fill')return;photo.zoom=Math.max(1,Math.min(3,Number(els.zoomRange.value)||1));els.zoomValue.textContent=Math.round(photo.zoom*100)+'%';renderAdjustPanel();renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))});
     els.zoomRange.addEventListener('change',()=>endHistoryGesture('zoom'));
-    els.heroButton.addEventListener('click',()=>{if(state.exporting)return;const photo=selectedPhoto();if(!photo)return;const historyBefore=captureHistoryState(),next=!photo.hero;state.photos.forEach(item=>item.hero=false);photo.hero=next;state.selectedLayoutId='';commitHistory(historyBefore);renderPhotos();renderAdjustPanel();rebuildLayouts().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))});
+    els.heroButton.addEventListener('click',()=>{if(state.exporting)return;const photo=selectedPhoto();if(!photo)return;const historyBefore=captureHistoryState(),next=!photo.hero;state.photos.forEach(item=>item.hero=false);photo.hero=next;state.keptLayout=null;state.selectedLayoutId='';commitHistory(historyBefore);renderPhotos();renderAdjustPanel();rebuildLayouts().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}))});
     function canvasPoint(event){const rect=els.previewCanvas.getBoundingClientRect();if(!rect.width||!rect.height)return null;return{x:(event.clientX-rect.left)*els.previewCanvas.width/rect.width,y:(event.clientY-rect.top)*els.previewCanvas.height/rect.height}}
     els.previewCanvas.addEventListener('keydown',event=>{if(state.exporting)return;
       if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key))return;const photo=selectedPhoto();if(!photo||photo.fit!=='fill')return;
@@ -1523,7 +1814,7 @@ SOFTWARE.</pre>
     els.previewCanvas.addEventListener('pointermove',event=>{if(state.exporting)return;
       const drag=state.cropDrag;if(!drag)return;const photo=state.photos.find(item=>item.id===drag.id);if(!photo)return;
       const rect=els.previewCanvas.getBoundingClientRect(),sx=els.previewCanvas.width/Math.max(1,rect.width),sy=els.previewCanvas.height/Math.max(1,rect.height),dx=(event.clientX-drag.startX)*sx,dy=(event.clientY-drag.startY)*sy;
-      const oriented=orientedDimensions(photo),base=Math.max(drag.cell.w/oriented.width,drag.cell.h/oriented.height)*Math.max(1,photo.zoom||1),dw=oriented.width*base,dh=oriented.height*base,ox=Math.max(0,dw-drag.cell.w),oy=Math.max(0,dh-drag.cell.h);
+      const {overflowX:ox,overflowY:oy}=photoSizing(photo,drag.cell.w,drag.cell.h);
       if(ox>0)photo.cropX=Math.max(0,Math.min(1,drag.cropX-dx/ox));if(oy>0)photo.cropY=Math.max(0,Math.min(1,drag.cropY-dy/oy));renderAdjustPanel();renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}));event.preventDefault();
     });
     function endCrop(event){if(!state.cropDrag)return;const historyBefore=state.cropDrag.historyBefore;state.cropDrag=null;commitHistory(historyBefore);els.previewCanvas.classList.remove('is-dragging');try{if(els.previewCanvas.releasePointerCapture)els.previewCanvas.releasePointerCapture(event.pointerId)}catch(error){}}
@@ -1541,7 +1832,7 @@ SOFTWARE.</pre>
     removeDialog.root.addEventListener('close',()=>{const id=pendingRemoveId;pendingRemoveId=null;const card=id?Array.from(els.photoGrid.querySelectorAll('.photo-card')).find(item=>item.dataset.photoId===id):null;card?.querySelector('.danger-icon-button')?.focus({preventScroll:true})});
     function editableShortcutTarget(target){return target instanceof HTMLElement&&(target.matches('input,textarea,select')||target.isContentEditable||Boolean(target.closest('[contenteditable="true"]')))}
     document.addEventListener('keydown',event=>{
-      if(mobileViewQuery.matches||els.resetDialog.open||removeDialog.root.open||els.helpDialog.open||editableShortcutTarget(event.target))return;const key=event.key.toLowerCase(),mod=event.ctrlKey||event.metaKey;
+      if(mobileViewQuery.matches||els.resetDialog.open||removeDialog.root.open||els.helpDialog.open||inspector.dialog.open||editableShortcutTarget(event.target))return;const key=event.key.toLowerCase(),mod=event.ctrlKey||event.metaKey;
       if(mod&&key==='z'&&!event.altKey){event.preventDefault();if(event.shiftKey)redoHistory();else undoHistory();return}
       if(mod&&key==='y'&&!event.altKey){event.preventDefault();redoHistory()}
     });
@@ -1560,6 +1851,10 @@ SOFTWARE.</pre>
       event.preventDefault();state.dragPhotoId='';finishPhotoGridReorder();
     });
     els.cancelImportButton.addEventListener('click',()=>cancelImport());
+    replacement.input.addEventListener('change',()=>{const file=replacement.input.files[0];replacement.input.value='';replacePhotoFile(file)});
+    replacement.input.addEventListener('cancel',()=>{replaceRequest=null});
+    replacement.cancel.addEventListener('click',()=>cancelReplacement({focus:true}));
+
     els.chooseButton.addEventListener('click',openPicker);els.fileInput.addEventListener('change',()=>addFiles(els.fileInput.files));document.getElementById('fileFallbackButton').addEventListener('click',()=>els.fileFallbackInput.click());els.fileFallbackInput.addEventListener('change',()=>{addFiles(els.fileFallbackInput.files);els.fileFallbackInput.value='';});
     els.moreLayoutsButton.addEventListener('click',()=>{if(state.exporting)return;
       const pageSize=6,pages=Math.max(1,Math.ceil(state.layoutCandidates.length/pageSize));if(pages<=1)return;
@@ -1605,7 +1900,10 @@ SOFTWARE.</pre>
       }
     }
     const mobileViewQuery=window.matchMedia('(max-width: 600px), (max-height: 520px) and (pointer: coarse)');
-    mobileViewQuery.addEventListener?.('change',()=>syncMobileSaveAction());
+    mobileViewQuery.addEventListener?.('change',()=>{
+      syncMobileSaveAction();
+      if(state.photos.length>=2)renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}));
+    });
     desktopEditorQuery.addEventListener?.('change',()=>{
       syncDesktopEditorLayout();
       if(state.photos.length>=2)renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}));
@@ -1616,7 +1914,10 @@ SOFTWARE.</pre>
       if(!button||button.disabled||!mobileViewQuery.matches||mobileBottomBar?.currentPage()!=='save')return;
       event.preventDefault();event.stopImmediatePropagation();exportImage();
     },true);
-    mobileBottomBar=window.AppMobileBottomBar.mount(els.appMobileBottomBar,{initialPage:'photos',pageTopTarget:'workspace',pageTopOffset:12,onPageChange({key}){document.body.dataset.mobilePage=key;syncMobileSaveAction(key)}});
+    mobileBottomBar=window.AppMobileBottomBar.mount(els.appMobileBottomBar,{initialPage:'photos',pageTopTarget:'workspace',pageTopOffset:12,onPageChange({key}){
+      document.body.dataset.mobilePage=key;syncMobileSaveAction(key);
+      if(state.photos.length>=2)renderPreview().catch(()=>setStatus(tr('failed'),'error',{key:'failed',vars:{},tone:'error'}));
+    }});
     applyLanguage();setPhase('empty');renderPhotos();renderLayoutChoices();renderAdjustPanel();renderFinishPanel();renderExportPanel();syncMobileNavigation();if(!webpExportSupported){const webpButton=els.formatGrid.querySelector('[data-format="webp"]');if(webpButton)webpButton.title=tr('webpUnsupported')}
   })();
   </script>
