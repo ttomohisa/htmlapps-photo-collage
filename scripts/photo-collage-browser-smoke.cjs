@@ -641,11 +641,21 @@ async function runShortViewportChecks(browser){
         });
         assert(fits,width+'x'+height+': no clipped portrait preview');
         if(!touch){
-          await page.locator('#exportButton').evaluate(el=>el.scrollIntoView({block:'center'}));
-          assert(await page.locator('#exportButton').evaluate(button=>{
+          // After a resize Chromium can still clamp an immediate scrollIntoView
+          // to the previous size of the nested settings scroller. Wait for a
+          // stable, actionable target, then check all edges, not just its center.
+          const save=page.locator('#exportButton');
+          await save.scrollIntoViewIfNeeded();
+          await save.click({trial:true});
+          const box=await save.evaluate(button=>{
             const r=button.getBoundingClientRect(),host=button.closest('#desktopExportHost').getBoundingClientRect();
-            return r.height>=44&&r.top>=Math.max(0,host.top)-1&&r.bottom<=Math.min(innerHeight,host.bottom)+1;
-          }),width+'x'+height+': complete Save action must be reachable');
+            return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height,
+              clipTop:Math.max(0,host.top),clipBottom:Math.min(innerHeight,host.bottom),
+              clipLeft:Math.max(0,host.left),clipRight:Math.min(innerWidth,host.right)};
+          });
+          assert(box.height>=44&&box.top>=box.clipTop-1&&box.bottom<=box.clipBottom+1&&
+            box.left>=box.clipLeft-1&&box.right<=box.clipRight+1,
+            width+'x'+height+': complete Save action must be reachable: '+JSON.stringify(box));
         }
       }
       await page.setViewportSize({width:1024,height:720});
