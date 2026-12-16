@@ -25,11 +25,12 @@ function harness({manualEncode = false} = {}) {
   const decodeImageSource = async f => { calls.push(f.name); const d = deferred(); pending.push({name: f.name, ...d}); await d.promise; return {width: 100, height: 100, image: {}, dispose() { disposed.push(f.name); }}; };
   const pagehideCode = source.split('\n').find(line => line.includes("addEventListener('pagehide'"));
   assert(pagehideCode);
-  const code = pagehideCode + '\n' + block('    function captureHistoryState(){', '    function sourceDimensions(') + block('    function setPhase(', '    function setStatus(') + block('    function validType(', '    function selectedPhoto(') + block('    function renderFailedFiles(', '    function renderPhotos(') + block('    function updateView(){', '    function openPicker(');
+  const code = pagehideCode + '\n' + block('    function captureHistoryState(){', '    function sourceDimensions(') + block('    function setPhase(', '    function setStatus(') + block('    function validType(', '    function photoRotation(') + block('    function renderFailedFiles(', '    function renderPhotos(') + block('    function updateView(){', '    function openPicker(');
   const api = new Function('state', 'photoObjectUrls', 'els', 'document', 'URL', 'decodeImageSource', 'window', 'crypto', 'DOMException', 'statuses', 'mobileNavigation', `
     let pagehide;const blobUrls=new Set();function addEventListener(type,handler){if(type==='pagehide')pagehide=handler}
     const HISTORY_LIMIT=50,undoStack=[],redoStack=[],historyGestures=new Map(),previewImageCache=new Map();
-    let historyApplying=false,historyRevision=0,initialHistorySignature='',importJob=null;
+    let historyApplying=false,historyRevision=0,initialHistorySignature='',importJob=null,replaceJob=null;
+    function cancelReplacement(){}
     const mobileBottomBar={showPage(key){mobileNavigation.page=key}};
     function tr(k, vars={}){return k+JSON.stringify(vars)}
     function setStatus(message,tone){statuses.push({message,tone})}

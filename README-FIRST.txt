@@ -1,18 +1,18 @@
-Single HTML App Template
-========================
+Photo Collage
+=============
 
-1. Read README.ja.md.
-2. Rewrite APP_SPEC.md for the new application.
-3. Update app.config.json and replace `assets\favicon.svg` with the application icon. The build uses that one file for both the browser favicon and upper-left app icon.
-4. Inspect components/ and reuse generic patterns where they fit: Undo toast for reversible actions, confirmation dialog for irreversible/high-risk actions, compact popover menus, preset/custom numeric settings, async source guards, the mobile bottom bar for persistent smartphone navigation/actions, and webrtc-qr-pairing.html for fully serverless same-LAN browser pairing. For the WebRTC component, also copy the pinned assets from examples/dependencies.webrtc-qr.json. For long 3-5 group smartphone tools, prefer mobile page tabs over one long stacked page.
-5. Give the repository to the coding LLM and tell it to read AGENTS.md first.
-6. If you add or change dependencies, sync dependencies.lock.json with scripts\sync-dependency-lock.ps1; use scripts\update-dependency.ps1 for reviewed upgrades.
-7. If the app exports files, make the output filename user-editable before export.
-8. Run build-standalone.bat on Windows. It runs scripts\check-powershell-syntax.ps1 before the build; fix parser or encoding failures instead of bypassing them.
-9. Review dist\build-size-report.json, then open dist\index.html and dist\index.self-extract.html directly and test both with the network disabled. On smartphones, also verify the help dialog can scroll to its final item.
+写真を2〜20枚選ぶと、縦横比に合った配置が表示されます。
+photo-collage.html をブラウザーで直接開いてください。インストールは不要です。
+右上の「？」から使い方とアプリ情報を確認できます。
+写真や編集内容は自動保存されません。ページを閉じる前に画像を保存してください。
 
-Do not edit either generated HTML in dist\ manually.
+Open photo-collage.html in your browser. No installation or local server is needed.
+Choose 2–20 photos, adjust the layout, then save the image before closing the page.
+Photos and edits are not saved automatically. Open ? for instructions and app information.
 
-WebRTC readiness
+日本語の説明: README.ja.md
+English instructions: README.md
+Offline checks: VERIFY_OFFLINE.md
 
-For custom WebRTC DataChannel layouts, set readyChannelLabel to a reliable control channel and wait for onConnected rather than raw PeerConnection connected.
+For development, read AGENTS.md and APP_SPEC.md. Edit src/index.template.html,
+then run build-standalone.bat on Windows. Do not edit the generated HTML files by hand.

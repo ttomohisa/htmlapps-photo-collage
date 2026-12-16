@@ -15,11 +15,13 @@ function harness() {
     const HISTORY_LIMIT=50,undoStack=[],redoStack=[],historyGestures=new Map();
     let historyApplying=false,historyRevision=0,initialHistorySignature='',importJob=null;
     const window={AppToast:{show(){}}};
-    function tr(key){return key} function cleanupUnusedPhotoResources(){} function cancelImport(){}
+    function tr(key){return key} function cleanupUnusedPhotoResources(){} function cancelImport(){} function cancelReplacement(){}
     function hideToast(){} function setStatus(){} function renderFinishPanel(){}
     function updateView(){renderAdjustPanel()} function renderPreview(){return Promise.resolve()}
-    ${block('    function captureHistoryState(){', '    function currentPhotoIds(')}
-    ${block('    function photoRotation(', '    function selectPhoto(')}
+    ${block('    function captureHistoryState(){', '    function currentPreviewUrls(')}
+    ${block('    function photoRotation(', '    function replacementPhoto(')}
+    ${block('    function rotatePhoto(', '    function selectPhoto(')}
+    ${block('    function photoSizing(', '    function drawPhoto(')}
     ${block('    function renderAdjustPanel(){', '    const ratioPresets=')}
     ${source.split('\n').find(line => line.includes("els.zoomRange.addEventListener('input'"))}
     ${block("    els.previewCanvas.addEventListener('pointermove'", '    function endCrop(')}
@@ -145,12 +147,15 @@ test('language button names the destination in the current language and Help sta
   assert(source.includes("els.resetPhotoButton.addEventListener('click',resetPhotoAdjustment)"));
 });
 
-test('header keeps 44-pixel language and Help targets without hiding the version', () => {
+test('header keeps 44-pixel language and Help targets, with build details outside the header', () => {
   assert.match(source, /\.language-button\{[^}]*min-width:44px[^}]*min-height:44px/);
   assert.match(source, /\.header-icon-button\{[^}]*width:44px[^}]*height:44px/);
   assert.match(source, /\.header-actions\{[^}]*flex-shrink:0/);
   assert.match(source, /\.brand-name\{[^}]*display:flex/);
-  assert.match(source, /\.version-badge\{[^}]*flex-shrink:0/);
+  const header = block('<header', '</header>');
+  assert.equal(header.includes('versionBadge'), false);
+  assert.equal(header.includes('helpButton'), true);
+  assert.equal(block('<footer>', '</footer>').includes('versionBadge'), true);
 });
 
 test('export lock makes all editor sections inert and restores them', () => {
