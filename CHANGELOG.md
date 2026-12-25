@@ -1,12 +1,15 @@
 # Changelog
 
-## Unreleased
-
-## 1.1.3 - 2026-12-25
+## 1.1.4 - 2026-12-25
 
 ### Fixed
 - Clear stale output details while cropping and on Undo or Redo. Preserve them when the photo stays in place.
 - Update export progress, output details and encoding errors when switching languages. Report download initiation accurately.
+
+## 1.1.3 - 2026-12-25
+
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
 
 ## 1.1.2 - 2026-12-16
 

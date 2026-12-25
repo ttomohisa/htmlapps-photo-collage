@@ -27,7 +27,7 @@ async function checkHelp(page,language,phone,label){
   const text=help.locator('.license-text');
   assert.equal((await text.textContent()).trim(),license);
   await help.locator('.dialog-body').evaluate(el=>{el.scrollTop=el.scrollHeight});
-  const bounds=await text.evaluate(el=>{
+  const bounds=await text.evaluate(el=>{el.scrollIntoView({block:'end'});
     const range=document.createRange(),node=el.firstChild;
     range.setStart(node,node.textContent.length-1);range.setEnd(node,node.textContent.length);
     const line=range.getBoundingClientRect(),body=el.closest('.dialog-body'),clip=body.getBoundingClientRect();
@@ -70,7 +70,7 @@ async function main(){
         const badge=page.locator('[data-i18n="privacyBadge"]');
         assert.equal((await badge.textContent()).trim(),language==='ja'?'完全ローカル処理':'Fully local processing');
         assert.equal(await badge.isVisible(),!phone,label+': local badge');
-        assert.equal(await page.locator('body > footer').isVisible(),!phone,label+': footer');
+        assert.equal(await page.locator('body > footer').isVisible(),page.viewportSize().width > 820,label+': footer');
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+': page width');
         assert.equal(await page.locator('.app-mobile-bottom-bar').isVisible(),phone,label+': functional navigation preserved');
         assert.equal(await page.locator('#dropTitle').isVisible(),!phone,label+': desktop drop hint only');

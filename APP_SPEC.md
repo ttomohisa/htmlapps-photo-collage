@@ -5,7 +5,7 @@
 - **Name:** Photo Collage / 写真コラージュ
 - **Slug:** `photo-collage`
 - **Repository:** `ttomohisa/htmlapps-photo-collage`
-- **Current development version:** `1.1.3`
+- **Current development version:** `1.1.4`
 - **One-sentence purpose:** 複数の写真を読み込み、写真に合ったレイアウトで1枚のコラージュ画像にまとめる。
 - **Primary users:** 家族・旅行・イベント・商品・作業写真など、数枚の写真を手早く1枚にまとめたい一般ユーザー。
 
@@ -688,9 +688,17 @@ CI成功だけで実機stressや制限付き環境の `file://` browser smokeを
 - On the mobile Save tab, Enlarge preview temporarily moves the finished preview canvas into a modal. The initial view fits the modal; users can zoom up to 4× relative to fit and pan by scrolling or keyboard, then fit or close. Closing restores the canvas and trigger focus. It must not change the composition, history, output resolution, filename, or download action.
 - Layout tiles render the same per-photo and canvas geometry as the main preview, without its active-photo outline. Reuse the preview cache and skip hidden pages. Paint at most six 240 px tiles per batch, coalesce rapid edits, and discard stale jobs. Never decode full-size images or encode an export to draw a tile.
 
-## 25. Download feedback (1.1.3)
+## 25. Download feedback (1.1.4)
 
 - Report the start of a browser download. The app cannot confirm a write to the user's filesystem.
 - Show dimensions, format and size for the most recent successful export. Clear these details when the composition changes, including a live crop, Undo or Redo. Preserve them for a no-op, a failed import or a canceled replacement.
 - A language switch updates the active progress, result and persistent error. It must never restart the export or bring back stale details.
 - Keep the editor locked during encoding and restore it on either success or failure. The user can retry after an encoding error.
+
+## 保存版のアプリ情報
+
+- ヘッダーにはアプリ名、言語切替、ヘルプを置く。バージョン、本体ライセンス、GitHubリンクはPCのフッターに置き、幅820px以下ではこのフッターを隠す。編集や保存に使う操作は引き続き表示する。
+- ヘルプの末尾には、最初は閉じた「アプリ情報」を置く。版、生成日時（UTC）、本体ライセンスの原文、ソースコードの入手先をオフラインで参照できるようにする。
+- バージョン情報のコピーには公開情報だけを含める。入力内容とファイル名を除き、クリップボードが使えない場合は手動でコピーできるようにする。
+- 配布する依存物を変更するときは著作権表示、原文、変更表示、ソース提供条件を確認する。`src/app-info.json` の同梱文書とハッシュを確認し、`scripts/expand-app-info.ps1` でビルド時に組み込む。
+- 保存したHTMLをネットワークのない状態で開き、日英の切り替え、狭い幅での操作、ライセンスの末尾、キーボード操作、ヘルプを閉じた後のフォーカスを確認する。
