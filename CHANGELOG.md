@@ -2,13 +2,64 @@
 
 ## Unreleased
 
-## 1.0.2 - 2026-11-19
+## 1.1.3 - 2026-12-25
 
 ### Fixed
-- Pause photo editing during an export while leaving progress and navigation accessible.
-- Hide stale saved-image details after edits or Undo/Redo, and retranslate retained export details and errors on language changes.
-- Let valid photos fill the remaining slots even when earlier selections fail to decode.
-- Refresh the four README screenshots against the current generated application.
+- Clear stale output details while cropping and on Undo or Redo. Preserve them when the photo stays in place.
+- Update export progress, output details and encoding errors when switching languages. Report download initiation accurately.
+
+## 1.1.2 - 2026-12-16
+
+### Added
+- Replace a single photo in the same frame without rearranging the collage. Desktop Undo and Redo restore the original or replacement.
+- Enlarge and pan the finished preview from Save on a phone without changing the saved image.
+- Show each layout candidate with the current crop, zoom, fit and canvas finish.
+
+### Changed
+- Move the version out of the header. Help now includes the version, MIT license text and UTC build time. Desktop keeps the release marker and repository link in the footer.
+- Shorten the Japanese and English introduction and match Help to the available controls, including the second file picker on phones. Refresh all four screenshots.
+
+### Fixed
+- Keep Layout, Finish and Save available on wide touchscreens in landscape, and keep tall previews and the Save action reachable in short desktop windows.
+- Keep keyboard focus on the visible picker controls and prevent the page from scrolling behind a dialog.
+
+## 1.1.1 - 2026-11-22
+
+### Fixed
+- Align release metadata with a new patch version after the merged v1.1.0 release automation detected a conflicting tag. No application behavior changes.
+- Keep the standalone HTML version badge, embedded build metadata, and release tag consistent.
+
+## 1.1.0 - 2026-11-19
+
+### Added
+- Rotate each photo by 90° clockwise from its card, carrying the orientation into layout scoring, preview, crop interactions, and the full-resolution export. Reset photo adjustment also restores the original orientation.
+- Sort all photos by natural filename order, ascending or descending, while preserving manual reorder, desktop Undo / Redo, and mobile photo controls.
+- Extend Chromium release smoke to check rotation pixels in PNG export, sort ordering and history, and smartphone controls.
+- Reorder photo cards with live movement of neighboring cards on desktop and touch devices, preserving Undo / Redo.
+- Ask for confirmation before removing a photo, with Undo still available after deletion.
+- Publish an annotated version tag and GitHub Release with standalone assets only after a successful main GitHub Pages deployment job, skipping duplicate releases and skipped deployments.
+
+### Changed
+- Place the live photo list, layout choices, per-photo adjustments, canvas controls, and export settings in one left-hand editor rail on wide screens, with a sticky preview on the right. On mobile, retain the four original workflow pages without losing editing state when the window is resized.
+- Put the export settings directly below the preview on desktop, keeping the dedicated Save page on smartphones.
+- Remove the duplicate Add Photos button from the photo list. The main picker is labeled “Choose photos” before import and “Add photos” afterward, with equivalent Japanese wording.
+- Place Undo, Redo, and Reset beside the desktop preview. Keep smartphones to the four Photos / Layout / Finish / Save tabs, without history controls or a deletion Undo toast.
+- Make the global app header scroll normally instead of sticking to the viewport.
+- Make the active mobile Save tab a clear **Save image** action; users can export at any scroll position while preserving the four-page workflow.
+- Simplify layout selection, aspect-ratio choices with shape previews, canvas sliders, and export settings by removing nested panel borders.
+- Keep the desktop-style centered mobile photo drop area, placing the quiet "Choose from files" link below the main photo picker. Preserve drag/drop support.
+- Remove the verbose import cancellation paragraph from Help, retaining the actual cancel operation and other safety notes.
+- Keep the import/drop area compact after photos are added without disabling further imports or drops.
+- Use two photo columns on narrow mobile widths and larger touch controls, including the photo rotation action.
+- Hide the hero heading and local-processing badge in the mobile workflow only, and remove the redundant session note near the importer.
+
+### Fixed
+- Lock collage edits and export settings while encoding, and restore controls after completion or failure.
+- Clear outdated export details when the collage or output settings change.
+- Use successful photo decodes to fill the remaining slots; report decode failures and skipped overflow together.
+- Retranslate visible import/error status after switching Japanese / English.
+- Add import, export-lock and localization regression coverage.
+
 - Hide the informational footer on smartphones while preserving functional navigation and desktop visibility.
 
 
