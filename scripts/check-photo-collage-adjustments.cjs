@@ -155,7 +155,7 @@ test('header keeps 44-pixel language and Help targets, with build details outsid
   const header = block('<header', '</header>');
   assert.equal(header.includes('versionBadge'), false);
   assert.equal(header.includes('helpButton'), true);
-  assert.equal(block('<footer>', '</footer>').includes('versionBadge'), true);
+  assert.equal(block('<footer data-bk-footer>', '</footer>').includes('versionBadge'), true);
 });
 
 test('export lock makes all editor sections inert and restores them', () => {

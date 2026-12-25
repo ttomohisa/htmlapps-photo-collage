@@ -21,7 +21,7 @@ function block(startMarker, endMarker) {
 
 assert(/^\d+\.\d+\.\d+$/.test(config.version), 'app.config.json must contain a SemVer release version.');
 // release.yml checks this literal in the generated HTML. It belongs only in the footer.
-const footer = block('<footer>', '</footer>');
+const footer = block('<footer data-bk-footer>', '</footer>');
 const releaseMarker = 'id="versionBadge">v' + config.version + '</span>';
 assert(footer.includes(releaseMarker), 'The PC footer must preserve the version marker checked by release.yml.');
 assert(!/versionBadge|v\d+\.\d+\.\d+/.test(block('<header', '</header>')), 'The header must not show the build version.');
@@ -67,14 +67,40 @@ const generatedReplacements={
 };
 assert(JSON.stringify(JSON.parse(generatedReplacements.__APP_CONFIG_JSON__))===JSON.stringify(config),
   'Committed standalone HTML must embed the current app.config.json');
-let expectedStandalone=source;
+// Expand the same About fields as the build. Read the timestamp from this
+// artifact's manifest so that an incorrect display time still fails parity.
+const stamp = JSON.parse(generatedReplacements.__BUILD_MANIFEST_JSON__).generatedAtUtc;
+assert(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(stamp), 'Invalid build time');
+const expand = "$ErrorActionPreference='Stop';" +
+  "$t=[IO.File]::ReadAllText((Join-Path $PWD 'src/index.template.html'));" +
+  "$s=& ./scripts/expand-app-info.ps1 -Template $t -Timestamp $env:PHOTO_COLLAGE_BUILD_TIME;" +
+  "[Console]::Write([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($s)))";
+const expanded = require('node:child_process').execFileSync('pwsh', ['-NoProfile','-NonInteractive','-Command',expand], {
+  cwd: root, env: {...process.env, PHOTO_COLLAGE_BUILD_TIME: stamp}, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024
+});
+let expectedStandalone = Buffer.from(expanded, 'base64').toString('utf8');
+// A checked-in HTML file cannot refer to the commit that will contain it.
+// Only the exact revision suffix on the validated source link can vary.
+function canonicalSourceLink(html) {
+  const meta = [...html.matchAll(/<div data-bk-info [^>]*data-revision="([^"]*)"[^>]*>/g)];
+  const links = [...html.matchAll(/<a data-bk-source href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  assert(meta.length === 1 && links.length === 1, 'Expected one build identity and one source link');
+  const revision = meta[0][1];
+  assert(/^(?:[0-9a-f]{40})?$/.test(revision), 'Invalid About revision');
+  const repo = 'https://github.com/ttomohisa/htmlapps-photo-collage';
+  const url = revision ? repo + '/tree/' + revision : repo;
+  assert(links[0][1] === url && links[0][2] === url, 'Source link must match the build revision');
+  return html.replace(meta[0][0], meta[0][0].replace('data-revision="' + revision + '"', 'data-revision=""'))
+    .replace(links[0][0], links[0][0].replace('href="' + url + '"', 'href="' + repo + '"')
+      .replace('>' + url + '</a>', '>' + repo + '</a>'));
+}
 for(const [placeholder,replacement] of Object.entries(generatedReplacements)) {
   const actual=expectedStandalone.split(placeholder).length-1;
   const expected=placeholder==='__APP_ICON_DATA_URI__'?2:1;
   assert(actual===expected,'Unexpected placeholder count for '+placeholder+': '+actual);
   expectedStandalone=expectedStandalone.split(placeholder).join(replacement);
 }
-assert(expectedStandalone===committedRootHtml,
+assert(canonicalSourceLink(expectedStandalone) === canonicalSourceLink(committedRootHtml),
   'Tracked photo-collage.html is stale: rebuild it from src/index.template.html before releasing');
 
 
