@@ -5,7 +5,7 @@
 - **Name:** Photo Collage / 写真コラージュ
 - **Slug:** `photo-collage`
 - **Repository:** `ttomohisa/htmlapps-photo-collage`
-- **Current development version:** `1.1.3`
+- **Current development version:** `1.1.4`
 - **One-sentence purpose:** 複数の写真を読み込み、写真に合ったレイアウトで1枚のコラージュ画像にまとめる。
 - **Primary users:** 家族・旅行・イベント・商品・作業写真など、数枚の写真を手早く1枚にまとめたい一般ユーザー。
 
@@ -687,6 +687,13 @@ CI成功だけで実機stressや制限付き環境の `file://` browser smokeを
 - A photo slot's identity and its current thumbnail URL are separate. Cache decoded previews by the URL and release old decoded images when unused. Keep source files and thumbnail URLs reachable from current state or bounded history only. JPEG uses a compact, opaque preview; PNG/WebP keep alpha. Both are limited to 360 px per edge.
 - On the mobile Save tab, Enlarge preview temporarily moves the finished preview canvas into a modal. The initial view fits the modal; users can zoom up to 4× relative to fit and pan by scrolling or keyboard, then fit or close. Closing restores the canvas and trigger focus. It must not change the composition, history, output resolution, filename, or download action.
 - Layout tiles render the same per-photo and canvas geometry as the main preview, without its active-photo outline. Reuse the preview cache and skip hidden pages. Paint at most six 240 px tiles per batch, coalesce rapid edits, and discard stale jobs. Never decode full-size images or encode an export to draw a tile.
+
+## 25. Download feedback (1.1.4)
+
+- Report the start of a browser download. The app cannot confirm a write to the user's filesystem.
+- Show dimensions, format and size for the most recent successful export. Clear these details when the composition changes, including a live crop, Undo or Redo. Preserve them for a no-op, a failed import or a canceled replacement.
+- A language switch updates the active progress, result and persistent error. It must never restart the export or bring back stale details.
+- Keep the editor locked during encoding and restore it on either success or failure. The user can retry after an encoding error.
 
 ## 保存版のアプリ情報
 

@@ -66,18 +66,27 @@ async function runEditingAndSave(browser){
     await page.locator('#fileInput').setInputFiles(images.slice(0,2));await countPhotos(page,2);
     await page.locator('[data-format="png"]').click();
     await page.evaluate(()=>{
-      const actual=window.createImageBitmap;
-      if(typeof actual!=='function')throw new Error('Chromium bitmap decoder missing');
-      window.createImageBitmap=async (...args)=>{await new Promise(resolve=>setTimeout(resolve,350));return actual(...args)};
+      // Hold only the final encode. This makes the lock test independent of CPU speed.
+      const actual=HTMLCanvasElement.prototype.toBlob;
+      HTMLCanvasElement.prototype.toBlob=function(...args){
+        if(this.width<1080)return actual.apply(this,args);
+        HTMLCanvasElement.prototype.toBlob=actual;
+        window.finishExport=()=>actual.apply(this,args);
+      };
     });
-    const downloading=page.waitForEvent('download',{timeout:45000});
     await page.locator('#exportButton').click();
-    await page.waitForFunction(()=>document.body.dataset.exporting==='true',{timeout:10000});
+    await page.waitForFunction(()=>typeof window.finishExport==='function',null,{timeout:15000});
     assert.equal(await page.locator('#exportButton').isDisabled(),true);
     assert.equal(await page.locator('#layoutPage').evaluate(el=>el.inert),true);
     assert.equal(await page.locator('.export-grid').evaluate(el=>el.inert),true);
+    assert.equal(await page.locator('#desktopEditorControls #layoutPicker').evaluate(el=>!!el.closest('[inert]')),true,'desktop controls moved outside the mobile page must also be locked');
+    await enterLanguage(page,'en');
+    assert.match(await page.locator('#exportProgress').textContent(),/encoding|creating|exporting/i);
+    await enterLanguage(page,'ja');
     await page.locator('#photoGrid .danger-icon-button').first().evaluate(el=>el.click());
     assert.equal(await page.locator('#photoGrid .photo-card').count(),2,'remove during export must be blocked');
+    const downloading=page.waitForEvent('download',{timeout:45000});
+    await page.evaluate(()=>window.finishExport());
     const download=await downloading;assert.match(download.suggestedFilename(),/\.png$/);
     const location=await download.path();const bytes=fs.readFileSync(location);
     assert(bytes.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex')));
@@ -85,12 +94,39 @@ async function runEditingAndSave(browser){
     await page.waitForFunction(()=>document.body.dataset.exporting==='false');
     assert.equal(await page.locator('#layoutPage').evaluate(el=>el.inert),false);
     assert.equal(await page.locator('#exportResult').isVisible(),true);
+    assert.match(await page.locator('#appToastMessage').textContent(),/ダウンロードを開始/);
+    await enterLanguage(page,'en');
+    assert.match(await page.locator('#exportResult').textContent(),/Last export.*PNG/);
+    await enterLanguage(page,'ja');
+    assert.match(await page.locator('#exportResult').textContent(),/直前の出力.*PNG/);
     await page.locator('#gapRange').evaluate(el=>{el.value='14';el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))});
     assert.equal(await page.locator('#exportResult').isVisible(),false,'old save result must clear after edits');
     await page.locator('#fileInput').setInputFiles({name:'damaged.jpg',mimeType:'image/jpeg',buffer:Buffer.from('corrupt')});
     await page.locator('#failedFiles').waitFor({state:'visible'});
     assert.match(await page.locator('#statusText').innerText(),/読み込/);
     await enterLanguage(page,'en');assert.match(await page.locator('#statusText').innerText(),/could not/i);
+    // An encoder can return null without throwing. Unlock all controls and retranslate the persistent error.
+    await page.evaluate(()=>{
+      const actual=HTMLCanvasElement.prototype.toBlob;
+      HTMLCanvasElement.prototype.toBlob=function(cb,...args){
+        if(this.width<1080)return actual.call(this,cb,...args);
+        HTMLCanvasElement.prototype.toBlob=actual;
+        cb(null);
+      };
+    });
+    await page.locator('#exportButton').click();
+    await page.waitForFunction(()=>document.body.dataset.exporting==='false'&&/save|export/i.test(document.querySelector('#statusText').textContent));
+    assert.equal(await page.locator('#desktopEditorControls').evaluate(el=>el.inert),false);
+    assert.equal(await page.locator('#exportButton').isEnabled(),true);
+    await enterLanguage(page,'ja');
+    assert.match(await page.locator('#statusText').textContent(),/画像を保存できません/);
+    const retry=page.waitForEvent('download');
+    await page.locator('#exportButton').click();
+    await (await retry).delete();
+    await page.locator('#undoButton').click();
+    assert.equal(await page.locator('#exportResult').isVisible(),false);
+    await enterLanguage(page,'en');
+    assert.equal(await page.locator('#exportResult').textContent(),'');
     assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
   }finally{await context.close()}
 }

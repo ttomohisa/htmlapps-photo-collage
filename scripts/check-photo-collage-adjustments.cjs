@@ -91,6 +91,32 @@ test('filename sorting is numeric, bidirectional, undoable, and preserves photo 
   h.sortPhotosByFilename('desc');
   assert.deepEqual(h.state.photos.map(p=>p.id),['image10','image2','image1']);
 });
+test('Undo and Redo clear the download details, but a no-op keeps them', () => {
+  const h = harness();
+  h.resetPhotoAdjustment();
+  h.els.exportResult.textContent = 'picture.png';
+  h.resetPhotoAdjustment();
+  assert.equal(h.els.exportResult.textContent, 'picture.png');
+  h.undoHistory();
+  assert.equal(h.els.exportResult.textContent, '');
+  h.els.exportResult.textContent = 'older.png';
+  h.redoHistory();
+  assert.equal(h.els.exportResult.textContent, '');
+});
+test('crop invalidates the output on the first actual movement, before pointerup', () => {
+  const h = harness(), canvas = h.els.previewCanvas;
+  h.state.selectedPhotoId = 'second';
+  h.els.exportResult.textContent = 'current.png';
+  canvas.width = 600;
+  canvas.height = 400;
+  canvas.getBoundingClientRect = () => ({width:600,height:400});
+  h.state.cropDrag = {id:'second',startX:0,startY:0,cropX:.5,cropY:.5,cell:{w:300,h:400}};
+  const move = clientX => canvas.handlers.pointermove({clientX,clientY:0,preventDefault() {}});
+  move(0);
+  assert.equal(h.els.exportResult.textContent,'current.png');
+  move(45);
+  assert.equal(h.els.exportResult.textContent,'');
+});
 test('zoom and pointer crop immediately enable reset without changing photo selection', () => {
   for (const gesture of ['zoom', 'crop']) {
     const h = harness(); h.state.selectedPhotoId = 'second'; h.renderAdjustPanel(); assert.equal(h.els.resetPhotoButton.disabled, true);
@@ -138,7 +164,7 @@ test('language button names the destination in the current language and Help sta
   const lang = els.languageButton; lang.dataset = {i18nTitle: 'switchLanguage', i18nAriaLabel: 'switchLanguage'};
   const document = {documentElement: {}, querySelectorAll(selector) { return selector === '[data-i18n]' ? [] : [lang, help]; }};
   const state = {lang: 'ja'};
-  const apply = new Function('state','T','els','document', `let localizedStatus=null;function tr(k){return T[state.lang][k]}function renderRemovePhotoConfirmation(){}function syncMobileSaveAction(){}function renderPhotos(){}function renderLayoutChoices(){}function renderAdjustPanel(){}function renderFinishPanel(){}function renderExportPanel(){}${block('    function applyLanguage()', '    function setPhase(')}return applyLanguage;`)(state,T,els,document);
+  const apply = new Function('state','T','els','document', `let localizedStatus=null;function renderRemovePhotoConfirmation(){}function syncMobileSaveAction(){}function renderPhotos(){}function renderLayoutChoices(){}function renderAdjustPanel(){}function renderFinishPanel(){}function renderExportPanel(){}${block('    function tr(', '    function setPhase(')}return applyLanguage;`)(state,T,els,document);
   for (const [language, visible, label, helpLabel] of [['ja','EN','英語に切り替え','使い方と注意事項'],['en','JA','Switch to Japanese','How to use & notes']]) {
     state.lang=language;apply();assert.equal(lang.textContent,visible);assert.equal(lang.attrs['aria-label'],label);assert.equal(lang.title,label);assert.equal(help.attrs['aria-label'],helpLabel);assert.equal(help.title,helpLabel);
   }

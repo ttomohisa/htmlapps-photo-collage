@@ -69,6 +69,8 @@ Failed image decodes do not occupy one of the 20 photo slots: the app checks lat
 6. Choose JPEG, PNG, or WebP, then set the output resolution and quality.
 7. Edit the output filename if needed and select **Save image**.
 
+Check your browser’s downloads for the saved file. Editing, Undo or Redo clears the last export details. You can switch languages while the image is being prepared.
+
 While photos load, select **Cancel import** to keep your current collage. A new selection stops the pending batch. Unsupported or damaged files are listed by name; valid photos from the same completed batch are still added. A cancelled or wholly failed batch does not clear the last export details.
 
 Use **Reset photo adjustment** to reset only the selected photo, or **Undo** on desktop to restore its previous adjustment. It is unavailable when the photo is already at its defaults or while exporting.
