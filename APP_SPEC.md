@@ -687,3 +687,11 @@ CI成功だけで実機stressや制限付き環境の `file://` browser smokeを
 - A photo slot's identity and its current thumbnail URL are separate. Cache decoded previews by the URL and release old decoded images when unused. Keep source files and thumbnail URLs reachable from current state or bounded history only. JPEG uses a compact, opaque preview; PNG/WebP keep alpha. Both are limited to 360 px per edge.
 - On the mobile Save tab, Enlarge preview temporarily moves the finished preview canvas into a modal. The initial view fits the modal; users can zoom up to 4× relative to fit and pan by scrolling or keyboard, then fit or close. Closing restores the canvas and trigger focus. It must not change the composition, history, output resolution, filename, or download action.
 - Layout tiles render the same per-photo and canvas geometry as the main preview, without its active-photo outline. Reuse the preview cache and skip hidden pages. Paint at most six 240 px tiles per batch, coalesce rapid edits, and discard stale jobs. Never decode full-size images or encode an export to draw a tile.
+
+## 保存版のアプリ情報
+
+- ヘッダーにはアプリ名、言語切替、ヘルプを置く。バージョン、本体ライセンス、GitHubリンクはPCのフッターに置き、幅820px以下ではこのフッターを隠す。編集や保存に使う操作は引き続き表示する。
+- ヘルプの末尾には、最初は閉じた「アプリ情報」を置く。版、生成日時（UTC）、本体ライセンスの原文、ソースコードの入手先をオフラインで参照できるようにする。
+- バージョン情報のコピーには公開情報だけを含める。入力内容とファイル名を除き、クリップボードが使えない場合は手動でコピーできるようにする。
+- 配布する依存物を変更するときは著作権表示、原文、変更表示、ソース提供条件を確認する。`src/app-info.json` の同梱文書とハッシュを確認し、`scripts/expand-app-info.ps1` でビルド時に組み込む。
+- 保存したHTMLをネットワークのない状態で開き、日英の切り替え、狭い幅での操作、ライセンスの末尾、キーボード操作、ヘルプを閉じた後のフォーカスを確認する。
