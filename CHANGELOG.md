@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.5 - 2026-12-26
+
+- Status messages stay clear of controls and allow clicks and taps through the message text.
+
 ## 1.1.4 - 2026-12-25
 
 ### Fixed
