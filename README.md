@@ -18,7 +18,7 @@ GitHub Pages delivers the initial HTML. After it loads, photo decoding, thumbnai
 
 ## Features
 
-On wide screens, edit photos on the left and preview and save on the right. In short windows, scroll down to reach all the save settings. Desktop also has Undo, Redo, and Start over above the preview. Phones use four tabs without history controls.
+On wide screens, edit photos on the left and preview and save on the right. In the single-column tablet view, the photo list appears directly below the picker, before the preview. In short windows, scroll down to reach all the save settings. Desktop also has Undo, Redo, and Start over above the preview. Phones use four tabs without history controls.
 
 - **Photo-aware layout suggestions** — Add 2–20 photos and choose from layouts scored against the actual photo aspect ratios instead of starting from a blank canvas.
 - **Compare layouts with your edits** — The suggested layouts show the current crop, zoom, rotation, spacing, and background. Use **More layouts** if you want to see another page.
@@ -62,14 +62,14 @@ Failed image decodes do not occupy one of the 20 photo slots: the app checks lat
 ## Usage
 
 1. Select **Choose photos** and pick 2–20 JPEG, PNG, or WebP photos. On desktop, you can also drop them into the photo area.
-2. Choose a suggested layout. When more candidate pages are available, use **More layouts**.
-3. Reorder photos manually or sort by filename (A–Z / Z–A). Use the circular arrow on a photo card to rotate it 90° clockwise.
-4. Drag a photo in the preview to adjust the crop, change the zoom, or choose **Show all** to keep the whole photo in its frame. To use a different photo in the same frame, select **Replace photo** on the card.
+2. Reorder photos manually or sort by filename (A–Z / Z–A). The circular arrow on a card rotates the photo 90° clockwise in the suggested layouts and saved image. Use **Replace photo** to put another photo in the same frame.
+3. Choose a suggested layout. **More layouts** appears only when there are more than six choices. It selects the first layout on the next page.
+4. In **Fill frame**, drag a photo in the preview or use **Zoom** to adjust the crop. Choose **Show all** to keep the entire photo in view. **Make this photo larger** favors layouts that give the selected photo more space.
 5. Adjust the canvas ratio, photo spacing, outer margin, background, transparency, and rounded corners.
 6. Choose JPEG, PNG, or WebP, then set the output resolution and quality.
 7. Edit the output filename if needed and select **Save image**.
 
-Check your browser’s downloads for the saved file. Editing, Undo or Redo clears the last export details. You can switch languages while the image is being prepared.
+Check your browser’s downloads for the saved file. Edits clear the last export details, as do Undo and Redo on desktop. Switching languages updates the progress, results, and any visible notification without restarting the export.
 
 While photos load, select **Cancel import** to keep your current collage. A new selection stops the pending batch. Unsupported or damaged files are listed by name; valid photos from the same completed batch are still added. A cancelled or wholly failed batch does not clear the last export details.
 
@@ -92,7 +92,7 @@ Open **? → How to use & notes → About this app** for the version, MIT licens
 
 ## Smartphone workflow
 
-If a photo is missing from the photo picker, try **Choose from files**. Use the bottom bar to switch between four pages:
+If a photo is missing from the photo picker, try **Choose from files**. Both pickers filter for JPEG, PNG, and WebP. Use the bottom bar to switch between four pages.
 
 - **Photos** — add, review, rotate, replace, reorder, and remove photos.
 - **Layout** — choose a layout and adjust individual photos.
@@ -189,6 +189,6 @@ Licensed under the [MIT License](LICENSE).
 
 In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard.
 
-## v1.1.5
+## v1.1.6
 
-Status messages stay clear of controls and allow clicks and taps through the message text.
+Notifications follow the selected language and appear above the bottom bar on phones so you can check the preview. You can tap or click through the notification text.

@@ -111,7 +111,8 @@ test('repeated cancelled imports release exactly their own URLs and keep old/Und
 });
 test('empty picker selection is a no-op, and twenty-photo capacity remains enforced', async () => {
   const h = harness(), task = h.addFiles([file('pending.jpg')]); const generation = h.state.generation; await h.addFiles([]); assert.equal(h.state.generation, generation); h.resolve('pending.jpg'); await task;
-  h.state.photos = Array.from({length: 20}, (_, i) => ({...h.state.photos[0], id: String(i)})); await h.addFiles([file('overflow.jpg')]); assert.equal(h.calls.length, 1); assert.equal(h.state.photos.length, 20); assert.equal(h.toasts.at(-1).message, 'limit{"count":1}');
+  h.state.photos = Array.from({length: 20}, (_, i) => ({...h.state.photos[0], id: String(i)})); await h.addFiles([file('overflow.jpg')]); assert.equal(h.calls.length, 1); assert.equal(h.state.photos.length, 20);
+  assert.deepEqual(h.toasts.at(-1), {key:'limit',vars:{count:1},tone:'warning'});
 });
 test('Cancel is a native localized button; progress is announced and mobile all-failed state stays visible', () => {
   assert.match(source, /<button[^>]*id="cancelImportButton"[^>]*type="button"[^>]*data-i18n="cancelImport"/);

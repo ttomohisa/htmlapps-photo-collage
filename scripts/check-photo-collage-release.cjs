@@ -20,6 +20,8 @@ function block(startMarker, endMarker) {
 }
 
 assert(/^\d+\.\d+\.\d+$/.test(config.version), 'app.config.json must contain a SemVer release version.');
+const spec = fs.readFileSync(path.join(root, 'APP_SPEC.md'), 'utf8');
+assert(spec.includes('**Current development version:** `' + config.version + '`'), 'APP_SPEC must match app.config.json.');
 // release.yml checks this literal in the generated HTML. It belongs only in the footer.
 const footer = block('<footer data-bk-footer>', '</footer>');
 const releaseMarker = 'id="versionBadge">v' + config.version + '</span>';
@@ -228,6 +230,10 @@ for (let count = 2; count <= 20; count += 1) {
 }
 
 const validTypeCode = block('    function validType(', '    function makeId()');
+for (const id of ['fileInput', 'fileFallbackInput', 'replacePhotoInput']) {
+  const input = source.match(new RegExp('<input[^>]*id="' + id + '"[^>]*>'))?.[0];
+  assert(input?.includes('accept="image/jpeg,image/png,image/webp"'), id + ' must filter JPEG, PNG, and WebP.');
+}
 const validType = new Function(validTypeCode + '; return validType;')();
 for (const [file, expected] of [
   [{name: 'photo.JPG', type: ''}, true],
@@ -310,7 +316,7 @@ assert((source.match(/class="app-mobile-page/g) || []).length === 4, 'Expected e
 assert((source.match(/class="app-mobile-bottom-item/g) || []).length === 4, 'Expected exactly four mobile navigation items.');
 assert(!source.includes('id="historyMenuButton"') && !source.includes('data-mobile-key="history"'), 'Mobile History action must not be present.');
 assert(source.includes('.preview-head .history-toolbar{display:none!important}'), 'Desktop Undo/Redo must be hidden in the mobile workflow.');
-assert(source.includes('if(mobileViewQuery.matches)window.AppToast.show({message:tr(\'removed\'),duration:3500})'), 'Photo deletion must not expose mobile Undo toast.');
+assert(source.includes("if(mobileViewQuery.matches)window.AppToast.show({key:'removed',duration:3500})"), 'Photo deletion must not expose mobile Undo toast.');
 assert(source.includes("if(mobileViewQuery.matches||els.resetDialog.open"), 'Mobile keyboard shortcuts must not invoke Undo/Redo.');
 assert((source.match(/data-mobile-page-target="/g) || []).length === 4, 'Mobile history must not become a fifth page.');
 assert(source.includes('position:relative;z-index:30;'), 'App header must not be sticky.');

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.6 - 2027-01-01
+
+### Fixed
+- Hide More layouts when all candidates fit on one page. On tablets, show the photo list directly below the picker.
+- Update visible notifications and the Undo button when switching languages. Use singular English wording for one added, failed, or skipped photo.
+- Keep phone notifications above the bottom bar and clear of the collage preview. Apply the JPEG, PNG, and WebP filter to Choose from files.
+- Explain rotation, zoom, and featured photos in both languages. Show Undo guidance only where history controls are available.
+
 ## 1.1.5 - 2026-12-26
 
 - Status messages stay clear of controls and allow clicks and taps through the message text.
