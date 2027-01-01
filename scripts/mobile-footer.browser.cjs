@@ -15,6 +15,12 @@ async function checkHelp(page,language,phone,label){
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).overflowY),'hidden',label+': modal locks background');
   assert.equal(await help.locator('.help-phone').first().isVisible(),phone);
   assert.equal(await help.locator('.help-pc').first().isVisible(),!phone);
+  const instructions=await help.innerText();
+  assert.match(instructions,/90°/,label+': photo rotation');
+  assert.match(instructions,language==='ja'?/「拡大」/:/Zoom/,label+': zoom');
+  assert.match(instructions,language==='ja'?/この写真を大きく/:/Make this photo larger/,label+': featured photo');
+  const history=/取り消し|元に戻|やり直|undo|redo/i;
+  assert.equal(history.test(instructions),!phone,label+': Help only describes available history controls');
   const about=help.locator('.build-details>summary');
   assert.equal(await about.innerText(),language==='ja'?'アプリ情報':'About this app');
   assert.equal(await about.locator('.about-icon circle').count(),2,'ⓘ is distinct from Help');

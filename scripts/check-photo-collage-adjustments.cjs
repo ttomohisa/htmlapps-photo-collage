@@ -157,14 +157,33 @@ test('reserved-name prefix truncation remains stable and never splits a Unicode 
   assert.equal(sanitizeFilename('旅行😀.png'), '旅行😀');
 });
 
-test('language button names the destination in the current language and Help stays localized', () => {
+function languageHarness() {
   const T = new Function('return (' + block('    const T=', '\n    const els=').replace('    const T=', '').trim().replace(/;$/, '') + ')')();
-  const help = element(), els = {languageButton: element()};
-  help.dataset = {i18nTitle: 'helpTitle', i18nAriaLabel: 'helpTitle'};
-  const lang = els.languageButton; lang.dataset = {i18nTitle: 'switchLanguage', i18nAriaLabel: 'switchLanguage'};
-  const document = {documentElement: {}, querySelectorAll(selector) { return selector === '[data-i18n]' ? [] : [lang, help]; }};
-  const state = {lang: 'ja'};
-  const apply = new Function('state','T','els','document', `let localizedStatus=null;function renderRemovePhotoConfirmation(){}function syncMobileSaveAction(){}function renderPhotos(){}function renderLayoutChoices(){}function renderAdjustPanel(){}function renderFinishPanel(){}function renderExportPanel(){}${block('    function tr(', '    function setPhase(')}return applyLanguage;`)(state,T,els,document);
+  const help = element(), lang = element(), state = {lang:'ja'};
+  help.dataset = {i18nTitle:'helpTitle', i18nAriaLabel:'helpTitle'};
+  lang.dataset = {i18nTitle:'switchLanguage', i18nAriaLabel:'switchLanguage'};
+  const document = {documentElement:{}, querySelectorAll(selector){return selector==='[data-i18n]'?[]:[lang,help]}};
+  const classes = new Set(), timers = new Map();
+  const els = {
+    languageButton:lang, statusText:element(), statusStrip:element(),
+    appToast:{dataset:{},classList:{add:name=>classes.add(name),remove:name=>classes.delete(name)}},
+    appToastMessage:element(), appToastAction:element()
+  };
+  const api = new Function('env', `
+    const {T,state,els,document,timers}=env,window={},noop=()=>{};
+    let localizedStatus=null, nextTimer=0;
+    function setTimeout(callback, duration){timers.set(++nextTimer,{callback,duration});return nextTimer}
+    function clearTimeout(id){timers.delete(id)}
+    const renderRemovePhotoConfirmation=noop,syncMobileSaveAction=noop,renderPhotos=noop,renderLayoutChoices=noop,
+      renderAdjustPanel=noop,renderFinishPanel=noop,renderExportPanel=noop;
+    ${block('    let toastTimer=', '    function validType(')}
+    return {tr,setStatus,applyLanguage,show:window.AppToast.show};
+  `)({T,state,els,document,timers});
+  return {...api,state,els,lang,help,classes,timers};
+}
+
+test('language button names the destination in the current language and Help stays localized', () => {
+  const {state,lang,help,applyLanguage:apply}=languageHarness();
   for (const [language, visible, label, helpLabel] of [['ja','EN','英語に切り替え','使い方と注意事項'],['en','JA','Switch to Japanese','How to use & notes']]) {
     state.lang=language;apply();assert.equal(lang.textContent,visible);assert.equal(lang.attrs['aria-label'],label);assert.equal(lang.title,label);assert.equal(help.attrs['aria-label'],helpLabel);assert.equal(help.title,helpLabel);
   }
@@ -209,13 +228,7 @@ test('export is immune to destructive edits during image encoding', () => {
   assert(source.includes("clearExportResult();undoStack.push(before);"));
 });
 test('status retranslation retains the error and overflow detail after language changes', () => {
-  const start=source.indexOf('    const T='),end=source.indexOf('\n    const els=',start);
-  const translations=new Function('return ('+source.slice(start+'    const T='.length,end).trim().replace(/;$/,'')+');')();
-  const code=block('    function tr(', '    function validType(');
-  const state={lang:'ja'},els={languageButton:{textContent:''},statusText:{textContent:''},statusStrip:{className:''}};
-  const document={documentElement:{lang:'ja'},querySelectorAll:()=>[]};
-  const noop=()=>{};
-  const api=new Function('env','const {T,state,els,document,noop}=env;let localizedStatus=null;const renderRemovePhotoConfirmation=noop,syncMobileSaveAction=noop,renderPhotos=noop,renderLayoutChoices=noop,renderAdjustPanel=noop,renderFinishPanel=noop,renderExportPanel=noop;'+code+';return {tr,setStatus,applyLanguage};')({T:translations,state,els,document,noop});
+  const api=languageHarness(),{els,state}=api;
   const vars={ok:1,bad:1,overflow:2},descriptor={key:'partialWithLimit',vars,tone:'warning'};
   api.setStatus(api.tr(descriptor.key,vars),'warning',descriptor);
   assert(els.statusText.textContent.includes('残り2枚'));
@@ -224,4 +237,45 @@ test('status retranslation retains the error and overflow detail after language 
   assert.equal(els.statusStrip.className,'status-strip show warning');
   api.setStatus('', 'warning');state.lang='ja';api.applyLanguage();
   assert.equal(els.statusText.textContent,'');
+});
+
+test('English import counts agree independently for added, failed and skipped files', () => {
+  const {tr,state}=languageHarness();
+  state.lang='en';
+  assert.equal(tr('loaded',{count:1}),'Added 1 photo');
+  assert.equal(tr('loaded',{count:2}),'Added 2 photos');
+  assert.equal(tr('limit',{count:1}),'Up to 20 photos can be used at once. 1 photo was not added.');
+  assert.match(tr('limit',{count:2}),/2 photos were not added\.$/);
+  assert.equal(tr('partial',{ok:1,bad:2}),'Added 1 photo. 2 photos could not be loaded.');
+  assert.equal(tr('partialWithLimit',{ok:2,bad:1,overflow:2}),
+    'Added 2 photos. 1 photo could not be loaded. 2 files were not checked because the limit was reached.');
+  assert.equal(tr('partialWithLimit',{ok:1,bad:2,overflow:1}),
+    'Added 1 photo. 2 photos could not be loaded. 1 file was not checked because the limit was reached.');
+});
+
+test('language changes update only live toast text and preserve the original timer and Undo action', () => {
+  const {show,state,applyLanguage,els,classes,timers}=languageHarness();
+  let actions=0;
+  show({key:'removed',actionKey:'undoAction',onAction:()=>actions++,duration:5000});
+  const undo=els.appToastAction.onclick;
+  assert.equal(els.appToastAction.textContent,'元に戻す');
+  state.lang='en';applyLanguage();
+  assert.equal(els.appToastMessage.textContent,'Photo removed');
+  assert.equal(els.appToastAction.textContent,'Undo');
+  assert.equal(els.appToastAction.onclick,undo);
+  assert.equal(actions,0);
+  assert.equal(timers.size,1);
+  assert.equal(timers.get(1).duration,5000);
+  undo();
+  assert.equal(actions,1);
+  assert.equal(timers.size,0);
+  show({key:'loaded',vars:{count:1}});
+  assert.equal(els.appToastAction.hidden,true);
+  assert.equal(els.appToastAction.onclick,null);
+  state.lang='ja';applyLanguage();
+  assert.equal(els.appToastMessage.textContent,'1枚を追加しました');
+  timers.get(2).callback();
+  state.lang='en';applyLanguage();
+  assert.equal(classes.has('show'),false);
+  assert.equal(timers.size,0);
 });

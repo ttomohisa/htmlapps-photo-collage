@@ -64,6 +64,8 @@ async function runEditingAndSave(browser){
   try{
     await page.goto(url);const images=await fixtures(page,3);
     await page.locator('#fileInput').setInputFiles(images.slice(0,2));await countPhotos(page,2);
+    assert.equal(await page.locator('#layoutPicker').isVisible(),true);
+    assert.equal(await page.locator('#moreLayoutsButton').isVisible(),false,'one page needs no More layouts button');
     await page.locator('[data-format="png"]').click();
     await page.evaluate(()=>{
       // Hold only the final encode. This makes the lock test independent of CPU speed.
@@ -96,8 +98,10 @@ async function runEditingAndSave(browser){
     assert.equal(await page.locator('#exportResult').isVisible(),true);
     assert.match(await page.locator('#appToastMessage').textContent(),/ダウンロードを開始/);
     await enterLanguage(page,'en');
+    assert.equal(await page.locator('#appToast.show #appToastMessage').innerText(),'Image download started');
     assert.match(await page.locator('#exportResult').textContent(),/Last export.*PNG/);
     await enterLanguage(page,'ja');
+    assert.match(await page.locator('#appToast.show #appToastMessage').innerText(),/ダウンロードを開始/);
     assert.match(await page.locator('#exportResult').textContent(),/直前の出力.*PNG/);
     await page.locator('#gapRange').evaluate(el=>{el.value='14';el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))});
     assert.equal(await page.locator('#exportResult').isVisible(),false,'old save result must clear after edits');
@@ -146,10 +150,101 @@ async function runCapacity(browser){
     await countPhotos(page,20);
     assert.equal(await page.locator('#failedFiles li').count(),1);
     assert.match(await page.locator('#statusText').innerText(),/残り1枚/);
+    await enterLanguage(page,'en');
+    assert.equal(await page.locator('#appToastMessage').innerText(),'Added 1 photo');
+    assert.match(await page.locator('#statusText').innerText(),/Added 1 photo\. 1 photo could not be loaded\. 1 file was not checked/);
+    await page.locator('#chooseButton').click();
+    assert.match(await page.locator('#appToastMessage').innerText(),/1 photo was not added\./);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     assert.deepEqual(errors,[]);
   }finally{await context.close()}
 }
+function monitorOfflinePage(page){
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
+  page.on('request',request=>{if(/^https?:/.test(request.url()))errors.push(request.url())});
+  return errors;
+}
+async function runLayoutPages(browser){
+  const page=await browser.newPage({viewport:{width:1360,height:900},locale:'ja',reducedMotion:'reduce',offline:true});
+  const errors=monitorOfflinePage(page);
+  try{
+    await page.goto(url);
+    const images=await fixtures(page,4);
+    await page.locator('#fileInput').setInputFiles(images);await countPhotos(page,4);
+    const more=page.locator('#moreLayoutsButton'),selected=page.locator('.layout-option[aria-pressed="true"]');
+    const first=await selected.getAttribute('data-layout-id');
+    assert.equal(await more.isVisible(),true);
+    assert.match(await more.innerText(),/\(1\/\d+\)/);
+    await more.press('Enter');
+    assert.match(await more.innerText(),/\(2\/\d+\)/);
+    assert.equal(await selected.innerText(),'7','the next page selects its first layout');
+    assert.notEqual(await selected.getAttribute('data-layout-id'),first);
+
+    await page.locator('.photo-card .danger-icon-button').first().click();
+    await page.locator('#confirmRemovePhotoButton').click();await countPhotos(page,3);
+    assert.equal(await more.isVisible(),false,'hide the button again after removing a photo');
+    await enterLanguage(page,'en');
+    assert.equal(await page.locator('#appToastMessage').innerText(),'Photo removed');
+    const undo=page.locator('#appToastAction');
+    assert.equal(await undo.innerText(),'Undo');
+    await enterLanguage(page,'ja');
+    assert.equal(await undo.innerText(),'元に戻す');
+    await undo.click();await countPhotos(page,4);
+    assert.equal(await selected.innerText(),'7','translated Undo restores the selected layout');
+
+    for(const width of [601,768,920]){
+      await page.setViewportSize({width,height:1024});
+      await page.locator('#photosPage .photo-card').first().waitFor();
+      const ordered=await page.evaluate(()=>{
+        const rects=['.input-panel','.photos-section','#previewStage','#finishPanel','#exportPanel']
+          .map(selector=>document.querySelector(selector).getBoundingClientRect());
+        return rects.every((rect,i)=>rect.height>0&&(!i||rect.top>=rects[i-1].bottom));
+      });
+      assert(ordered,width+'px: manage photos after the picker and before preview and settings');
+      if(width===768)await page.screenshot({path:path.join(evidence,'tablet-photos.png'),style:'#appToast{display:none}'});
+    }
+    assert.deepEqual(errors,[]);
+  }finally{await page.close()}
+}
+
+async function runPhoneNotifications(browser){
+  for(const [width,height] of [[320,568],[390,844],[1024,390]]){
+    const page=await browser.newPage({viewport:{width,height},locale:'ja',hasTouch:true,offline:true,reducedMotion:'reduce'});
+    const errors=monitorOfflinePage(page);
+    const tab=key=>page.locator('[data-mobile-key="'+key+'"]').tap();
+    const checkToast=async selector=>{
+      const bounds=await page.locator('#appToast.show').evaluate((toast,selector)=>{
+        const rect=toast.getBoundingClientRect(),content=document.querySelector(selector).getBoundingClientRect();
+        const bar=document.querySelector('#appMobileBottomBar').getBoundingClientRect();
+        const hit=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+        return {contentBottom:content.bottom,top:rect.top,bottom:rect.bottom,barTop:bar.top,passThrough:!!hit&&!toast.contains(hit)};
+      },selector);
+      assert(bounds.contentBottom>0&&bounds.contentBottom<=bounds.top&&bounds.bottom<=bounds.barTop&&bounds.passThrough,
+        width+'px: notification must clear '+selector+' and navigation and pass touches through '+JSON.stringify(bounds));
+    };
+    try{
+      await page.goto(url);
+      await page.locator('#fileFallbackInput').setInputFiles(await fixtures(page,3));await countPhotos(page,3);
+      await checkToast('.page-intro p');
+      await tab('finish');
+      await page.locator('#finishPreviewCanvas').waitFor();
+      await checkToast('#finishPreviewCanvas');
+      await tab('save');
+      await page.locator('#savePreviewCanvas').waitFor();
+      const [download]=await Promise.all([page.waitForEvent('download'),tab('save')]);
+      await download.delete();
+      await checkToast('#savePreviewCanvas');
+      await page.screenshot({path:path.join(evidence,'save-notification-'+width+'.png'),animations:'disabled'});
+      await enterLanguage(page,'en');
+      assert.equal(await page.locator('#appToastMessage').innerText(),'Image download started');
+      await checkToast('#savePreviewCanvas');
+      assert.deepEqual(errors,[]);
+    }finally{await page.close()}
+  }
+}
+
 async function runMobileWorkflow(browser){
   const context=await browser.newContext({viewport:{width:320,height:740},locale:'ja',hasTouch:true,acceptDownloads:true,reducedMotion:'reduce'});
   const page=await context.newPage(),errors=[],requests=[];
@@ -214,8 +309,7 @@ async function runMobileWorkflow(browser){
     const gridColumns=await page.locator('#photoGrid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
     assert.equal(gridColumns,2,'even 320px wide phone must show two photo columns');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-    await page.locator('#appToast').evaluate(el=>{el.style.display='none'});
-    await page.screenshot({path:path.join(evidence,'mobile-photos-ja.png'),animations:'disabled'});
+    await page.screenshot({path:path.join(evidence,'mobile-photos-ja.png'),animations:'disabled',style:'#appToast{display:none}'});
     const initial=await page.locator('#photoGrid .photo-card').evaluateAll(els=>els.map(el=>el.dataset.photoId));
     const drag=page.locator('#photoGrid .photo-card').first().locator('.drag-handle');
     const target=page.locator('#photoGrid .photo-card').nth(3);
@@ -256,6 +350,7 @@ async function runMobileWorkflow(browser){
     const fileChooserPromise=page.waitForEvent('filechooser');
     await page.locator('#fileFallbackButton').click();
     const fileChooser=await fileChooserPromise;
+    assert.equal(await fileChooser.element().getAttribute('accept'),'image/jpeg,image/png,image/webp');
     await fileChooser.setFiles(images.slice(4));await countPhotos(page,4);
     await page.evaluate(async()=>{
       const canvas=document.createElement('canvas');canvas.width=160;canvas.height=100;
@@ -715,9 +810,24 @@ async function runShortViewportChecks(browser){
 
 async function main(){
   fs.mkdirSync(evidence,{recursive:true});const browser=await chromium.launch();
-  try{await runShortViewportChecks(browser);await takeScreenshots(browser);await runEditingAndSave(browser);await runCapacity(browser);await runMobileWorkflow(browser);await runDesktopEditorLayout(browser);await runRotationAndFilenameSort(browser);await runExportFormats(browser);await runReadableFile(browser);await runSelfExtractFile(browser);await runEditorChecks(browser);await runEditorChecks(browser,{lang:'ja',url:pathToFileURL(path.resolve(__dirname,'../dist/index.self-extract.html')).href})}
+  try{
+    await runLayoutPages(browser);
+    await runPhoneNotifications(browser);
+    await runShortViewportChecks(browser);
+    await takeScreenshots(browser);
+    await runEditingAndSave(browser);
+    await runCapacity(browser);
+    await runMobileWorkflow(browser);
+    await runDesktopEditorLayout(browser);
+    await runRotationAndFilenameSort(browser);
+    await runExportFormats(browser);
+    await runReadableFile(browser);
+    await runSelfExtractFile(browser);
+    await runEditorChecks(browser);
+    await runEditorChecks(browser,{lang:'ja',url:pathToFileURL(path.resolve(__dirname,'../dist/index.self-extract.html')).href});
+  }
   finally{await browser.close()}
   console.log('[OK] Real-browser Photo Collage smoke: JA/EN, desktop/mobile, import limit, edit lock, 90-degree photo rotation, filename sort asc/desc, Undo/Redo, PNG pixel orientation, JPEG/PNG/WebP downloads, readable/self-extract file://, history visibility, stale result and localized errors');
-  console.log('[INFO] Captured four current-UI screenshots in '+evidence);
+  console.log('[INFO] Saved desktop, tablet and phone screenshots in '+evidence);
 }
 main().catch(error=>{console.error(error);process.exitCode=1});
